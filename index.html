@@ -60,6 +60,31 @@
     </div>
   </aside>
 
+  <!-- 新增：部署狀態與同步驗證橫幅（方便測試 GitHub 編輯 -> Vercel 自動重新部署） -->
+  <section aria-label="部署狀態與同步驗證橫幅" class="bg-gradient-to-r from-blue-50 via-indigo-50/70 to-emerald-50/70 dark:from-slate-900 dark:via-indigo-950/30 dark:to-emerald-950/20 border-b border-blue-200/70 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-mono font-bold bg-emerald-600 text-white">
+          <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+          v1.1-auto-sync
+        </span>
+        <span class="font-semibold text-slate-800 dark:text-slate-200">部署狀態與同步驗證橫幅</span>
+        <span class="text-slate-500 dark:text-slate-400">
+          • 最後同步：<strong id="lastSyncTimestamp" class="font-mono text-slate-700 dark:text-slate-300">2026-12-02 16:41 CST</strong>
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+        <span class="px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">① 改 index.html</span>
+        <span class="text-slate-400">→</span>
+        <span class="px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">② Commit 到 main</span>
+        <span class="text-slate-400">→</span>
+        <span class="px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">③ Vercel 自動建置 Ready</span>
+        <span class="text-slate-400">→</span>
+        <span class="px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">④ 重新整理核對版號</span>
+      </div>
+    </div>
+  </section>
+
   <!-- 主導覽列 -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
@@ -228,12 +253,31 @@
           </div>
 
           <!-- 分類 Filter Badges -->
-          <div id="categoryFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-1">
-            <button data-cat="ALL" class="cat-btn active-cat px-2.5 py-1 text-xs font-medium rounded-lg bg-blue-600 text-white">全部領域</button>
-          </div>
+        <div id="categoryFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <button data-cat="ALL" class="cat-btn active-cat px-2.5 py-1 text-xs font-medium rounded-lg bg-blue-600 text-white">全部領域</button>
+        </div>
 
-          <!-- 階段認定標準快速標示 -->
-          <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1.5 text-[11px] text-slate-600 dark:text-slate-400">
+        <!-- 新增：依履約階段篩選 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-400">履約階段篩選：</span>
+          <select
+            id="statusFilterSelect"
+            aria-label="依履約階段篩選政見"
+            class="text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="ALL">全部階段</option>
+            <option value="NOT_STARTED">尚未啟動 (0%)</option>
+            <option value="PLANNING">規劃研議中 (25%)</option>
+            <option value="LEGISLATION_PROCUREMENT">立法/預算推進中 (50%)</option>
+            <option value="PARTIAL_PILOT">部分試辦/部分達成 (75%)</option>
+            <option value="COMPLETED">已落實/達成指標 (100%)</option>
+            <option value="BLOCKED_ADJUSTED">受阻/評估調整</option>
+          </select>
+        </div>
+
+        <!-- 階段認定標準快速標示與政黨色彩圖例 -->
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+          <div class="flex flex-wrap items-center gap-1.5">
             <span class="font-medium mr-1">客觀分級：</span>
             <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">尚未啟動 0%</span>
             <span class="px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300">規劃研議 25%</span>
@@ -241,9 +285,16 @@
             <span class="px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300">部分試辦 75%</span>
             <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">已落實 100%</span>
           </div>
+          <div class="flex items-center gap-2 border-t sm:border-t-0 pt-1.5 sm:pt-0 border-slate-100 dark:border-slate-800">
+            <span class="font-semibold text-slate-700 dark:text-slate-300">進度色彩：</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>國民黨</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>民進黨</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>無黨籍</span>
+          </div>
         </div>
+      </div>
 
-        <!-- 政見卡片清單 -->
+      <!-- 政見卡片清單 -->
         <div id="promisesContainer" class="space-y-3">
           <!-- JS 動態繪製政見卡片 -->
         </div>
@@ -1101,6 +1152,54 @@
       }
     };
 
+    // 黨籍動態主題色彩配對：國民黨(藍色)、民進黨(綠色)、無黨籍(灰色)
+    function getPartyTheme(partyName = '') {
+      if (partyName.includes('國民黨')) {
+        return {
+          key: 'KMT',
+          name: '國民黨',
+          accent: 'blue',
+          barColor: 'bg-blue-600',
+          barBg: 'bg-blue-100 dark:bg-blue-950/80',
+          textColor: 'text-blue-600 dark:text-blue-400',
+          borderColor: 'border-blue-500',
+          ringColor: 'ring-blue-500/20',
+          activeBg: 'bg-blue-50/90 dark:bg-blue-950/60',
+          badgeClass: 'bg-blue-50 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200 dark:border-blue-800',
+          glowClass: 'shadow-blue-500/10'
+        };
+      }
+      if (partyName.includes('民進黨')) {
+        return {
+          key: 'DPP',
+          name: '民進黨',
+          accent: 'emerald',
+          barColor: 'bg-emerald-600',
+          barBg: 'bg-emerald-100 dark:bg-emerald-950/80',
+          textColor: 'text-emerald-600 dark:text-emerald-400',
+          borderColor: 'border-emerald-500',
+          ringColor: 'ring-emerald-500/20',
+          activeBg: 'bg-emerald-50/90 dark:bg-emerald-950/60',
+          badgeClass: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800',
+          glowClass: 'shadow-emerald-500/10'
+        };
+      }
+      // 無黨籍或其他
+      return {
+        key: 'IND',
+        name: '無黨籍',
+        accent: 'slate',
+        barColor: 'bg-slate-500',
+        barBg: 'bg-slate-200 dark:bg-slate-800',
+        textColor: 'text-slate-600 dark:text-slate-400',
+        borderColor: 'border-slate-500',
+        ringColor: 'ring-slate-500/20',
+        activeBg: 'bg-slate-100/90 dark:bg-slate-800/60',
+        badgeClass: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300 border border-slate-300 dark:border-slate-700',
+        glowClass: 'shadow-slate-500/10'
+      };
+    }
+
     // =========================================================================
     // 3. 模擬每日新聞情報庫（符合 2026/12/02 選後交接期情境）
     // =========================================================================
@@ -1151,12 +1250,15 @@
     // 4. 狀態管理
     // =========================================================================
     const LOCAL_KEY = 'promise_tracker_tw_state_2026';
+    const SYNC_TIME_KEY = 'promise_tracker_tw_last_sync_2026';
     const API_KEY_STORAGE = 'promise_tracker_gemini_api_key';
+    const BUILD_TAG = 'v1.1-auto-sync';
 
     let mayorsData = loadMayorsData();
     let currentSelectedMayorId = 'taipei';
     let currentRegionFilter = 'ALL';
     let currentCategoryFilter = 'ALL';
+    let currentStatusFilter = 'ALL';
     let currentSearchKeyword = '';
 
     function loadMayorsData() {
@@ -1177,9 +1279,19 @@
     function saveMayorsData() {
       try {
         localStorage.setItem(LOCAL_KEY, JSON.stringify(mayorsData));
+        const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+        localStorage.setItem(SYNC_TIME_KEY, nowStr);
+        updateSyncTimestampDisplay(nowStr);
       } catch (e) {
         console.error('儲存失敗', e);
       }
+    }
+
+    function updateSyncTimestampDisplay(customTime) {
+      const el = document.getElementById('lastSyncTimestamp');
+      if (!el) return;
+      const saved = customTime || localStorage.getItem(SYNC_TIME_KEY);
+      el.textContent = saved ? `${saved} (${BUILD_TAG})` : `2026-12-02 16:41 CST (${BUILD_TAG})`;
     }
 
     function getApiKey() {
@@ -1231,6 +1343,7 @@
 
       grid.innerHTML = filtered.map(m => {
         const isSelected = m.id === currentSelectedMayorId;
+        const pTheme = getPartyTheme(m.party);
         const promises = m.promises || [];
         const avgProgress = promises.length > 0
           ? Math.round(promises.reduce((sum, p) => sum + (p.progress || 0), 0) / promises.length)
@@ -1242,7 +1355,7 @@
             data-mayor-id="${m.id}"
             class="mayor-btn text-left p-2.5 rounded-xl border transition-all flex flex-col justify-between gap-1.5 ${
               isSelected
-                ? 'bg-blue-50/90 dark:bg-blue-950/60 border-blue-500 ring-2 ring-blue-500/20 shadow-sm'
+                ? `${pTheme.activeBg} ${pTheme.borderColor} ring-2 ${pTheme.ringColor} shadow-sm`
                 : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
             }"
           >
@@ -1250,12 +1363,12 @@
               <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${m.city}</span>
               <span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono">${avgProgress}%</span>
             </div>
-            <div class="flex items-baseline gap-1.5">
+            <div class="flex items-baseline justify-between gap-1.5 w-full">
               <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100">${m.name}</span>
-              <span class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${m.party}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${pTheme.badgeClass}">${pTheme.name}</span>
             </div>
-            <div class="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full overflow-hidden">
-              <div class="h-full bg-blue-600 rounded-full transition-all" style="width: ${avgProgress}%"></div>
+            <div class="w-full ${pTheme.barBg} h-1 rounded-full overflow-hidden mt-0.5">
+              <div class="h-full ${pTheme.barColor} rounded-full transition-all duration-300" style="width: ${avgProgress}%"></div>
             </div>
           </button>
         `;
@@ -1274,6 +1387,7 @@
 
     function renderSelectedMayorView() {
       const mayor = mayorsData.find(m => m.id === currentSelectedMayorId) || mayorsData[0];
+      const pTheme = getPartyTheme(mayor.party);
       const profileEl = document.getElementById('selectedMayorProfile');
       const promises = mayor.promises || [];
       const avgProgress = promises.length > 0
@@ -1285,9 +1399,11 @@
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100">${mayor.city}</span>
-              <span class="text-lg sm:text-xl font-bold text-blue-600 dark:text-blue-400">${mayor.name}</span>
-              <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">${mayor.party}</span>
-              <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-medium">${mayor.badge}</span>
+              <span class="text-lg sm:text-xl font-bold ${pTheme.textColor}">${mayor.name}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full font-bold ${pTheme.badgeClass}">
+                <span class="inline-block w-2 h-2 rounded-full ${pTheme.barColor} mr-1"></span>${mayor.party}
+              </span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium">${mayor.badge}</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">${mayor.term}</p>
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 italic pt-1 border-t border-slate-100 dark:border-slate-800/80">
@@ -1295,8 +1411,8 @@
             </p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 text-center sm:text-right shrink-0">
-            <div class="text-xs text-slate-500 dark:text-slate-400">目前政見整體落實度</div>
-            <div class="text-3xl font-black text-blue-600 dark:text-blue-400 font-mono mt-0.5">${avgProgress}%</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">政見整體落實度</div>
+            <div class="text-3xl font-black ${pTheme.textColor} font-mono mt-0.5">${avgProgress}%</div>
             <div class="text-[11px] text-slate-400 mt-0.5">列管中 ${promises.length} 條核心政見</div>
           </div>
         </div>
@@ -1331,10 +1447,13 @@
     function renderPromisesList(mayor) {
       const container = document.getElementById('promisesContainer');
       const countEl = document.getElementById('filteredPromiseCount');
+      const pTheme = getPartyTheme(mayor.party);
+
       const list = (mayor.promises || []).filter(p => {
         const matchCat = currentCategoryFilter === 'ALL' || p.category === currentCategoryFilter;
+        const matchStatus = currentStatusFilter === 'ALL' || p.status === currentStatusFilter;
         const matchKeyword = !currentSearchKeyword || (p.title + p.target + p.category).toLowerCase().includes(currentSearchKeyword.toLowerCase());
-        return matchCat && matchKeyword;
+        return matchCat && matchStatus && matchKeyword;
       });
 
       countEl.textContent = `${list.length} 項`;
@@ -1358,13 +1477,13 @@
             <div class="flex items-start justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">${p.category}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">${p.category}</span>
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${rule.badgeClass}">${rule.label}</span>
                 </div>
                 <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">${p.title}</h4>
               </div>
               <div class="text-right shrink-0">
-                <span class="text-base sm:text-lg font-black font-mono text-slate-900 dark:text-slate-100">${p.progress}%</span>
+                <span class="text-base sm:text-lg font-black font-mono ${pTheme.textColor}">${p.progress}%</span>
               </div>
             </div>
 
@@ -1373,9 +1492,9 @@
               <strong class="text-slate-700 dark:text-slate-300">承諾指標：</strong>${p.target}
             </p>
 
-            <!-- 進度條 -->
-            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
-              <div class="h-full ${rule.barColor} rounded-full transition-all duration-500" style="width: ${p.progress}%"></div>
+            <!-- 政黨專屬色彩進度條（國民黨藍/民進黨綠/無黨籍灰） -->
+            <div class="w-full ${pTheme.barBg} h-2 rounded-full overflow-hidden">
+              <div class="h-full ${pTheme.barColor} rounded-full transition-all duration-500" style="width: ${p.progress}%"></div>
             </div>
 
             <!-- 最新證據摘要與查看時間軸按鈕 -->
@@ -1386,7 +1505,7 @@
               <button
                 type="button"
                 data-promise-id="${p.id}"
-                class="view-timeline-btn text-blue-600 dark:text-blue-400 hover:underline font-semibold shrink-0"
+                class="view-timeline-btn ${pTheme.textColor} hover:underline font-semibold shrink-0"
               >
                 查看證據時間軸 (${evCount}) →
               </button>
@@ -1770,6 +1889,13 @@
         renderPromisesList(mayor);
       });
 
+      // 履約階段篩選
+      document.getElementById('statusFilterSelect').addEventListener('change', e => {
+        currentStatusFilter = e.target.value;
+        const mayor = mayorsData.find(m => m.id === currentSelectedMayorId) || mayorsData[0];
+        renderPromisesList(mayor);
+      });
+
       // 一鍵每日模擬跑批按鈕
       document.getElementById('globalDailySimBtn').addEventListener('click', runGlobalDailySimulation);
 
@@ -1839,6 +1965,11 @@
       // 重設示範資料
       document.getElementById('resetDemoBtn').addEventListener('click', () => {
         mayorsData = JSON.parse(JSON.stringify(INITIAL_MAYORS));
+        currentCategoryFilter = 'ALL';
+        currentStatusFilter = 'ALL';
+        currentSearchKeyword = '';
+        document.getElementById('promiseSearchInput').value = '';
+        document.getElementById('statusFilterSelect').value = 'ALL';
         saveMayorsData();
         renderMayorsGrid();
         renderSelectedMayorView();
@@ -1884,6 +2015,7 @@
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       updateCountdown();
+      updateSyncTimestampDisplay();
       updateGlobalMetrics();
       renderMayorsGrid();
       renderSelectedMayorView();
