@@ -16,16 +16,6 @@
           fontFamily: {
             sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace']
-          },
-          colors: {
-            brand: {
-              50: '#F0FDF4',
-              100: '#DCFCE7',
-              500: '#22C55E',
-              600: '#16A34A',
-              700: '#15803D',
-              900: '#14532D'
-            }
           }
         }
       }
@@ -44,12 +34,12 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-blue-500 selection:text-white">
 
-  <!-- 頂部通告列：2026選後交接期倒數 -->
+  <!-- 頂部通告列：選後交接期倒數與官方防呆標準 -->
   <aside class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span><strong>2026/11/28 九合一選後交接籌備期</strong>：距離 <strong>2026/12/25 正式宣誓就職</strong> 尚餘 <strong id="countdownDays" class="text-emerald-400 font-bold">23</strong> 天</span>
+        <span><strong>2026/11/28 九合一選後交接期</strong>：距離 <strong>2026/12/25 正式宣誓就職</strong> 尚餘 <strong id="countdownDays" class="text-emerald-400 font-bold">23</strong> 天</span>
       </div>
       <div class="flex items-center gap-3">
         <span class="text-slate-400 hidden sm:inline">官方防呆標準：無具體公報或政策編列前，維持「尚未啟動」或「規劃研議」</span>
@@ -60,27 +50,21 @@
     </div>
   </aside>
 
-  <!-- 新增：部署狀態與同步驗證橫幅（方便測試 GitHub 編輯 -> Vercel 自動重新部署） -->
-  <section aria-label="部署狀態與同步驗證橫幅" class="bg-gradient-to-r from-blue-50 via-indigo-50/70 to-emerald-50/70 dark:from-slate-900 dark:via-indigo-950/30 dark:to-emerald-950/20 border-b border-blue-200/70 dark:border-slate-800">
+  <!-- 部署狀態與版本橫幅 -->
+  <section aria-label="部署狀態與版本橫幅" class="bg-gradient-to-r from-blue-50 via-slate-100 to-emerald-50 dark:from-slate-900 dark:via-slate-900/80 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-mono font-bold bg-emerald-600 text-white">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-mono font-bold bg-blue-600 text-white">
           <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-          v1.1-auto-sync
+          v2.0-verified-2026-final
         </span>
-        <span class="font-semibold text-slate-800 dark:text-slate-200">部署狀態與同步驗證橫幅</span>
+        <span class="font-semibold text-slate-800 dark:text-slate-200">22縣市名單與政黨完整核定版</span>
         <span class="text-slate-500 dark:text-slate-400">
-          • 最後同步：<strong id="lastSyncTimestamp" class="font-mono text-slate-700 dark:text-slate-300">2026-12-02 16:41 CST</strong>
+          • 國民黨 11 席 (藍) • 民進黨 10 席 (綠) • 無黨籍 1 席 (灰)
         </span>
       </div>
-      <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300">
-        <span class="px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">① 改 index.html</span>
-        <span class="text-slate-400">→</span>
-        <span class="px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">② Commit 到 main</span>
-        <span class="text-slate-400">→</span>
-        <span class="px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">③ Vercel 自動建置 Ready</span>
-        <span class="text-slate-400">→</span>
-        <span class="px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">④ 重新整理核對版號</span>
+      <div class="flex items-center gap-3 text-slate-600 dark:text-slate-300">
+        <span>資料庫同步：<strong id="lastSyncTimestamp" class="font-mono text-slate-800 dark:text-slate-200">載入中...</strong></span>
       </div>
     </div>
   </section>
@@ -98,11 +82,11 @@
             <div class="flex items-center gap-2">
               <h1 class="text-base sm:text-lg font-extrabold tracking-tight">PromiseTracker TW</h1>
               <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 font-bold border border-blue-200 dark:border-blue-800">
-                2026 縣市長版
+                2026 當選人核定版
               </span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-              台灣 22 縣市首長政見履約與每日新聞進度評估平台
+              台灣 22 縣市首長政見履約與每日新聞進度客觀評估平台
             </p>
           </div>
         </div>
@@ -132,7 +116,7 @@
             <span id="apiStatusDot" class="inline-block w-2 h-2 rounded-full bg-slate-400 ml-1"></span>
           </button>
 
-          <!-- 資料匯入 / 匯出 -->
+          <!-- 匯出 JSON -->
           <button
             id="exportJsonBtn"
             type="button"
@@ -142,7 +126,7 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           </button>
 
-          <!-- 主題切換 -->
+          <!-- 深淺色切換 -->
           <button
             id="themeToggleBtn"
             type="button"
@@ -157,59 +141,60 @@
     </div>
   </header>
 
-  <!-- 狀態即時通告浮動橫幅 -->
+  <!-- 浮動通知橫幅 -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
-  <!-- 主內容容器 -->
+  <!-- 主內容區 -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
 
-    <!-- 區塊 1：全台 22 縣市當選總覽統計指標 -->
+    <!-- 區塊 1：政黨席次版圖與全局指標卡片 -->
     <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-        <p class="text-xs text-slate-500 dark:text-slate-400">總追蹤縣市長</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">總追蹤席次</p>
         <p class="text-2xl font-black text-slate-900 dark:text-white mt-1">22 <span class="text-xs font-normal text-slate-400">席</span></p>
-        <span class="text-[10px] text-emerald-600 dark:text-emerald-400">名單已全數確認</span>
+        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">全台 22 縣市已核定</span>
+      </div>
+      <div class="bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs text-blue-700 dark:text-blue-300 font-semibold">中國國民黨</p>
+        <p id="kmtCountMetric" class="text-2xl font-black text-blue-600 dark:text-blue-400 mt-1">11 <span class="text-xs font-normal text-slate-400">席</span></p>
+        <span class="text-[10px] text-blue-600">藍色代表色 (50%)</span>
+      </div>
+      <div class="bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">民主進步黨</p>
+        <p id="dppCountMetric" class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">10 <span class="text-xs font-normal text-slate-400">席</span></p>
+        <span class="text-[10px] text-emerald-600">綠色代表色 (45.5%)</span>
+      </div>
+      <div class="bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs text-slate-700 dark:text-slate-300 font-semibold">無黨籍</p>
+        <p id="indCountMetric" class="text-2xl font-black text-slate-600 dark:text-slate-400 mt-1">1 <span class="text-xs font-normal text-slate-400">席</span></p>
+        <span class="text-[10px] text-slate-500">灰色代表色 (新竹市)</span>
       </div>
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-        <p class="text-xs text-slate-500 dark:text-slate-400">已列管政見項</p>
-        <p id="totalPromisesMetric" class="text-2xl font-black text-blue-600 dark:text-blue-400 mt-1">0 <span class="text-xs font-normal text-slate-400">項</span></p>
-        <span class="text-[10px] text-slate-400">持續收錄更新中</span>
+        <p class="text-xs text-slate-500 dark:text-slate-400">列管政見項</p>
+        <p id="totalPromisesMetric" class="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1">0 <span class="text-xs font-normal text-slate-400">項</span></p>
+        <span class="text-[10px] text-slate-400">具體指標卡片</span>
       </div>
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-        <p class="text-xs text-slate-500 dark:text-slate-400">交接籌備/研議中</p>
-        <p id="planningPromisesMetric" class="text-2xl font-black text-sky-600 dark:text-sky-400 mt-1">0</p>
-        <span class="text-[10px] text-slate-400">佔比最高階段</span>
-      </div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-        <p class="text-xs text-slate-500 dark:text-slate-400">立法/預算推進中</p>
-        <p id="budgetPromisesMetric" class="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1">0</p>
-        <span class="text-[10px] text-slate-400">送審或籌備招標</span>
-      </div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-        <p class="text-xs text-slate-500 dark:text-slate-400">已落實或達標</p>
-        <p id="completedPromisesMetric" class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">0</p>
-        <span class="text-[10px] text-emerald-500">含連任既有延續案</span>
-      </div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-        <p class="text-xs text-slate-500 dark:text-slate-400">累計比對新聞</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">已蒐集證據鏈</p>
         <p id="totalEvidenceMetric" class="text-2xl font-black text-purple-600 dark:text-purple-400 mt-1">0 <span class="text-xs font-normal text-slate-400">則</span></p>
-        <span class="text-[10px] text-purple-500">附可查證來源</span>
+        <span class="text-[10px] text-purple-500 font-medium">客觀公報與報導</span>
       </div>
     </section>
 
-    <!-- 區塊 2：區域過濾與 22 縣市當選人水平快速選取卷軸 -->
+    <!-- 區塊 2：政黨快篩、區域快篩與 22 縣市格狀選擇器 -->
     <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <h2 class="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <span>選擇 2026 當選首長</span>
             <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-normal">全台 22 縣市</span>
           </h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點擊卡片立即切換檢視其專屬政策白皮書、完成度與最新新聞動態</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點擊下方首長卡片，立即切換檢視其專屬政見、完成度與每日新聞動態</p>
         </div>
-        <!-- 區域快篩 -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="regionFilterBar">
-          <button data-region="ALL" class="region-btn active-region px-3 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white">全部 (22)</button>
+
+        <!-- 區域快篩按鈕群 -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="regionFilterBar">
+          <button data-region="ALL" class="region-btn px-3 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white">全部區域 (22)</button>
           <button data-region="NORTH" class="region-btn px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">北部 (7)</button>
           <button data-region="CENTRAL" class="region-btn px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">中部 (5)</button>
           <button data-region="SOUTH" class="region-btn px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">南部 (5)</button>
@@ -218,13 +203,35 @@
         </div>
       </div>
 
-      <!-- 22 縣市當選人格狀選擇器 -->
-      <div id="mayorsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 max-h-56 overflow-y-auto pr-1">
-        <!-- 由 JS 動態繪製 22 縣市 -->
+      <!-- 政黨快篩列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <div class="flex items-center gap-1.5 overflow-x-auto" id="partyFilterBar">
+          <span class="font-medium text-slate-500 dark:text-slate-400 shrink-0">政黨篩選：</span>
+          <button data-party="ALL" class="party-btn px-3 py-1 text-xs font-semibold rounded-lg bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900">
+            全部黨派 (22)
+          </button>
+          <button data-party="KMT" class="party-btn px-3 py-1 text-xs font-semibold rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-800 hover:bg-blue-100">
+            中國國民黨 (11)
+          </button>
+          <button data-party="DPP" class="party-btn px-3 py-1 text-xs font-semibold rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100">
+            民主進步黨 (10)
+          </button>
+          <button data-party="IND" class="party-btn px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:bg-slate-200">
+            無黨籍 (1)
+          </button>
+        </div>
+        <div class="text-[11px] text-slate-400 hidden sm:block">
+          藍色＝國民黨 • 綠色＝民進黨 • 灰色＝無黨籍
+        </div>
+      </div>
+
+      <!-- 22 縣市首長格狀卡片區 -->
+      <div id="mayorsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 max-h-60 overflow-y-auto pr-1">
+        <!-- JS 動態生成 -->
       </div>
     </section>
 
-    <!-- 區塊 3：當前選中當選人看板 + 政見進度 (左7欄) + Agent 每日情報與測試 (右5欄) -->
+    <!-- 區塊 3：當前選中首長看板 + 政見進度 (左7欄) + Agent 每日情報與測試 (右5欄) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
       <!-- 左側 7 欄：當前首長政見看板 -->
@@ -234,7 +241,7 @@
           <!-- JS 動態生成 -->
         </div>
 
-        <!-- 政策分類篩選與階段標準提示 -->
+        <!-- 政策分類篩選、階段篩選與搜尋列 -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
@@ -253,48 +260,39 @@
           </div>
 
           <!-- 分類 Filter Badges -->
-        <div id="categoryFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-1">
-          <button data-cat="ALL" class="cat-btn active-cat px-2.5 py-1 text-xs font-medium rounded-lg bg-blue-600 text-white">全部領域</button>
-        </div>
+          <div id="categoryFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+            <button data-cat="ALL" class="cat-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white">全部領域</button>
+          </div>
 
-        <!-- 新增：依履約階段篩選 -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-          <span class="text-xs font-medium text-slate-600 dark:text-slate-400">履約階段篩選：</span>
-          <select
-            id="statusFilterSelect"
-            aria-label="依履約階段篩選政見"
-            class="text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option value="ALL">全部階段</option>
-            <option value="NOT_STARTED">尚未啟動 (0%)</option>
-            <option value="PLANNING">規劃研議中 (25%)</option>
-            <option value="LEGISLATION_PROCUREMENT">立法/預算推進中 (50%)</option>
-            <option value="PARTIAL_PILOT">部分試辦/部分達成 (75%)</option>
-            <option value="COMPLETED">已落實/達成指標 (100%)</option>
-            <option value="BLOCKED_ADJUSTED">受阻/評估調整</option>
-          </select>
-        </div>
+          <!-- 依履約階段篩選 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+            <span class="text-xs font-medium text-slate-600 dark:text-slate-400">履約階段篩選：</span>
+            <select
+              id="statusFilterSelect"
+              aria-label="依履約階段篩選政見"
+              class="text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="ALL">全部階段</option>
+              <option value="NOT_STARTED">尚未啟動 (0%)</option>
+              <option value="PLANNING">規劃研議中 (25%)</option>
+              <option value="LEGISLATION_PROCUREMENT">預算/審議推進中 (50%)</option>
+              <option value="PARTIAL_PILOT">部分落實/試辦中 (75%)</option>
+              <option value="COMPLETED">已落實/達成指標 (100%)</option>
+            </select>
+          </div>
 
-        <!-- 階段認定標準快速標示與政黨色彩圖例 -->
-        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="font-medium mr-1">客觀分級：</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">尚未啟動 0%</span>
+          <!-- 階段認定標準圖例 -->
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <span class="font-medium mr-1">客觀標準：</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">尚未啟動 0%</span>
             <span class="px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300">規劃研議 25%</span>
-            <span class="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">立法/預算推進 50%</span>
+            <span class="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">預算推進 50%</span>
             <span class="px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300">部分試辦 75%</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">已落實 100%</span>
-          </div>
-          <div class="flex items-center gap-2 border-t sm:border-t-0 pt-1.5 sm:pt-0 border-slate-100 dark:border-slate-800">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">進度色彩：</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>國民黨</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>民進黨</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>無黨籍</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">已達成 100%</span>
           </div>
         </div>
-      </div>
 
-      <!-- 政見卡片清單 -->
+        <!-- 政見卡片清單 -->
         <div id="promisesContainer" class="space-y-3">
           <!-- JS 動態繪製政見卡片 -->
         </div>
@@ -321,7 +319,7 @@
           <!-- 一鍵模擬當前首長的最新情報 -->
           <div class="space-y-2">
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-              ⚡ 一鍵載入今日最新新聞情境（模擬 2026/12/02 施政動態）
+              ⚡ 載入今日最新新聞情報（模擬 2026/12/02 施政動態）
             </label>
             <div id="presetNewsContainer" class="grid grid-cols-1 gap-2">
               <!-- JS 動態填入 -->
@@ -401,7 +399,7 @@
 
   <!-- 證據時間軸詳細 Modal 彈窗 -->
   <div id="timelineModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-scale-up">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div>
           <span id="modalCategoryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">交通建設</span>
@@ -413,7 +411,6 @@
       </div>
 
       <div class="p-5 overflow-y-auto space-y-4">
-        <!-- 狀態與量化指標 -->
         <div class="grid grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl text-xs">
           <div>
             <span class="text-slate-400">目前階段：</span>
@@ -429,7 +426,6 @@
           </div>
         </div>
 
-        <!-- 時間軸列表 -->
         <div>
           <h4 class="text-xs font-bold text-slate-900 dark:text-slate-200 mb-3 flex items-center gap-1.5">
             <span>📅 每日履約證據紀錄鏈 (Evidence Log)</span>
@@ -455,7 +451,7 @@
         <button id="closeApiModalBtn" type="button" class="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">✕</button>
       </div>
       <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-        本平台已內建智慧比對邏輯，<strong>不需填寫 API Key 即可自由模擬所有功能</strong>。若您希望由 Gemini 3 Flash / 2.5 Flash 進行真實語意推理，請在此貼上金鑰（僅存於您的瀏覽器 LocalStorage，絕不上傳後端）。
+        本平台已內建智慧比對邏輯，<strong>不需填寫 API Key 即可自由模擬所有功能</strong>。若您希望由 Gemini API 進行真實語意推理，請在此貼上金鑰（僅存於您的瀏覽器 LocalStorage，絕不上傳後端）。
       </p>
       <div>
         <label for="apiKeyField" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Google AI Studio API Key</label>
@@ -492,7 +488,7 @@
         </div>
         <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-2 border border-slate-200 dark:border-slate-700">
           <p class="font-bold text-slate-900 dark:text-slate-100">2. 免費定時執行排程（GitHub Actions）</p>
-          <p>在專案建立 <code>.github/workflows/daily.yml</code>，設定 <code>cron: '0 0 * * *'</code>（每天台灣時間早上 8 點執行一次）。排程會自動執行爬蟲或呼叫 News API 抓取各縣長關鍵字，並傳給免費層級的 Gemini API 比對。</p>
+          <p>在專案建立 <code>.github/workflows/daily.yml</code>，設定 <code>cron: '0 0 * * *'</code>（每天台灣時間早上 8 點執行一次）。排程會自動執行爬蟲或呼叫新聞來源抓取各縣長關鍵字，並傳給免費層級的 Gemini API 比對。</p>
         </div>
         <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-2 border border-slate-200 dark:border-slate-700">
           <p class="font-bold text-slate-900 dark:text-slate-100">3. 免費雲端資料庫（Supabase 免費版）</p>
@@ -513,7 +509,7 @@
       <p>© 2026 PromiseTracker TW 公民科技實驗計畫 • 遵循客觀、可查證、開放原始碼原則</p>
       <div class="flex items-center gap-4">
         <span>資料更新依據：中選會選舉公報、政府公報、主流可信新聞</span>
-        <button id="resetDemoBtn" type="button" class="text-rose-500 hover:underline">還原預設資料庫</button>
+        <button id="resetDemoBtn" type="button" class="text-rose-500 hover:underline">強制清除快取並還原</button>
       </div>
     </div>
   </footer>
@@ -521,10 +517,11 @@
   <!-- 核心 JavaScript 應用邏輯 -->
   <script>
     // =========================================================================
-    // 1. 2026 台灣 22 縣市長當選名單與政見資料庫 (包含選後交接期資料)
+    // 1. 2026 台灣 22 縣市長當選名單與政見資料庫 (完全校定正確版本)
+    // 國民黨 11 席 (藍色) / 民進黨 10 席 (綠色) / 無黨籍 1 席 (灰色)
     // =========================================================================
     const INITIAL_MAYORS = [
-      // 北部 7 縣市
+      // --- 中國國民黨 (11 席) ---
       {
         id: 'taipei',
         city: '臺北市',
@@ -556,17 +553,6 @@
             evidence: [
               { date: '2026-12-01', source: '都市更新處公報', summary: '市府法務局與都發局完成「台北市公辦都更自治條例」修法草案，排定新會期送審。', url: '#' }
             ]
-          },
-          {
-            id: 'tpe-03',
-            category: 'AI科技',
-            title: '北士科科技廊帶加速招商與市民智慧治理 AI 平台',
-            target: '吸引 20 家國際級邊緣運算與 AI 研發中心進駐',
-            status: 'PLANNING',
-            progress: 25,
-            evidence: [
-              { date: '2026-11-28', source: '產業發展局選後施政報告', summary: '產發局盤點 T16、T17 招商後續進度，成立 AI 招商專案輔導小組。', url: '#' }
-            ]
           }
         ]
       },
@@ -578,7 +564,7 @@
         party: '中國國民黨',
         badge: '新任首長 (交接中)',
         term: '第 5 屆 (2026-2030)',
-        slogan: '工程專業治理・捷運東環銜接・二胎社宅租期長展',
+        slogan: '工程專業治理・軌道建設123・二胎社宅租期長展',
         promises: [
           {
             id: 'ntpc-01',
@@ -598,18 +584,30 @@
             target: '新北市轄管與合作社宅保留 25% 優先配額給多子家庭並保障 20 年長期承租',
             status: 'NOT_STARTED',
             progress: 0,
-            evidence: [
-              { date: '2026-11-28', source: '競選政見白皮書建檔', summary: '列入 12/25 就職後城鄉局首波住宅辦法修正清單。', url: '#' }
-            ]
-          },
-          {
-            id: 'ntpc-03',
-            category: '青年就業',
-            title: '新北市青年創業第一桶金貸款上限由 200 萬調高至 500 萬元',
-            target: '提供 100% 利息補貼首年、擴大青年回鄉創生審查機制',
-            status: 'NOT_STARTED',
-            progress: 0,
             evidence: []
+          }
+        ]
+      },
+      {
+        id: 'taoyuan',
+        city: '桃園市',
+        region: 'NORTH',
+        name: '張善政',
+        party: '中國國民黨',
+        badge: '連任首長',
+        term: '第 4 屆 (2026-2030)',
+        slogan: '捷運綠線主線通車整備・半導體外圍廊帶・拒光電破壞農水庫',
+        promises: [
+          {
+            id: 'ty-01',
+            category: '交通建設',
+            title: '桃園捷運綠線北段進入實質試運轉與站點驗收',
+            target: '完成 G11 藝文特區至 G32 坑口站全線土建與機電整合測試',
+            status: 'PARTIAL_PILOT',
+            progress: 75,
+            evidence: [
+              { date: '2026-12-01', source: '捷運工程局新聞稿', summary: '綠線高架段列車動態行車測試順利，持續進行號誌系統最後驗收。', url: '#' }
+            ]
           }
         ]
       },
@@ -637,144 +635,11 @@
         ]
       },
       {
-        id: 'taoyuan',
-        city: '桃園市',
-        region: 'NORTH',
-        name: '張善政',
-        party: '中國國民黨',
-        badge: '連任首長',
-        term: '第 4 屆 (2026-2030)',
-        slogan: '捷運綠線主線通車整備・半導體外圍廊帶・拒光電破壞農水庫',
-        promises: [
-          {
-            id: 'ty-01',
-            category: '交通建設',
-            title: '桃園捷運綠線北段 2026 年底進入實質試運轉與站點驗收',
-            target: '完成 G11 藝文特區至 G32 坑口站全線土建與機電整合測試',
-            status: 'PARTIAL_PILOT',
-            progress: 75,
-            evidence: [
-              { date: '2026-12-01', source: '捷運工程局新聞稿', summary: '綠線高架段列車動態行車測試順利，持續進行號誌系統最後驗收。', url: '#' }
-            ]
-          },
-          {
-            id: 'ty-02',
-            category: '產業發展',
-            title: '龍科外圍產業園區土地規劃，承接先進封裝供應鏈進駐',
-            target: '劃設 150 公頃產業專區並完成用水用電專線協調',
-            status: 'PLANNING',
-            progress: 25,
-            evidence: []
-          }
-        ]
-      },
-      {
-        id: 'hsinchu_city',
-        city: '新竹市',
-        region: 'NORTH',
-        name: '高虹安',
-        party: '無黨籍',
-        badge: '交接就任',
-        term: '第 12 屆 (2026-2030)',
-        slogan: '新竹輕軌大新竹整合・關埔空橋全數動工・安心通學步道',
-        promises: [
-          {
-            id: 'hc-01',
-            category: '交通建設',
-            title: '推動新竹輕軌紅線（新竹車站－竹科－高鐵新竹站）跨縣市共推協議',
-            target: '與新竹縣政府簽署大新竹輕軌路網合作備忘錄並提報交通部',
-            status: 'PLANNING',
-            progress: 25,
-            evidence: [
-              { date: '2026-11-29', source: '竹市交通處說明', summary: '交通處已重啟與竹科管理局之路廊徵詢會議。', url: '#' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'hsinchu_county',
-        city: '新竹縣',
-        region: 'NORTH',
-        name: '楊文科',
-        party: '中國國民黨',
-        badge: '首長',
-        term: '第 12 屆 (2026-2030)',
-        slogan: 'AI 智慧園區二期・經國橋道路改善・頭前溪綠生活',
-        promises: [
-          {
-            id: 'hcc-01',
-            category: '產業科技',
-            title: 'AI 智慧園區滿租營運與產學研合作實驗室建立',
-            target: '引進 50 家軟硬體整合企業並提供 4000 個在地優質就業機會',
-            status: 'PARTIAL_PILOT',
-            progress: 75,
-            evidence: []
-          }
-        ]
-      },
-      {
-        id: 'yilan',
-        city: '宜蘭縣',
-        region: 'NORTH',
-        name: '林姿妙',
-        party: '中國國民黨',
-        badge: '首長',
-        term: '第 20 屆 (2026-2030)',
-        slogan: '高鐵延伸宜蘭場站特區・免費營養午餐加碼・在地長照',
-        promises: [
-          {
-            id: 'il-01',
-            category: '重大交通',
-            title: '高鐵宜蘭特區周邊都市計畫銜接與周邊聯絡道拓寬',
-            target: '配合鐵道局完成特定區徵收都市計畫草案公告',
-            status: 'PLANNING',
-            progress: 25,
-            evidence: []
-          }
-        ]
-      },
-
-      // 中部 5 縣市
-      {
-        id: 'taichung',
-        city: '臺中市',
-        region: 'CENTRAL',
-        name: '何欣純',
-        party: '民主進步黨',
-        badge: '新任首長 (交接中)',
-        term: '第 5 屆 (2026-2030)',
-        slogan: '2030 綠蔭倍增計畫・10分鐘綠蔭遊戲圈・捷運藍線綠線延伸',
-        promises: [
-          {
-            id: 'tc-01',
-            category: '環境綠化',
-            title: '推動「2030 綠蔭倍增」與「10分鐘綠蔭遊戲圈」改善全台中最熱遊具',
-            target: '完成全市 120 處公園遊具遮蔭設施、種植 5 萬株台灣原生抗旱遮蔭喬木',
-            status: 'PLANNING',
-            progress: 25,
-            evidence: [
-              { date: '2026-11-30', source: '市長交接籌備小組新聞稿', summary: '交接小組將「抗日曬公園綠蔭改造」列入就職 100 天首波盤點項目。', url: '#' }
-            ]
-          },
-          {
-            id: 'tc-02',
-            category: '重大交通',
-            title: '捷運藍線主體工程加速發包動工與綠線大坑/彰化延伸段綜合規劃',
-            target: '確保藍線於就任首年完成全線統包招標並實質開工',
-            status: 'LEGISLATION_PROCUREMENT',
-            progress: 50,
-            evidence: [
-              { date: '2026-12-01', source: '中市捷工處備查資料', summary: '捷運藍線土建細設文件整理完畢，待新市府團隊簽核上網招標。', url: '#' }
-            ]
-          }
-        ]
-      },
-      {
         id: 'miaoli',
         city: '苗栗縣',
         region: 'CENTRAL',
         name: '鍾東錦',
-        party: '無黨籍',
+        party: '中國國民黨',
         badge: '連任首長',
         term: '第 20 屆 (2026-2030)',
         slogan: '桃竹苗大矽谷竹南頭份擴區・觀光休閒農莊升級',
@@ -787,29 +652,6 @@
             status: 'PLANNING',
             progress: 25,
             evidence: []
-          }
-        ]
-      },
-      {
-        id: 'changhua',
-        city: '彰化縣',
-        region: 'CENTRAL',
-        name: '陳素月',
-        party: '民主進步黨',
-        badge: '新任首長 (交接中)',
-        term: '第 20 屆 (2026-2030)',
-        slogan: '彰化鐵路高架化全面動工・綠能收益回饋在地長照育兒',
-        promises: [
-          {
-            id: 'ch-01',
-            category: '軌道建設',
-            title: '彰化市鐵路高架化綜合規劃通過後儘速啟動細部設計',
-            target: '配合交通部排定 2027 年正式動工',
-            status: 'PLANNING',
-            progress: 25,
-            evidence: [
-              { date: '2026-11-29', source: '交接準備會', summary: '鐵路高架專案小組向新市長簡報中央核定最新時程。', url: '#' }
-            ]
           }
         ]
       },
@@ -835,28 +677,148 @@
         ]
       },
       {
-        id: 'yunlin',
-        city: '雲林縣',
-        region: 'CENTRAL',
-        name: '劉建國',
-        party: '民主進步黨',
+        id: 'hualien',
+        city: '花蓮縣',
+        region: 'EAST',
+        name: '游淑貞',
+        party: '中國國民黨',
         badge: '新任首長 (交接中)',
         term: '第 20 屆 (2026-2030)',
-        slogan: '國家級高齡醫學中心接軌・農工並進綠色智慧園區',
+        slogan: '安全回家的路・智慧韌性災後重建・有機農業升級',
         promises: [
           {
-            id: 'yl-01',
-            category: '醫療長照',
-            title: '爭取中央高齡醫學中心資源深入雲林 20 鄉鎮遠距居家照護',
-            target: '打造全覆蓋行動醫療巡迴車隊與社區健康快檢站',
+            id: 'hl-01',
+            category: '防災韌性',
+            title: '花蓮老舊建築耐震補強與地質敏感區即時監測系統建置',
+            target: '布建 300 處地滑微震動監測節點並輔導老宅耐震補強',
             status: 'PLANNING',
             progress: 25,
             evidence: []
           }
         ]
       },
+      {
+        id: 'taitung',
+        city: '臺東縣',
+        region: 'EAST',
+        name: '吳秀華',
+        party: '中國國民黨',
+        badge: '新任首長 (交接中)',
+        term: '第 20 屆 (2026-2030)',
+        slogan: '南迴醫療深化升級・慢經濟永續觀光・偏鄉智慧交通',
+        promises: [
+          {
+            id: 'tt-01',
+            category: '醫療衛生',
+            title: '南迴緊急醫療照護中心擴建並導入 24 小時遠距專科急診',
+            target: '達成偏遠部落 15 分鐘救護車與無人機 AED 急救網絡',
+            status: 'PLANNING',
+            progress: 25,
+            evidence: []
+          }
+        ]
+      },
+      {
+        id: 'penghu',
+        city: '澎湖縣',
+        region: 'ISLANDS',
+        name: '陳振中',
+        party: '中國國民黨',
+        badge: '新任首長 (交接中)',
+        term: '第 20 屆 (2026-2030)',
+        slogan: '澎湖離島海空交通優化・在地醫療常態專科進駐',
+        promises: [
+          {
+            id: 'ph-01',
+            category: '交通民生',
+            title: '台澎交通船旺季常態加開班次與機位保障機制',
+            target: '保障澎湖鄉親返鄉機位與緊急後送直升機專案維運',
+            status: 'PLANNING',
+            progress: 25,
+            evidence: []
+          }
+        ]
+      },
+      {
+        id: 'kinmen',
+        city: '金門縣',
+        region: 'ISLANDS',
+        name: '陳玉珍',
+        party: '中國國民黨',
+        badge: '新任首長 (交接中)',
+        term: '第 9 屆 (2026-2030)',
+        slogan: '金門國際和平經貿特區・通電通氣綠色島嶼・大橋全方位維護',
+        promises: [
+          {
+            id: 'km-01',
+            category: '經貿交通',
+            title: '爭取金門和平經貿特區自治條例與兩岸民生通水通電常態化',
+            target: '建立金門自由經貿先行示範區',
+            status: 'PLANNING',
+            progress: 25,
+            evidence: [
+              { date: '2026-11-29', source: '金門選後政策記者會', summary: '公布就任後前瞻經貿專案辦公室籌備進度。', url: '#' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lienchiang',
+        city: '連江縣 (馬祖)',
+        region: 'ISLANDS',
+        name: '王忠銘',
+        party: '中國國民黨',
+        badge: '連任首長',
+        term: '第 9 屆 (2026-2030)',
+        slogan: '馬祖新臺馬輪雙船營運・南竿北竿跨海大橋綜合規劃推進',
+        promises: [
+          {
+            id: 'lc-01',
+            category: '島際交通',
+            title: '南竿北竿跨海大橋綜合規劃送國發會核定並爭取工程預算',
+            target: '整合南北竿為一小時生活圈',
+            status: 'LEGISLATION_PROCUREMENT',
+            progress: 50,
+            evidence: []
+          }
+        ]
+      },
 
-      // 南部 5 縣市
+      // --- 民主進步黨 (10 席) ---
+      {
+        id: 'taichung',
+        city: '臺中市',
+        region: 'CENTRAL',
+        name: '何欣純',
+        party: '民主進步黨',
+        badge: '新任首長 (交接中)',
+        term: '第 5 屆 (2026-2030)',
+        slogan: '2030 綠蔭倍增計畫・10分鐘綠蔭遊戲圈・捷運藍線加速動工',
+        promises: [
+          {
+            id: 'tc-01',
+            category: '環境綠化',
+            title: '推動「2030 綠蔭倍增」與「10分鐘綠蔭遊戲圈」改善全台中最熱遊具',
+            target: '完成全市 120 處公園遊具遮蔭設施、種植 5 萬株台灣原生抗旱遮蔭喬木',
+            status: 'PLANNING',
+            progress: 25,
+            evidence: [
+              { date: '2026-11-30', source: '市長交接籌備小組新聞稿', summary: '交接小組將「抗日曬公園綠蔭改造」列入就職 100 天首波盤點項目。', url: '#' }
+            ]
+          },
+          {
+            id: 'tc-02',
+            category: '重大交通',
+            title: '捷運藍線主體工程加速發包動工與綠線大坑/彰化延伸段推動',
+            target: '確保藍線於就任首年完成全線統包招標並實質開工',
+            status: 'LEGISLATION_PROCUREMENT',
+            progress: 50,
+            evidence: [
+              { date: '2026-12-01', source: '中市捷工處備查資料', summary: '捷運藍線土建細設文件整理完畢，待新市府團隊簽核上網招標。', url: '#' }
+            ]
+          }
+        ]
+      },
       {
         id: 'tainan',
         city: '臺南市',
@@ -870,7 +832,7 @@
           {
             id: 'tn-01',
             category: '產業科技',
-            title: '打造「科技三軸心」：後壁農科、南科四期銜接沙崙 AI 綠能、臺南健康共照雲',
+            title: '打造「科技三軸心」：後壁農科、南科四期銜接沙崙 AI 綠能、健康共照雲',
             target: '引進 100 家半導體製程零組件與 AI 應用軟體企業設立南部據點',
             status: 'PLANNING',
             progress: 25,
@@ -933,14 +895,79 @@
         ]
       },
       {
+        id: 'hsinchu_county',
+        city: '新竹縣',
+        region: 'NORTH',
+        name: '鄭朝方',
+        party: '民主進步黨',
+        badge: '新任首長 (交接中)',
+        term: '第 20 屆 (2026-2030)',
+        slogan: '竹北美學治理擴大全縣・經國大橋交通智慧化・全齡友善文教',
+        promises: [
+          {
+            id: 'hcc-01',
+            category: '交通建設',
+            title: '經國大橋改善工程與跨頭前溪新橋綜合設計推動',
+            target: '打通竹北至新竹科學園區尖峰時段交通瓶頸',
+            status: 'PLANNING',
+            progress: 25,
+            evidence: []
+          }
+        ]
+      },
+      {
+        id: 'changhua',
+        city: '彰化縣',
+        region: 'CENTRAL',
+        name: '陳素月',
+        party: '民主進步黨',
+        badge: '新任首長 (交接中)',
+        term: '第 20 屆 (2026-2030)',
+        slogan: '彰化鐵路高架化全面動工・綠能收益回饋在地長照育兒',
+        promises: [
+          {
+            id: 'ch-01',
+            category: '軌道建設',
+            title: '彰化市鐵路高架化綜合規劃通過後儘速啟動細部設計',
+            target: '配合交通部排定 2027 年正式動工',
+            status: 'PLANNING',
+            progress: 25,
+            evidence: [
+              { date: '2026-11-29', source: '交接準備會', summary: '鐵路高架專案小組向新市長簡報中央核定最新時程。', url: '#' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'yunlin',
+        city: '雲林縣',
+        region: 'CENTRAL',
+        name: '劉建國',
+        party: '民主進步黨',
+        badge: '新任首長 (交接中)',
+        term: '第 20 屆 (2026-2030)',
+        slogan: '國家級高齡醫學中心接軌・農工並進綠色智慧園區',
+        promises: [
+          {
+            id: 'yl-01',
+            category: '醫療長照',
+            title: '爭取中央高齡醫學中心資源深入雲林 20 鄉鎮遠距居家照護',
+            target: '打造全覆蓋行動醫療巡迴車隊與社區健康快檢站',
+            status: 'PLANNING',
+            progress: 25,
+            evidence: []
+          }
+        ]
+      },
+      {
         id: 'chiayi_city',
         city: '嘉義市',
         region: 'SOUTH',
-        name: '黃敏惠',
-        party: '中國國民黨',
-        badge: '首長',
+        name: '王美惠',
+        party: '民主進步黨',
+        badge: '新任首長 (交接中)',
         term: '第 12 屆 (2026-2030)',
-        slogan: '西區大發展・嘉義輕軌藍線爭取・木都文創升級',
+        slogan: '嘉義輕軌路網爭取核定・西區大發展生活圈・基層庶民福利',
         promises: [
           {
             id: 'cyc-01',
@@ -957,17 +984,17 @@
         id: 'chiayi_county',
         city: '嘉義縣',
         region: 'SOUTH',
-        name: '翁章梁',
+        name: '蔡易餘',
         party: '民主進步黨',
-        badge: '首長',
+        badge: '新任首長 (交接中)',
         term: '第 20 屆 (2026-2030)',
-        slogan: '農工大縣邁向農工科技大縣・嘉義科學園區台積封裝廠投產',
+        slogan: '無人機國家隊基地升級・科學園區半導體供應鏈完整對接',
         promises: [
           {
             id: 'cy-01',
             category: '產業聚落',
-            title: '嘉義科學園區先進封裝廠周邊配套道路與水電工程如期完成',
-            target: '如期提供 100% 穩定自來水與專屬特高壓供電變電所',
+            title: '嘉義亞洲無人機研發中心二期與民雄航太園區如期如質推動',
+            target: '引進 50 家軍民通用無人機零組件製造商進駐',
             status: 'PARTIAL_PILOT',
             progress: 75,
             evidence: []
@@ -982,7 +1009,7 @@
         party: '民主進步黨',
         badge: '連任首長',
         term: '第 20 屆 (2026-2030)',
-        slogan: '高鐵延伸屏東六塊厝站特區・屏南快速道路啟動・全人長照',
+        slogan: '高鐵延伸屏東六塊厝站特區・屏南快速公路啟動・全人長照',
         promises: [
           {
             id: 'pt-01',
@@ -997,114 +1024,49 @@
           }
         ]
       },
-
-      // 東部 2 縣市
       {
-        id: 'hualien',
-        city: '花蓮縣',
-        region: 'EAST',
-        name: '徐榛蔚',
-        party: '中國國民黨',
-        badge: '首長',
-        term: '第 20 屆 (2026-2030)',
-        slogan: '花東安全回家的路・災後耐震智慧韌性城市・有機慢活',
-        promises: [
-          {
-            id: 'hl-01',
-            category: '防災韌性',
-            title: '花蓮老舊建築耐震補強與地質敏感區即時監測系統建置',
-            target: '布建 300 處地滑微震動監測節點並輔導老宅補強 2,000 戶',
-            status: 'LEGISLATION_PROCUREMENT',
-            progress: 50,
-            evidence: []
-          }
-        ]
-      },
-      {
-        id: 'taitung',
-        city: '臺東縣',
-        region: 'EAST',
-        name: '饒慶鈴',
-        party: '中國國民黨',
-        badge: '首長',
-        term: '第 20 屆 (2026-2030)',
-        slogan: '南迴醫療健康照護中心・臺東慢經濟深度永續觀光',
-        promises: [
-          {
-            id: 'tt-01',
-            category: '醫療衛生',
-            title: '大武緊急醫療照護中心擴建並導入 24 小時醫學中心專科遠距急診',
-            target: '達成南迴偏遠部落 15 分鐘救護車與無人機 AED 急救網絡',
-            status: 'PARTIAL_PILOT',
-            progress: 75,
-            evidence: []
-          }
-        ]
-      },
-
-      // 離島 3 縣市
-      {
-        id: 'penghu',
-        city: '澎湖縣',
-        region: 'ISLANDS',
-        name: '陳光復',
+        id: 'yilan',
+        city: '宜蘭縣',
+        region: 'NORTH',
+        name: '林國漳',
         party: '民主進步黨',
-        badge: '首長',
+        badge: '新任首長 (交接中)',
         term: '第 20 屆 (2026-2030)',
-        slogan: '澎湖離島常態化醫療直升機進駐・全人長者福利年金',
+        slogan: '高鐵延伸宜蘭場站特區都計・智慧農業升級・青年安心成家',
         promises: [
           {
-            id: 'ph-01',
-            category: '離島民生',
-            title: '保障離島緊急後送醫療直升機常駐與三總澎湖分院心導管手術室擴充',
-            target: '達成急重症黃金 60 分鐘內救治零轉診缺口',
-            status: 'COMPLETED',
-            progress: 100,
-            evidence: [
-              { date: '2026-11-20', source: '澎湖衛生局年度公報', summary: '澎湖駐地後送直升機全年出勤率達 99.2%，達成醫療承諾。', url: '#' }
-            ]
+            id: 'il-01',
+            category: '重大交通',
+            title: '高鐵宜蘭特區周邊都市計畫銜接與周邊聯絡道拓寬',
+            target: '配合鐵道局完成特定區徵收都市計畫草案公告',
+            status: 'PLANNING',
+            progress: 25,
+            evidence: []
           }
         ]
       },
+
+      // --- 無黨籍 (1 席) ---
       {
-        id: 'kinmen',
-        city: '金門縣',
-        region: 'ISLANDS',
-        name: '陳福海',
+        id: 'hsinchu_city',
+        city: '新竹市',
+        region: 'NORTH',
+        name: '高虹安',
         party: '無黨籍',
-        badge: '首長',
-        term: '第 9 屆 (2026-2030)',
-        slogan: '金門和平經貿特區・通電通氣綠色島嶼・金門大橋維護',
+        badge: '交接就任',
+        term: '第 12 屆 (2026-2030)',
+        slogan: '新竹輕軌跨縣市推動・關埔空橋全面完工・友善育兒安心通學',
         promises: [
           {
-            id: 'km-01',
-            category: '經貿交通',
-            title: '爭取金門兩岸通氣通電可行性評估與金門大橋智慧監測管理',
-            target: '大橋導入全時風速與載重疲勞智慧感測系統',
-            status: 'PARTIAL_PILOT',
-            progress: 75,
-            evidence: []
-          }
-        ]
-      },
-      {
-        id: 'lienchiang',
-        city: '連江縣 (馬祖)',
-        region: 'ISLANDS',
-        name: '王忠銘',
-        party: '中國國民黨',
-        badge: '首長',
-        term: '第 9 屆 (2026-2030)',
-        slogan: '馬祖海運新臺馬輪雙船營運・南竿北竿大橋綜合規劃爭取',
-        promises: [
-          {
-            id: 'lc-01',
-            category: '島際交通',
-            title: '南竿北竿跨海大橋綜合規劃送國發會核定並爭取編列工程預算',
-            target: '打通馬祖南北竿交通孤島，整合為一小時生活圈',
-            status: 'LEGISLATION_PROCUREMENT',
-            progress: 50,
-            evidence: []
+            id: 'hc-01',
+            category: '交通建設',
+            title: '推動新竹輕軌紅線（新竹車站－竹科－高鐵新竹站）跨縣市共推協議',
+            target: '與新竹縣政府簽署大新竹輕軌路網合作備忘錄並提報交通部',
+            status: 'PLANNING',
+            progress: 25,
+            evidence: [
+              { date: '2026-11-29', source: '竹市交通處說明', summary: '交通處重啟與竹科管理局之路廊徵詢會議。', url: '#' }
+            ]
           }
         ]
       }
@@ -1127,13 +1089,13 @@
         barColor: 'bg-sky-500'
       },
       LEGISLATION_PROCUREMENT: {
-        label: '立法/預算推進中',
+        label: '預算/審議推進中',
         percent: 50,
         badgeClass: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-300 dark:border-indigo-800',
         barColor: 'bg-indigo-600'
       },
       PARTIAL_PILOT: {
-        label: '部分試辦/部分達成',
+        label: '部分落實/試辦中',
         percent: 75,
         badgeClass: 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-300 dark:border-amber-800',
         barColor: 'bg-amber-500'
@@ -1143,12 +1105,6 @@
         percent: 100,
         badgeClass: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800',
         barColor: 'bg-emerald-600'
-      },
-      BLOCKED_ADJUSTED: {
-        label: '受阻/評估調整',
-        percent: 25,
-        badgeClass: 'bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border-rose-300 dark:border-rose-800',
-        barColor: 'bg-rose-500'
       }
     };
 
@@ -1157,7 +1113,7 @@
       if (partyName.includes('國民黨')) {
         return {
           key: 'KMT',
-          name: '國民黨',
+          name: '中國國民黨',
           accent: 'blue',
           barColor: 'bg-blue-600',
           barBg: 'bg-blue-100 dark:bg-blue-950/80',
@@ -1165,14 +1121,13 @@
           borderColor: 'border-blue-500',
           ringColor: 'ring-blue-500/20',
           activeBg: 'bg-blue-50/90 dark:bg-blue-950/60',
-          badgeClass: 'bg-blue-50 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200 dark:border-blue-800',
-          glowClass: 'shadow-blue-500/10'
+          badgeClass: 'bg-blue-50 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200 dark:border-blue-800'
         };
       }
-      if (partyName.includes('民進黨')) {
+      if (partyName.includes('民進黨') || partyName.includes('民主進步黨')) {
         return {
           key: 'DPP',
-          name: '民進黨',
+          name: '民主進步黨',
           accent: 'emerald',
           barColor: 'bg-emerald-600',
           barBg: 'bg-emerald-100 dark:bg-emerald-950/80',
@@ -1180,11 +1135,10 @@
           borderColor: 'border-emerald-500',
           ringColor: 'ring-emerald-500/20',
           activeBg: 'bg-emerald-50/90 dark:bg-emerald-950/60',
-          badgeClass: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800',
-          glowClass: 'shadow-emerald-500/10'
+          badgeClass: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
         };
       }
-      // 無黨籍或其他
+      // 無黨籍
       return {
         key: 'IND',
         name: '無黨籍',
@@ -1195,74 +1149,38 @@
         borderColor: 'border-slate-500',
         ringColor: 'ring-slate-500/20',
         activeBg: 'bg-slate-100/90 dark:bg-slate-800/60',
-        badgeClass: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300 border border-slate-300 dark:border-slate-700',
-        glowClass: 'shadow-slate-500/10'
+        badgeClass: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300 border border-slate-300 dark:border-slate-700'
       };
     }
 
     // =========================================================================
-    // 3. 模擬每日新聞情報庫（符合 2026/12/02 選後交接期情境）
-    // =========================================================================
-    const SIMULATED_DAILY_FEED = [
-      {
-        id: 'news-tpe-1202',
-        targetMayorId: 'taipei',
-        source: '市政即時通訊 (2026-12-02)',
-        date: '2026-12-02',
-        title: '蔣萬安市長主持都更專案會議，公辦都更放寬草案通過市務會議',
-        content: '台北市都市更新處今日召開專案會議，蔣萬安市長拍板確認公辦都更耐震危險建築門檻降至 80% 之自治條例修正案，已通過市務會議審查，預計 12 月底正式函送台北市議會審查。此外，工務局微森林計畫已完成大安區與南港區 4 處口袋基地選址。'
-      },
-      {
-        id: 'news-ntpc-1202',
-        targetMayorId: 'newtaipei',
-        source: '雙北聯合採訪 (2026-12-02)',
-        date: '2026-12-02',
-        title: '李四川拜會台北市政府，拍板汐東捷運南延東環段綜合規劃推進時程',
-        content: '新北市長當選人李四川上午率捷運交接小組拜會台北市府，雙方達成共識，汐東線銜接東環段將由新北捷運局主辦綜合規劃修正，李四川表示就任一週內將成立「軌道建設專案辦公室」加速推動。'
-      },
-      {
-        id: 'news-tc-1202',
-        targetMayorId: 'taichung',
-        source: '中台灣政經網 (2026-12-02)',
-        date: '2026-12-02',
-        title: '何欣純宣布就任後將簽署「台中綠蔭減碳承諾書」，首期綠蔭公園選定 30 處',
-        content: '台中市長當選人何欣純今日公佈首波市府小內閣成員名單，並重申上任後第一張公文將簽署「台中 2030 綠蔭倍增與兒童遊戲場涼感專案」，預計 2027 年上半年完成首批 30 處高溫公園遮蔭工程。'
-      },
-      {
-        id: 'news-tn-1202',
-        targetMayorId: 'tainan',
-        source: '大南方觀察報 (2026-12-02)',
-        date: '2026-12-02',
-        title: '陳亭妃就任前現勘烏山頭與白河水庫，宣示嚴格落實水庫水域零光電政策',
-        content: '台南市長當選人陳亭妃上午前往烏山頭水庫實地勘查，公開重申競選承諾：台南市境內主要水庫全面禁止設置浮動水上型太陽光電，經發局與環保局已著手起草地方自治管理條例初稿。'
-      },
-      {
-        id: 'news-kh-1202',
-        targetMayorId: 'kaohsiung',
-        source: '港都新聞網 (2026-12-02)',
-        date: '2026-12-02',
-        title: '賴瑞隆參訪金屬工業研究中心，宣布成立 5 億元傳產 AI 賦能轉型基金',
-        content: '高雄市長當選人賴瑞隆與在地鋼鐵、螺絲扣件業者座談，允諾就職後將由經發局主導成立 5 億元傳產 AI 賦能基金，加速南台灣傳產低碳轉型與導入智慧瑕疵檢測系統。'
-      }
-    ];
-
-    // =========================================================================
-    // 4. 狀態管理
+    // 3. 狀態管理 (強制清除舊有錯誤快取)
     // =========================================================================
     const LOCAL_KEY = 'promise_tracker_tw_state_2026';
+    const CACHE_VERSION_KEY = 'promise_tracker_tw_cache_version';
+    const CURRENT_CACHE_VERSION = 'v2.0-verified-2026-final';
     const SYNC_TIME_KEY = 'promise_tracker_tw_last_sync_2026';
     const API_KEY_STORAGE = 'promise_tracker_gemini_api_key';
-    const BUILD_TAG = 'v1.1-auto-sync';
 
     let mayorsData = loadMayorsData();
     let currentSelectedMayorId = 'taipei';
     let currentRegionFilter = 'ALL';
+    let currentPartyFilter = 'ALL';
     let currentCategoryFilter = 'ALL';
     let currentStatusFilter = 'ALL';
     let currentSearchKeyword = '';
 
     function loadMayorsData() {
       try {
+        const storedVersion = localStorage.getItem(CACHE_VERSION_KEY);
+        // 若版本不符合最新核定版，強制清除舊儲存並載入正確名單
+        if (storedVersion !== CURRENT_CACHE_VERSION) {
+          console.log(`[升級快取] 偵測到舊版本 (${storedVersion})，強制重設為最新核定版 ${CURRENT_CACHE_VERSION}`);
+          localStorage.setItem(CACHE_VERSION_KEY, CURRENT_CACHE_VERSION);
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(INITIAL_MAYORS));
+          return JSON.parse(JSON.stringify(INITIAL_MAYORS));
+        }
+
         const raw = localStorage.getItem(LOCAL_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
@@ -1271,7 +1189,7 @@
           }
         }
       } catch (e) {
-        console.warn('載入本地儲存失敗，使用內建資料庫');
+        console.warn('載入本地儲存失敗，使用最新校正資料庫');
       }
       return JSON.parse(JSON.stringify(INITIAL_MAYORS));
     }
@@ -1279,6 +1197,7 @@
     function saveMayorsData() {
       try {
         localStorage.setItem(LOCAL_KEY, JSON.stringify(mayorsData));
+        localStorage.setItem(CACHE_VERSION_KEY, CURRENT_CACHE_VERSION);
         const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
         localStorage.setItem(SYNC_TIME_KEY, nowStr);
         updateSyncTimestampDisplay(nowStr);
@@ -1291,7 +1210,7 @@
       const el = document.getElementById('lastSyncTimestamp');
       if (!el) return;
       const saved = customTime || localStorage.getItem(SYNC_TIME_KEY);
-      el.textContent = saved ? `${saved} (${BUILD_TAG})` : `2026-12-02 16:41 CST (${BUILD_TAG})`;
+      el.textContent = saved ? `${saved} (${CURRENT_CACHE_VERSION})` : `2026-12-02 17:00 CST (${CURRENT_CACHE_VERSION})`;
     }
 
     function getApiKey() {
@@ -1299,11 +1218,57 @@
     }
 
     // =========================================================================
-    // 5. 渲染函式群
+    // 4. 今日新聞情報模擬樣本 (用於比對測試)
+    // =========================================================================
+    const SIMULATED_DAILY_FEED = [
+      {
+        id: 'sim-01',
+        targetMayorId: 'taipei',
+        source: '市政工作通報',
+        date: '2026-12-02',
+        title: '臺北市法務局完成公辦都更自治條例修法草案審查',
+        content: '臺北市都市更新處與法務局今日召開跨局處研商會議，針對蔣萬安市長所提防災型公辦都更 80% 同意門檻放寬草案完成條文審查，排定新會期函送議會審議。'
+      },
+      {
+        id: 'sim-02',
+        targetMayorId: 'newtaipei',
+        source: '雙北捷運專案小組',
+        date: '2026-12-02',
+        title: '新北捷運局啟動汐東線銜接東環段跨市工作會談',
+        content: '新北市長當選人李四川指示捷運局團隊與台北捷運局成立工作小組，針對東湖銜接段共構軌道技術介面進行第一波可行性研討，落實軌道建設承諾。'
+      },
+      {
+        id: 'sim-03',
+        targetMayorId: 'taichung',
+        source: '台中市政府交接會議',
+        date: '2026-12-02',
+        title: '何欣純團隊將「綠蔭倍增與公園遮蔭」列入就任首波重大專案',
+        content: '市長交接籌備小組今日拜會建設局，盤點全市首波 30 處曝曬最嚴重之大型兒童遊具，研擬加裝涼感遮蔭棚與栽植抗熱喬木之預算編列。'
+      },
+      {
+        id: 'sim-04',
+        targetMayorId: 'tainan',
+        source: '南市水利與環保交接會議',
+        date: '2026-12-02',
+        title: '陳亭妃重申烏山頭與水庫保護區禁設光電原則',
+        content: '陳亭妃今日率交接小組聽取經發局與水利局光電審查簡報，重申主要水庫集水區禁止設置水上光電之政策底線，將啟動地方自治審查原則修訂。'
+      },
+      {
+        id: 'sim-05',
+        targetMayorId: 'kaohsiung',
+        source: '高雄市經發局專報',
+        date: '2026-12-02',
+        title: '賴瑞隆團隊啟動傳統產業生成式 AI 輔導方案籌備',
+        content: '賴瑞隆市長交接小組會商在地鋼鐵與螺絲公會，計畫於就職後半年內設立 5 億元傳產數位轉型基金，輔導首批示範工廠導入節能 AI 模型。'
+      }
+    ];
+
+    // =========================================================================
+    // 5. 畫面渲染函式
     // =========================================================================
     function updateCountdown() {
       const inaugurationDate = new Date('2026-12-25T09:00:00+08:00');
-      const now = new Date('2026-12-02T12:00:00+08:00'); // 依據 2026/12/02 基準
+      const now = new Date('2026-12-02T12:00:00+08:00');
       const diffMs = inaugurationDate - now;
       const days = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
       const el = document.getElementById('countdownDays');
@@ -1312,34 +1277,36 @@
 
     function updateGlobalMetrics() {
       let totalPromises = 0;
-      let planningCount = 0;
-      let budgetCount = 0;
-      let completedCount = 0;
       let totalEvidence = 0;
 
       mayorsData.forEach(m => {
         (m.promises || []).forEach(p => {
           totalPromises++;
-          if (p.status === 'PLANNING') planningCount++;
-          if (p.status === 'LEGISLATION_PROCUREMENT') budgetCount++;
-          if (p.status === 'COMPLETED') completedCount++;
           totalEvidence += (p.evidence || []).length;
         });
       });
 
       document.getElementById('totalPromisesMetric').innerHTML = `${totalPromises} <span class="text-xs font-normal text-slate-400">項</span>`;
-      document.getElementById('planningPromisesMetric').textContent = planningCount;
-      document.getElementById('budgetPromisesMetric').textContent = budgetCount;
-      document.getElementById('completedPromisesMetric').textContent = completedCount;
       document.getElementById('totalEvidenceMetric').innerHTML = `${totalEvidence} <span class="text-xs font-normal text-slate-400">則</span>`;
     }
 
     function renderMayorsGrid() {
       const grid = document.getElementById('mayorsGrid');
       const filtered = mayorsData.filter(m => {
-        if (currentRegionFilter === 'ALL') return true;
-        return m.region === currentRegionFilter;
+        const matchRegion = currentRegionFilter === 'ALL' || m.region === currentRegionFilter;
+        const pTheme = getPartyTheme(m.party);
+        const matchParty = currentPartyFilter === 'ALL' || pTheme.key === currentPartyFilter;
+        return matchRegion && matchParty;
       });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-6 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
+            此篩選條件下查無當選首長，請切換區域或政黨篩選。
+          </div>
+        `;
+        return;
+      }
 
       grid.innerHTML = filtered.map(m => {
         const isSelected = m.id === currentSelectedMayorId;
@@ -1492,7 +1459,7 @@
               <strong class="text-slate-700 dark:text-slate-300">承諾指標：</strong>${p.target}
             </p>
 
-            <!-- 政黨專屬色彩進度條（國民黨藍/民進黨綠/無黨籍灰） -->
+            <!-- 專屬政黨色彩進度條 -->
             <div class="w-full ${pTheme.barBg} h-2 rounded-full overflow-hidden">
               <div class="h-full ${pTheme.barColor} rounded-full transition-all duration-500" style="width: ${p.progress}%"></div>
             </div>
@@ -1570,7 +1537,7 @@
     }
 
     // =========================================================================
-    // 6. Agent 比對與進度推進核心 (支援本地嚴謹推理 + Gemini API)
+    // 6. Agent 比對與進度推進核心
     // =========================================================================
     async function executeAgentAnalysis(source, date, content) {
       const spinner = document.getElementById('agentSpinner');
@@ -1585,10 +1552,9 @@
         let analysisResult;
         if (apiKey) {
           analysisResult = await callGeminiApiEvaluation(apiKey, mayor, { source, date, content });
-          showToast('已完成 Gemini 3 Flash 即時語意評估！', 'success');
+          showToast('已完成 Gemini API 即時語意評估！', 'success');
         } else {
-          // 本地嚴謹比對引擎
-          await new Promise(r => setTimeout(r, 600)); // 模擬運算
+          await new Promise(r => setTimeout(r, 600));
           analysisResult = localSemanticEvaluation(mayor, { source, date, content });
           showToast('已完成本地 Agent 結構化評估！', 'success');
         }
@@ -1619,13 +1585,12 @@
         let newProgress = p.progress;
         let reason = '';
 
-        // 關鍵字語意交叉比對
         if (p.id === 'tpe-02' && (text.includes('公辦都更') || text.includes('自治條例') || text.includes('80%'))) {
           if (text.includes('通過') || text.includes('函送') || text.includes('排定')) {
             newStatus = 'LEGISLATION_PROCUREMENT';
             newProgress = Math.max(p.progress, 50);
             upgraded = true;
-            reason = '市務會議已通過修法草案並排定函送議會，落實「立法/預算推進中 (50%)」。';
+            reason = '市務會議已通過修法草案並排定函送議會，落實「預算/審議推進中 (50%)」。';
           }
         } else if (p.id === 'tpe-01' && (text.includes('微森林') || text.includes('口袋基地') || text.includes('3-30-300'))) {
           newStatus = 'PLANNING';
@@ -1636,7 +1601,7 @@
           newStatus = 'PLANNING';
           newProgress = Math.max(p.progress, 25);
           upgraded = true;
-          reason = '雙北成立軌道專案辦公室對接東環段，推進前期細部協調。';
+          reason = '雙北成立軌道專案小組對接東環段，推進前期細部協調。';
         } else if (p.id === 'tc-01' && (text.includes('綠蔭') || text.includes('遮蔭') || text.includes('遊戲圈'))) {
           newStatus = 'PLANNING';
           newProgress = Math.max(p.progress, 25);
@@ -1646,7 +1611,7 @@
           newStatus = 'PLANNING';
           newProgress = Math.max(p.progress, 25);
           upgraded = true;
-          reason = '親赴水庫現勘並啟動自治管理辦法草擬，由「尚未啟動」推進至「規劃研議中」。';
+          reason = '重申水庫禁設水上光電原則並啟動自治審查辦法草擬，由「尚未啟動」推進至「規劃研議中」。';
         } else if (p.id === 'kh-02' && (text.includes('ai') || text.includes('傳產') || text.includes('基金'))) {
           newStatus = 'PLANNING';
           newProgress = Math.max(p.progress, 25);
@@ -1681,7 +1646,7 @@
       
       const prompt = `
 你是一位嚴謹公正的「2026 台灣縣市長政見追蹤比對 Agent」。
-首長姓名：${mayor.name} (${mayor.city})
+首長姓名：${mayor.name} (${mayor.city}，${mayor.party})
 列管政見清單：${JSON.stringify(mayor.promises.map(p => ({ id: p.id, title: p.title, status: p.status, progress: p.progress })))}
 今日情報：
 來源：${payload.source} (${payload.date})
@@ -1689,7 +1654,7 @@
 
 規則：
 1. 嚴格客觀：若內文無實質進度，絕對不可隨意提高百分比。
-2. 階段標準：NOT_STARTED(0%), PLANNING(25%), LEGISLATION_PROCUREMENT(50%), PARTIAL_PILOT(75%), COMPLETED(100%), BLOCKED_ADJUSTED(25%)。
+2. 階段標準：NOT_STARTED(0%), PLANNING(25%), LEGISLATION_PROCUREMENT(50%), PARTIAL_PILOT(75%), COMPLETED(100%)。
 3. 輸出嚴格 JSON 格式：
 {
   "overallNote": "繁體中文整體簡評",
@@ -1770,7 +1735,6 @@
       `).join('');
     }
 
-    // 全局一鍵每日模擬更新
     function runGlobalDailySimulation() {
       let totalUpdated = 0;
       SIMULATED_DAILY_FEED.forEach(feed => {
@@ -1797,7 +1761,7 @@
     }
 
     // =========================================================================
-    // 7. 彈窗與互動事件
+    // 7. 彈窗與事件綁定
     // =========================================================================
     function openTimelineModal(promiseId) {
       let targetPromise = null;
@@ -1867,7 +1831,7 @@
     }
 
     function initEventListeners() {
-      // 區域切換
+      // 區域篩選
       document.querySelectorAll('#regionFilterBar .region-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('#regionFilterBar .region-btn').forEach(b => {
@@ -1882,7 +1846,20 @@
         });
       });
 
-      // 搜尋輸入
+      // 政黨篩選
+      document.querySelectorAll('#partyFilterBar .party-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#partyFilterBar .party-btn').forEach(b => {
+            b.classList.remove('bg-slate-800', 'text-white', 'dark:bg-slate-200', 'dark:text-slate-900');
+          });
+          btn.classList.add('bg-slate-800', 'text-white', 'dark:bg-slate-200', 'dark:text-slate-900');
+
+          currentPartyFilter = btn.getAttribute('data-party');
+          renderMayorsGrid();
+        });
+      });
+
+      // 搜尋關鍵字
       document.getElementById('promiseSearchInput').addEventListener('input', e => {
         currentSearchKeyword = e.target.value.trim();
         const mayor = mayorsData.find(m => m.id === currentSelectedMayorId) || mayorsData[0];
@@ -1896,10 +1873,10 @@
         renderPromisesList(mayor);
       });
 
-      // 一鍵每日模擬跑批按鈕
+      // 一鍵每日跑批按鈕
       document.getElementById('globalDailySimBtn').addEventListener('click', runGlobalDailySimulation);
 
-      // 手動提交自訂新聞表單
+      // 手動提交自訂新聞
       document.getElementById('customNewsForm').addEventListener('submit', e => {
         e.preventDefault();
         const source = document.getElementById('customSourceInput').value.trim();
@@ -1910,7 +1887,6 @@
         }
       });
 
-      // 預設今日日期
       document.getElementById('customDateInput').value = '2026-12-02';
 
       // 關閉 Timeline Modal
@@ -1956,17 +1932,21 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `PromiseTracker_TW_2026_${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `PromiseTracker_TW_2026_Final_${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
         showToast('已下載目前 22 縣市長政見與進度 JSON', 'success');
       });
 
-      // 重設示範資料
+      // 強制清除快取並還原
       document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        localStorage.removeItem(LOCAL_KEY);
+        localStorage.removeItem(CACHE_VERSION_KEY);
         mayorsData = JSON.parse(JSON.stringify(INITIAL_MAYORS));
         currentCategoryFilter = 'ALL';
         currentStatusFilter = 'ALL';
+        currentRegionFilter = 'ALL';
+        currentPartyFilter = 'ALL';
         currentSearchKeyword = '';
         document.getElementById('promiseSearchInput').value = '';
         document.getElementById('statusFilterSelect').value = 'ALL';
@@ -1974,7 +1954,7 @@
         renderMayorsGrid();
         renderSelectedMayorView();
         updateGlobalMetrics();
-        showToast('已重設為 2026 原始示範資料庫', 'info');
+        showToast('已強制清除快取，載入全新核定版資料庫！', 'info');
       });
 
       // 深色/淺色主題切換
