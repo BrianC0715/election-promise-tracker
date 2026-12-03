@@ -1,0 +1,39 @@
+name: Collect media leads
+
+# Media RSS feeds only keep ~3 hours of stories, so poll them every 2 hours.
+# Matching stories are queued in state/pending.json for the next daily run
+# (tier B: they can only reach the human review queue).
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writer
+  cancel-in-progress: false
+
+jobs:
+  leads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Collect leads
+        run: python -m agent.collect_leads
+      - name: Commit queue (state only; does not redeploy the site)
+        run: |
+          git config user.name "promise-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state
+          if git diff --cached --quiet; then echo "No new leads"; exit 0; fi
+          git commit -m "chore(state): queue media leads $(TZ=Asia/Taipei date '+%F %H:%M')"
+          git pull --rebase origin main
+          git push
