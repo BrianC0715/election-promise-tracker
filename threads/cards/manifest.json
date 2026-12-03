@@ -1,0 +1,90 @@
+{
+  "taipei": {
+    "file": "01_taipei.jpg",
+    "fingerprint": "d5cf63b311e6df54"
+  },
+  "newtaipei": {
+    "file": "02_newtaipei.jpg",
+    "fingerprint": "25bc579ca2c8de25"
+  },
+  "taoyuan": {
+    "file": "03_taoyuan.jpg",
+    "fingerprint": "8d6a6c9c8fab407f"
+  },
+  "taichung": {
+    "file": "04_taichung.jpg",
+    "fingerprint": "41dfb68b26e6294f"
+  },
+  "tainan": {
+    "file": "05_tainan.jpg",
+    "fingerprint": "a1361e3fee5a61fd"
+  },
+  "kaohsiung": {
+    "file": "06_kaohsiung.jpg",
+    "fingerprint": "a4700500ac725623"
+  },
+  "keelung": {
+    "file": "07_keelung.jpg",
+    "fingerprint": "f2cd8af53c1422ae"
+  },
+  "hsinchu_city": {
+    "file": "08_hsinchu_city.jpg",
+    "fingerprint": "512c2db7db513334"
+  },
+  "hsinchu_county": {
+    "file": "09_hsinchu_county.jpg",
+    "fingerprint": "50eae310755cb30e"
+  },
+  "miaoli": {
+    "file": "10_miaoli.jpg",
+    "fingerprint": "d394c7184e47ff7e"
+  },
+  "changhua": {
+    "file": "11_changhua.jpg",
+    "fingerprint": "73446261d7ecfb84"
+  },
+  "nantou": {
+    "file": "12_nantou.jpg",
+    "fingerprint": "e04c29593d2ce3ac"
+  },
+  "yunlin": {
+    "file": "13_yunlin.jpg",
+    "fingerprint": "70942ede0007f15b"
+  },
+  "chiayi_city": {
+    "file": "14_chiayi_city.jpg",
+    "fingerprint": "53c66c6fab442e03"
+  },
+  "chiayi_county": {
+    "file": "15_chiayi_county.jpg",
+    "fingerprint": "bea27f5f4ca06d8b"
+  },
+  "pingtung": {
+    "file": "16_pingtung.jpg",
+    "fingerprint": "12b6df2342cb50aa"
+  },
+  "yilan": {
+    "file": "17_yilan.jpg",
+    "fingerprint": "97e2ecfad41a9dd6"
+  },
+  "hualien": {
+    "file": "18_hualien.jpg",
+    "fingerprint": "b78a8ba8a1bcdced"
+  },
+  "taitung": {
+    "file": "19_taitung.jpg",
+    "fingerprint": "9003d99058c78ad4"
+  },
+  "penghu": {
+    "file": "20_penghu.jpg",
+    "fingerprint": "bbbf3bba35d31f58"
+  },
+  "kinmen": {
+    "file": "21_kinmen.jpg",
+    "fingerprint": "ade92da317a5472b"
+  },
+  "lienchiang": {
+    "file": "22_lienchiang.jpg",
+    "fingerprint": "b4bf469c983517ca"
+  }
+}

@@ -47,12 +47,25 @@
 | 看每次執行結果 | Actions 頁面每次執行的 Summary；或 `state/last_run.json` |
 | 新增或修正新聞來源 | 編輯 `config/sources.json`，本機用 `python -m agent.collect --county <id> --days 5` 測試 |
 | 調整模型、預算、回溯天數 | 編輯 `config/agent.json` |
+| 預覽／暫停 Threads 自動發文 | Actions → **Threads auto-post** → Run workflow（預設只預覽）；儲存庫變數 `THREADS_MODE` 設 `live` 才會發文，設 `off` 暫停 |
+
+## Threads 自動發文
+
+`.github/workflows/threads-post.yml` 透過 Threads 官方 API 發文，內容全部由網站資料套固定範本產生（不經 AI 改寫）：
+
+- 12:30：開站文、回報管道（12/6 起）、「為什麼都是 0%」（12/10–12/24，且仍全部未啟動時）、就職日（12/25）、每週一週報。
+- 20:30：22 縣市系列（每天一篇，依網站順序），之後在有進度階段變動的日子發「今日政見進度」。
+- 發文前會讀回帳號最近的貼文，已經發過的（包括手動發的）就跳過，重跑也不會重複發。
+- 縣市圖卡在 `threads/cards/`，`manifest.json` 記錄產生時的資料指紋；資料變了而圖卡沒重產，就自動改發純文字。
+- Secrets：`THREADS_ACCESS_TOKEN`（必要）、`THREADS_APP_SECRET`（把 1 小時權杖換成 60 天）、`THREADS_SECRET_WRITER`（只有本 repo Secrets 讀寫權限的 fine-grained token，用來自動延長權杖）。權杖不會出現在記錄裡。
+- 變數：`THREADS_MODE`（`off`／`dry-run`／`live`）、`THREADS_START`（選用，例如 `2026-12-25`：這天之前只預覽，當天 12:30 起自動發文）。
+- 網站不是公開狀態時（例如 Vercel 部署保護還開著）一律不發文，並開 Issue 提醒；開始日前一天若網站仍未公開，也會先開 Issue 提醒。
 
 ## 費用：0 元
 
 - Gemini 只使用**免費方案**模型（`config/agent.json` 的清單）；某模型當日免費額度用完會自動換下一個，全部用完就停止呼叫，隔天再繼續。
 - **請保持金鑰所屬的 Google Cloud 專案沒有連結帳單**：沒有帳單就不可能被收費，額度用完只會被拒絕。
-- GitHub Actions 公開 repo 免費；Vercel Hobby 方案免費。
+- GitHub Actions 公開 repo 免費；Vercel Hobby 方案免費；Threads API 免費。
 
 ## 專案結構
 
@@ -65,10 +78,12 @@ data/schema/               資料格式定義
 config/sources.json        官方新聞來源與來源分級
 config/agent.json          模型、額度、回溯天數等設定
 agent/                     每日 Agent（collect → match → judge → validate → apply）
+agent/threads_*.py         Threads 自動發文（貼文範本、排程與 API）
+threads/cards/             Threads 縣市圖卡與資料指紋
 state/                     已讀網址、待審清單、最近一次執行紀錄
 tools/build_baseline.py    由選舉公報轉錄建立初始資料
 tests/                     單元測試與端到端測試
-.github/workflows/         每日排程、審核指令、CI
+.github/workflows/         每日排程、審核指令、CI、Threads 發文
 ```
 
 ## 本機開發
