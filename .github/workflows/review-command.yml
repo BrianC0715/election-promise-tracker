@@ -1,0 +1,57 @@
+name: Review command
+
+# Owner/collaborators reply "/approve r20261226-01" or "/reject r20261226-02"
+# on a "needs-review" issue opened by the daily agent.
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: data-writer
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: >-
+      github.event.issue.pull_request == null &&
+      contains(github.event.issue.labels.*.name, 'needs-review') &&
+      (startsWith(github.event.comment.body, '/approve') || startsWith(github.event.comment.body, '/reject')) &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Apply decision
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          ACTOR: ${{ github.event.comment.user.login }}
+        run: python -m agent.review_cmd --body "$COMMENT_BODY" --actor "$ACTOR"
+
+      - name: Validate data before publishing
+        run: python -m agent.validate_data
+
+      - name: Commit and push
+        env:
+          ACTOR: ${{ github.event.comment.user.login }}
+        run: |
+          git config user.name "promise-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data state
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "chore(data): review decision by $ACTOR"
+          git pull --rebase origin main
+          git push
