@@ -1,0 +1,3945 @@
+{
+  "meta": {
+    "electionDate": "2026-11-28",
+    "termStart": "2026-12-25",
+    "termEnd": "2030-12-24",
+    "dataVersion": "v4.0-cec-bulletin",
+    "lastUpdated": "2026-12-02T19:55:46+08:00",
+    "lastRun": null,
+    "lastRunSummary": null,
+    "resultsNote": "當選人名單以中選會公告為準",
+    "methodologyNote": "政見摘自中選會選舉公報；進度只採計新任期政府官方文件，每筆附原文與連結。"
+  },
+  "mayors": [
+    {
+      "id": "taipei",
+      "city": "臺北市",
+      "region": "NORTH",
+      "name": "蔣萬安",
+      "party": "中國國民黨",
+      "incumbent": true,
+      "termLabel": "臺北市第 9 屆市長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "tpe-01",
+          "category": "都市更新與住宅",
+          "title": "提供1萬戶婚育居住資源並減免婚育家庭房屋稅、地價稅",
+          "target": "1萬戶婚育居住資源",
+          "quote": "提供1萬戶婚育居住資源・減免婚育家庭房屋稅、地價稅",
+          "keywords": [
+            [
+              "婚育",
+              "居住"
+            ],
+            [
+              "婚育",
+              "住宅"
+            ],
+            [
+              "婚育家庭",
+              "房屋稅"
+            ],
+            [
+              "婚育家庭",
+              "地價稅"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "臺北市政府於2026年8月19日宣布社會住宅導入20%婚育專屬配額、未來全市可提供1萬戶婚育居住資源，婚育家庭房屋稅與地價稅減至0元則待相關法制修正後落實。",
+            "url": "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=9FF6EE075E94B939"
+          }
+        },
+        {
+          "id": "tpe-02",
+          "category": "社會福利",
+          "title": "發放3萬元月子加菜金並補助醫療性凍卵",
+          "target": "3萬元月子加菜金",
+          "quote": "3萬元月子加菜金、醫療性凍卵補助",
+          "keywords": [
+            [
+              "月子加菜金"
+            ],
+            [
+              "凍卵",
+              "補助"
+            ],
+            [
+              "坐月子",
+              "補助"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "臺北市政府於2026年8月19日宣布「月子加菜金」每胎3萬元預計116年推出，醫療性凍卵補助上限由3萬2千元提高至7萬2千元預計116年1月實施。",
+            "url": "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=9FF6EE075E94B939"
+          }
+        },
+        {
+          "id": "tpe-03",
+          "category": "青年就業",
+          "title": "打造玉成AI青年職住基地、延吉青職培力基地",
+          "target": "玉成AI青年職住基地、延吉青職培力基地",
+          "quote": "打造玉成AI青年職住基地、延吉青職培力基地",
+          "keywords": [
+            [
+              "玉成AI青年職住基地"
+            ],
+            [
+              "延吉青職培力基地"
+            ],
+            [
+              "玉成",
+              "職住"
+            ],
+            [
+              "延吉",
+              "青職"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tpe-04",
+          "category": "經濟產業",
+          "title": "建置台北AI算力點與公共GPU算力中樞",
+          "target": "台北AI算力點、公共GPU算力中樞",
+          "quote": "建置台北AI算力點、公共GPU算力中樞",
+          "keywords": [
+            [
+              "GPU算力中樞"
+            ],
+            [
+              "AI算力點"
+            ],
+            [
+              "GPU",
+              "算力"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tpe-05",
+          "category": "交通建設",
+          "title": "建構捷運站周邊300公尺舒適步行圈",
+          "target": "捷運站周邊300公尺舒適步行圈",
+          "quote": "建構捷運站周邊300公尺舒適步行圈",
+          "keywords": [
+            [
+              "舒適步行圈"
+            ],
+            [
+              "捷運站",
+              "步行環境"
+            ],
+            [
+              "捷運站",
+              "300公尺"
+            ],
+            [
+              "捷運站",
+              "人行道"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tpe-06",
+          "category": "行政治理",
+          "title": "成立臺北市消費者保護基金會",
+          "target": "成立臺北市消費者保護基金會",
+          "quote": "率先成立臺北市消費者保護基金會，確保消費者權益",
+          "keywords": [
+            [
+              "消費者保護基金會"
+            ],
+            [
+              "消保基金會"
+            ],
+            [
+              "消費者保護",
+              "基金會",
+              "成立"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "newtaipei",
+      "city": "新北市",
+      "region": "NORTH",
+      "name": "李四川",
+      "party": "中國國民黨",
+      "incumbent": false,
+      "termLabel": "新北市第 5 屆市長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%96%B0%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "ntpc-01",
+          "category": "交通建設",
+          "title": "興建蘆社大橋並打造AI科技產業廊帶",
+          "target": "興建蘆社大橋",
+          "quote": "興建蘆社大橋，串聯北士科、蘆洲、五股，並串接板橋、土城、樹林、新店等科技產業聚落，打造AI科技產業廊帶。",
+          "keywords": [
+            [
+              "蘆社大橋"
+            ],
+            [
+              "AI科技產業廊帶"
+            ],
+            [
+              "科技廊帶",
+              "AI"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ntpc-02",
+          "category": "都市更新與住宅",
+          "title": "成立都更推動委員會，主動協助加速更新",
+          "target": "成立都更推動委員會",
+          "quote": "成立都更推動委員會，主動協助、排除障礙、加速更新，讓新北住得更安全。",
+          "keywords": [
+            [
+              "都更推動委員會"
+            ],
+            [
+              "都市更新推動委員會"
+            ],
+            [
+              "都更5夠力"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ntpc-03",
+          "category": "醫療長照",
+          "title": "推動蘆洲醫院、淡海新市鎮醫院等五大醫療建設",
+          "target": "蘆洲醫院、板橋醫療園區、淡海新市鎮醫院、土城醫療園區、擴建恩主公醫院",
+          "quote": "推動蘆洲醫院、板橋醫療園區、淡海新市鎮醫院、土城醫療園區、擴建恩主公醫院，補足醫療量能，讓市民就近就醫、安心看病。",
+          "keywords": [
+            [
+              "五大醫療建設"
+            ],
+            [
+              "蘆洲醫院"
+            ],
+            [
+              "淡海新市鎮醫院"
+            ],
+            [
+              "恩主公醫院",
+              "擴建"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ntpc-04",
+          "category": "育兒教育",
+          "title": "育嬰留停薪資補足100%",
+          "target": "育嬰留停薪資補足100%",
+          "quote": "育嬰留停薪資補足100% 安心陪伴孩子，收入不減",
+          "keywords": [
+            [
+              "育嬰留停",
+              "薪資"
+            ],
+            [
+              "育嬰留職停薪",
+              "補助"
+            ],
+            [
+              "育嬰留停",
+              "100%"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ntpc-05",
+          "category": "社會福利",
+          "title": "敬老卡點數可用於購物",
+          "target": "敬老卡點數可購物",
+          "quote": "敬老卡點數可購物 使用更方便，生活更自在",
+          "keywords": [
+            [
+              "敬老卡",
+              "購物"
+            ],
+            [
+              "敬老卡點數",
+              "消費"
+            ],
+            [
+              "敬老卡",
+              "擴大",
+              "使用"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ntpc-06",
+          "category": "青年就業",
+          "title": "青創貸款500萬，資金加陪跑",
+          "target": "青創貸款500萬",
+          "quote": "青創貸款500萬 資金加陪跑，創業更有底氣",
+          "keywords": [
+            [
+              "青創貸款"
+            ],
+            [
+              "青年創業貸款",
+              "500萬"
+            ],
+            [
+              "青創",
+              "陪跑"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "taoyuan",
+      "city": "桃園市",
+      "region": "NORTH",
+      "name": "張善政",
+      "party": "中國國民黨",
+      "incumbent": true,
+      "termLabel": "桃園市第 4 屆市長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%A1%83%E5%9C%92%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "ty-01",
+          "category": "交通建設",
+          "title": "力拚綠線北段七站年底通車，推動1環3心8線齊發捷運路網",
+          "target": "綠線北段七站年底通車",
+          "quote": "力拚綠線北段七站年底通車，推動「1環3心，8線齊發」捷運路網，結合幹線公車與桃小巴深入巷弄。",
+          "keywords": [
+            [
+              "綠線北段"
+            ],
+            [
+              "捷運綠線",
+              "通車"
+            ],
+            [
+              "1環3心"
+            ],
+            [
+              "8線齊發"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "桃園市政府捷運工程局2026年11月26日表示，綠線北段7站（G11至G15b）各項設施已就緒，號誌系統即將進入多列車動態測試，仍須完成初勘、履勘後才能通車。",
+            "url": "https://dorts.tycg.gov.tw/News_Content.aspx?n=23116&s=1999369"
+          }
+        },
+        {
+          "id": "ty-02",
+          "category": "都市更新與住宅",
+          "title": "推動可負擔住宅，2030年社宅完工萬戶",
+          "target": "2030年社宅完工萬戶",
+          "quote": "推動全國首創可負擔住宅，與2030年社宅完工萬戶並進，從租屋到成家都能降低負荷，讓青年在桃園有更多安居選擇。",
+          "keywords": [
+            [
+              "可負擔住宅"
+            ],
+            [
+              "社會住宅",
+              "完工"
+            ],
+            [
+              "社宅",
+              "萬戶"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ty-03",
+          "category": "醫療長照",
+          "title": "推進市立醫院一總院、三分院體系",
+          "target": "市立醫院一總院、三分院體系",
+          "quote": "推進市立醫院一總院、三分院體系，補足沿海與南桃園等地區醫療資源。",
+          "keywords": [
+            [
+              "市立醫院",
+              "總院"
+            ],
+            [
+              "市立醫院",
+              "分院"
+            ],
+            [
+              "醫療資源",
+              "沿海"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "桃園市政府2026年11月18日公告「變更中壢（龍岡地區）主要計畫（配合桃園市立醫院設置計畫）」等案，自2026年11月20日生效。",
+            "url": "https://ws.tycg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNjQvcmVsZmlsZS8xMDEyMS8xOTk5MTY5LzJjMmY1OGI0LTEwY2YtNDEyMi1hOTkwLWZjODM3Zjc5MTI0Yy5wZGY%3d&n=MTE1MTExOOWFrOWRii5wZGY%3d"
+          }
+        },
+        {
+          "id": "ty-04",
+          "category": "經濟產業",
+          "title": "以龍科三期與航空城為雙引擎發展半導體與航空物流",
+          "target": "龍科三期、航空城",
+          "quote": "以龍科三期與航空城為雙引擎，打造半導體、AI、智慧製造與航空物流基地，帶動中小企業升級與國際連結",
+          "keywords": [
+            [
+              "龍科三期"
+            ],
+            [
+              "航空城"
+            ],
+            [
+              "航空物流",
+              "基地"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ty-05",
+          "category": "觀光文化",
+          "title": "推動大型巨蛋與國際級藝文活動",
+          "target": "大型巨蛋",
+          "quote": "推動大型巨蛋與國際級藝文活動，打造運動設施、改善公園與公共空間",
+          "keywords": [
+            [
+              "大型巨蛋"
+            ],
+            [
+              "大巨蛋"
+            ],
+            [
+              "巨蛋",
+              "興建"
+            ],
+            [
+              "國際級",
+              "藝文活動"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ty-06",
+          "category": "環境與能源",
+          "title": "反對SRF進駐",
+          "target": "",
+          "quote": "反對SRF進駐，把健康政策從治療延伸到預防",
+          "keywords": [
+            [
+              "SRF"
+            ],
+            [
+              "固體再生燃料"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "partial",
+        "note": "縣市政府主網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只讀得到部分局處網站（桃園市政府社會局新聞稿、桃園市政府工務局最新消息）與媒體線索，其他局處的施政可能漏記。"
+      }
+    },
+    {
+      "id": "taichung",
+      "city": "臺中市",
+      "region": "CENTRAL",
+      "name": "何欣純",
+      "party": "民主進步黨",
+      "incumbent": false,
+      "termLabel": "臺中市第 5 屆市長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E4%B8%AD%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "tc-01",
+          "category": "社會福利",
+          "title": "生育補助加碼加倍，坐月子補助5萬元",
+          "target": "媽媽坐月子補助5萬元",
+          "quote": "生育補助加碼加倍，媽媽坐月子補助5萬元",
+          "keywords": [
+            [
+              "坐月子補助"
+            ],
+            [
+              "生育補助",
+              "加倍"
+            ],
+            [
+              "坐月子",
+              "5萬元"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tc-02",
+          "category": "育兒教育",
+          "title": "國中小午餐免費，餐標提高到80元",
+          "target": "國中小午餐免費、每週2天鮮乳3天水果、餐標80元",
+          "quote": "國中小午餐免費，每週2天鮮乳、3天水果，餐標提高到80元，讓孩子吃得健康安全",
+          "keywords": [
+            [
+              "午餐免費"
+            ],
+            [
+              "營養午餐",
+              "免費"
+            ],
+            [
+              "午餐",
+              "餐標",
+              "80元"
+            ],
+            [
+              "鮮乳",
+              "午餐"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tc-03",
+          "category": "青年就業",
+          "title": "成立青年局，專責青年事務",
+          "target": "成立青年局",
+          "quote": "青年追夢，市府當你後盾 □成立「青年局」，專責青年事務",
+          "keywords": [
+            [
+              "青年局"
+            ],
+            [
+              "青年事務局"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tc-04",
+          "category": "交通建設",
+          "title": "捷運藍線力拼完工、綠線延伸大坑4年內動工、橘線力拼動工",
+          "target": "藍線力拼完工；綠線延伸大坑4年內動工；橘線加速綜規、力拼動工",
+          "quote": "藍線力拼完工，綠線延伸大坑4年內動工，橘線加速綜規、力拼動工",
+          "keywords": [
+            [
+              "捷運藍線"
+            ],
+            [
+              "綠線延伸大坑"
+            ],
+            [
+              "捷運橘線"
+            ],
+            [
+              "大坑",
+              "綠線",
+              "動工"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tc-05",
+          "category": "經濟產業",
+          "title": "加速會展中心二館興建，發展會展經濟",
+          "target": "會展中心二館興建",
+          "quote": "加速會展中心二館興建，力拼會展經濟",
+          "keywords": [
+            [
+              "會展中心二館"
+            ],
+            [
+              "會展中心",
+              "二館"
+            ],
+            [
+              "會展中心",
+              "興建"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tc-06",
+          "category": "醫療長照",
+          "title": "補助帶狀疱疹疫苗施打，推動一里一活動中心",
+          "target": "補助帶狀疱疹（皮蛇）疫苗；一里一活動中心",
+          "quote": "補助帶狀疱疹（皮蛇）疫苗施打；推動一里一活動中心，增加日間托老、關懷據點",
+          "keywords": [
+            [
+              "帶狀疱疹",
+              "疫苗"
+            ],
+            [
+              "帶狀皰疹",
+              "疫苗"
+            ],
+            [
+              "皮蛇",
+              "疫苗"
+            ],
+            [
+              "一里一活動中心"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "tainan",
+      "city": "臺南市",
+      "region": "SOUTH",
+      "name": "陳亭妃",
+      "party": "民主進步黨",
+      "incumbent": false,
+      "termLabel": "臺南市第 5 屆市長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E5%8D%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "tn-01",
+          "category": "交通建設",
+          "title": "交通七彩行：國道四橫三縱、鐵路地下化與立體化、捷運輕軌",
+          "target": "",
+          "quote": "「交通七彩行」・國道四橫三縱・鐵路地下化與立體化・捷運.輕軌.自行車道.糖鐵五分車",
+          "keywords": [
+            [
+              "四橫三縱"
+            ],
+            [
+              "鐵路地下化"
+            ],
+            [
+              "鐵路立體化"
+            ],
+            [
+              "糖鐵",
+              "五分車"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tn-02",
+          "category": "觀光文化",
+          "title": "五大觀光軸：大新營、濱海藍帶、大目降、府城新豐等",
+          "target": "五大觀光軸",
+          "quote": "「五大觀光軸」・大新營觀光軸・曾文南科觀光軸・濱海藍帶觀光軸・大目降觀光軸・府城新豐觀光軸",
+          "keywords": [
+            [
+              "五大觀光軸"
+            ],
+            [
+              "觀光軸",
+              "大新營"
+            ],
+            [
+              "觀光軸",
+              "濱海藍帶"
+            ],
+            [
+              "觀光軸",
+              "大目降"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tn-03",
+          "category": "農漁業",
+          "title": "加強農漁業資訊平台、強化災損通報SOP、連結冷鏈與加工",
+          "target": "",
+          "quote": "「四季農漁業」・加強農漁業資訊平台・強化災損通報SOP・連結冷鏈與加工・建構行銷通路・建立台南品牌",
+          "keywords": [
+            [
+              "農漁業資訊平台"
+            ],
+            [
+              "災損通報"
+            ],
+            [
+              "冷鏈",
+              "農漁"
+            ],
+            [
+              "行銷通路",
+              "農漁"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tn-04",
+          "category": "社會福利",
+          "title": "全面盤點六都社福標準，不及其他五都者逐年補足",
+          "target": "",
+          "quote": "「福利六都齊」全面盤點六都各項社福標準 台南比不上其他五都 逐年逐步補足",
+          "keywords": [
+            [
+              "福利六都齊"
+            ],
+            [
+              "六都",
+              "社福"
+            ],
+            [
+              "社福標準"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "kaohsiung",
+      "city": "高雄市",
+      "region": "SOUTH",
+      "name": "賴瑞隆",
+      "party": "民主進步黨",
+      "incumbent": false,
+      "termLabel": "高雄市第 5 屆市長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%AB%98%E9%9B%84%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "kh-01",
+          "category": "經濟產業",
+          "title": "與民間成立產業升級基金，協助中小微企業升級",
+          "target": "成立產業升級基金",
+          "quote": "與民間成立「產業升級基金」，助中小微企業升級，基礎製造高值化",
+          "keywords": [
+            [
+              "產業升級基金"
+            ],
+            [
+              "中小微企業",
+              "升級"
+            ],
+            [
+              "產業升級",
+              "基金",
+              "民間"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "kh-02",
+          "category": "青年就業",
+          "title": "擴大實習補助並首創傳產轉正留任加碼獎勵",
+          "target": "傳產轉正留任加碼獎勵",
+          "quote": "擴大實習補助、首創傳產轉正留任加碼獎勵",
+          "keywords": [
+            [
+              "轉正留任"
+            ],
+            [
+              "傳產",
+              "留任",
+              "獎勵"
+            ],
+            [
+              "實習補助",
+              "青年"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "kh-03",
+          "category": "交通建設",
+          "title": "加速捷運黃紅紫線，推進國七、高屏二快並升級小港機場",
+          "target": "捷運黃、紅、紫線；國七、高屏二快、台61線、台86線、台39線；升級小港機場",
+          "quote": "加速捷運黃、紅、紫線等進度；推進國七、高屏二快、台61線、台86線、台39線；升級小港機場、增闢航點及廣體客機",
+          "keywords": [
+            [
+              "捷運黃線"
+            ],
+            [
+              "國道7號"
+            ],
+            [
+              "高屏二快"
+            ],
+            [
+              "小港機場",
+              "航點"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "kh-04",
+          "category": "社會福利",
+          "title": "生育補助每胎5萬元、育兒津貼每月最高1萬元",
+          "target": "生育補助每胎5萬元；育兒津貼每月最高1萬元",
+          "quote": "生育補助每胎5萬元、育兒津貼每月最高1萬元",
+          "keywords": [
+            [
+              "生育補助",
+              "5萬元"
+            ],
+            [
+              "育兒津貼",
+              "1萬元"
+            ],
+            [
+              "生育補助",
+              "每胎"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "kh-05",
+          "category": "育兒教育",
+          "title": "每年60小時延托券、一學區一公托、0至6歲每月1千元津貼",
+          "target": "每年60小時延托券；一學區一公托；0至6歲每月1千元津貼",
+          "quote": "每年60小時延托券、一學區一公托，0至6歲每月1千元津貼",
+          "keywords": [
+            [
+              "延托券"
+            ],
+            [
+              "一學區一公托"
+            ],
+            [
+              "公托",
+              "學區"
+            ],
+            [
+              "0至6歲",
+              "津貼"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "kh-06",
+          "category": "社會福利",
+          "title": "敬老卡每年1萬5千點並擴大用途",
+          "target": "敬老卡每年1萬5千點",
+          "quote": "敬老卡每年1萬5千點、擴大用途",
+          "keywords": [
+            [
+              "敬老卡",
+              "1萬5千點"
+            ],
+            [
+              "敬老卡",
+              "15000點"
+            ],
+            [
+              "敬老卡",
+              "擴大用途"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "partial",
+        "note": "縣市政府主網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只讀得到部分局處網站（高雄市政府交通局最新消息、高雄市政府經濟發展局新聞稿）與媒體線索，其他局處的施政可能漏記。"
+      }
+    },
+    {
+      "id": "keelung",
+      "city": "基隆市",
+      "region": "NORTH",
+      "name": "謝國樑",
+      "party": "中國國民黨",
+      "incumbent": true,
+      "termLabel": "基隆市第 20 屆市長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%9F%BA%E9%9A%86%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "kl-01",
+          "category": "交通建設",
+          "title": "全力推動基隆捷運計劃及基隆智慧科技園區",
+          "target": "",
+          "quote": "全力推動基隆捷運計劃及基隆智慧科技園區",
+          "keywords": [
+            [
+              "基隆捷運"
+            ],
+            [
+              "基隆智慧科技園區"
+            ],
+            [
+              "捷運",
+              "基隆"
+            ],
+            [
+              "智慧科技園區"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "基隆捷運主體工程已於2026年11月17日在社后機廠開工，北北基朝2033年完工目標推進。",
+            "url": "https://www.klcg.gov.tw/tw/klcg1/3168-324773.html"
+          }
+        },
+        {
+          "id": "kl-02",
+          "category": "經濟產業",
+          "title": "持續積極招商，引進AI資料中心及各項民間投資",
+          "target": "引進AI資料中心",
+          "quote": "持續積極招商，引進AI資料中心及各項民間投資",
+          "keywords": [
+            [
+              "AI資料中心"
+            ],
+            [
+              "資料中心",
+              "基隆"
+            ],
+            [
+              "招商",
+              "民間投資"
+            ],
+            [
+              "促參",
+              "招商"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "kl-03",
+          "category": "都市更新與住宅",
+          "title": "推進安樂一期六號基地、聯宏社區都更",
+          "target": "安樂一期六號基地、聯宏社區都更",
+          "quote": "成立都更專案辦公室，安樂一期六號基地、聯宏社區都更向前邁進",
+          "keywords": [
+            [
+              "聯宏社區"
+            ],
+            [
+              "安樂一期"
+            ],
+            [
+              "都更專案辦公室"
+            ],
+            [
+              "都更",
+              "基隆"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "聯宏社區海砂屋鑑定結果已於2026年9月25日公布，基隆市府宣示力拚年底招商重建，都更尚未完成。",
+            "url": "https://www.klcg.gov.tw/tw/klcg1/3168-322881.html"
+          }
+        },
+        {
+          "id": "kl-04",
+          "category": "醫療長照",
+          "title": "增加住宿式長照床位，設置銀髮健身俱樂部、提供老花眼鏡補助",
+          "target": "增加住宿式長照床位；設置銀髮健身俱樂部；提供老花眼鏡補助",
+          "quote": "推動長照3.0、增加住宿式長照床位、設置銀髮健身俱樂部、提供老花眼鏡補助、及加強獨居長者關懷",
+          "keywords": [
+            [
+              "住宿式長照"
+            ],
+            [
+              "銀髮健身俱樂部"
+            ],
+            [
+              "老花眼鏡",
+              "補助"
+            ],
+            [
+              "長照3.0"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "基隆市立醫院住宿式長照機構整修工程已於2026年5月4日開工，完工後住宿式床位將由27床增至126床。",
+            "url": "https://www.klcg.gov.tw/tw/klcg1/3168-316141.html"
+          }
+        },
+        {
+          "id": "kl-05",
+          "category": "交通建設",
+          "title": "全面汰換老舊公車為電動公車",
+          "target": "老舊公車全面汰換為電動公車",
+          "quote": "全面汰換老舊公車為電動公車、全市11座公私協力特色候車亭",
+          "keywords": [
+            [
+              "電動公車"
+            ],
+            [
+              "電動大客車",
+              "汰換"
+            ],
+            [
+              "汰換",
+              "公車"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "基隆市公車管理處新進電動公車已於2026年9月上路。",
+            "url": "https://www.klcg.gov.tw/tw/klcg1/3168-322622.html"
+          }
+        },
+        {
+          "id": "kl-06",
+          "category": "都市更新與住宅",
+          "title": "推動市區騎樓整平、污水下水道接管、電桿地下化",
+          "target": "",
+          "quote": "推動市區騎樓整平、污水下水道接管、電桿地下化，城市基礎設施升級，為長遠發展奠定基礎",
+          "keywords": [
+            [
+              "騎樓整平"
+            ],
+            [
+              "電桿地下化"
+            ],
+            [
+              "污水下水道",
+              "接管"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "基隆市府2025年2月10日表示將電纜下地列為未來兩年施政重點，並與台電推動忠二路、孝三路、東明路、東信路等路段電桿地下化。",
+            "url": "https://www.klcg.gov.tw/tw/klcg1/3168-297491.html"
+          }
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "hsinchu_city",
+      "city": "新竹市",
+      "region": "NORTH",
+      "name": "高虹安",
+      "party": "無黨籍",
+      "incumbent": true,
+      "termLabel": "新竹市第 12 屆市長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%96%B0%E7%AB%B9%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "hc-01",
+          "category": "交通建設",
+          "title": "興建延平、三民地下停車場，全力推動大新竹輕軌",
+          "target": "興建延平、三民地下停車場",
+          "quote": "興建延平、三民地下停車場，全力推動大新竹輕軌，改善通勤與停車環境",
+          "keywords": [
+            [
+              "大新竹輕軌"
+            ],
+            [
+              "延平",
+              "地下停車場"
+            ],
+            [
+              "三民",
+              "地下停車場"
+            ],
+            [
+              "輕軌",
+              "新竹"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "新竹市長高虹安於2026年8月24日宣布啟動三民公園地下停車場興建工程規劃作業，停車場尚在規劃階段。",
+            "url": "https://news.ltn.com.tw/news/life/breakingnews/5550444"
+          }
+        },
+        {
+          "id": "hc-02",
+          "category": "育兒教育",
+          "title": "持續興建K-12科技雙語示範學校，擴充智慧科技及雙語教育資源",
+          "target": "興建K-12科技雙語示範學校",
+          "quote": "未來持續興建K-12科技雙語示範學校，擴充各校智慧科技、雙語及國際教育資源",
+          "keywords": [
+            [
+              "K-12科技雙語"
+            ],
+            [
+              "雙語示範學校"
+            ],
+            [
+              "K-12",
+              "雙語",
+              "學校"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "hc-03",
+          "category": "都市更新與住宅",
+          "title": "持續推動4,000戶社宅，青年租金補貼提升至一年1萬元",
+          "target": "4,000戶社會住宅；青年租金加碼補貼提升至一年1萬元；開辦弱勢家庭租金加碼補貼",
+          "quote": "持續推動4,000戶社會住宅，青年租金加碼補貼再提升至一年1萬元，並開辦弱勢家庭租金加碼補貼，減輕青年及家庭居住負擔",
+          "keywords": [
+            [
+              "社會住宅"
+            ],
+            [
+              "青年租金"
+            ],
+            [
+              "租金",
+              "加碼補貼"
+            ],
+            [
+              "弱勢家庭",
+              "租金"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "新竹市「新竹好好租─青年租金加碼補貼」已於2026年由每戶每年6千元提高至7千元，尚未達1萬元。",
+            "url": "https://estate.ltn.com.tw/article/27444"
+          }
+        },
+        {
+          "id": "hc-04",
+          "category": "經濟產業",
+          "title": "擴大發放市場加倍券，推動南門市場及果菜市場改遷建",
+          "target": "南門市場及果菜市場改遷建",
+          "quote": "擴大發放市場加倍券，帶動傳統市場與周邊商圈消費；未來全力推動南門市場及果菜市場改遷建，改善市場環境與營運機能",
+          "keywords": [
+            [
+              "市場加倍券"
+            ],
+            [
+              "南門市場"
+            ],
+            [
+              "果菜市場",
+              "遷建"
+            ],
+            [
+              "果菜市場",
+              "改建"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "新竹市政府已於2026年9月發放3萬張市場加倍券。",
+            "url": "https://news.ltn.com.tw/news/life/breakingnews/5579216"
+          }
+        },
+        {
+          "id": "hc-05",
+          "category": "其他",
+          "title": "推動興建新竹小巨蛋、兒少家庭福利館、赤土崎多功能社福大樓",
+          "target": "興建新竹小巨蛋、兒少家庭福利館、赤土崎多功能社福大樓、關埔空橋",
+          "quote": "持續推動興建新竹小巨蛋、兒少家庭福利館、赤土崎多功能社福大樓、關埔空橋等重大建設",
+          "keywords": [
+            [
+              "新竹小巨蛋"
+            ],
+            [
+              "兒少家庭福利館"
+            ],
+            [
+              "赤土崎",
+              "社福大樓"
+            ],
+            [
+              "關埔空橋"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "截至2026年11月，新竹小巨蛋仍在進行可行性研究評估、赤土崎樂活館仍在規劃，兒少家庭福利館持續推動中。",
+            "url": "https://news.ltn.com.tw/news/politics/breakingnews/5645122"
+          }
+        },
+        {
+          "id": "hc-06",
+          "category": "環境與能源",
+          "title": "加速客雅水資源回收中心擴建，提升污水下水道接管率",
+          "target": "客雅水資源回收中心擴建；提升公共污水下水道接管率",
+          "quote": "持續推動「喝好水」政策，改善供水管線與水質，加速客雅水資源回收中心擴建，提升公共污水下水道接管率",
+          "keywords": [
+            [
+              "客雅水資源回收中心"
+            ],
+            [
+              "喝好水"
+            ],
+            [
+              "污水下水道",
+              "接管率"
+            ],
+            [
+              "客雅",
+              "擴建"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "欣達環工已於2026年9月22日完成客雅水資源回收中心放流水回收再利用BTO案議約並取得再生水經營業許可，污水處理廠擴建工程尚待興建。",
+            "url": "https://ec.ltn.com.tw/article/breakingnews/5581890"
+          }
+        }
+      ],
+      "coverage": {
+        "level": "leads",
+        "note": "縣市政府網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只能以媒體報導為線索，且一律經人工確認後才更新；顯示「尚未啟動」不代表沒有進度。"
+      }
+    },
+    {
+      "id": "hsinchu_county",
+      "city": "新竹縣",
+      "region": "NORTH",
+      "name": "鄭朝方",
+      "party": "民主進步黨",
+      "incumbent": false,
+      "termLabel": "新竹縣第 20 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%96%B0%E7%AB%B9%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "hcc-01",
+          "category": "交通建設",
+          "title": "增設湖口第二交流道及二重交流道",
+          "target": "增設湖口第二交流道、二重交流道",
+          "quote": "串接國道及快速道路、增設湖口第二交流道、增設二重交流道。",
+          "keywords": [
+            [
+              "湖口第二交流道"
+            ],
+            [
+              "二重交流道"
+            ],
+            [
+              "交流道",
+              "湖口"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "hcc-02",
+          "category": "交通建設",
+          "title": "全面啟動YouBike前30分鐘免費",
+          "target": "YouBike前30分鐘免費",
+          "quote": "全面啟動YouBike前30分鐘免費。",
+          "keywords": [
+            [
+              "YouBike",
+              "前30分鐘"
+            ],
+            [
+              "YouBike",
+              "30分鐘免費"
+            ],
+            [
+              "公共自行車",
+              "免費"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "hcc-03",
+          "category": "育兒教育",
+          "title": "生育津貼提高為第一胎3萬、第二胎5萬、第三胎以上8萬元",
+          "target": "第一胎3萬元、第二胎5萬元、第三胎以上8萬元",
+          "quote": "生育津貼增為第一胎3萬元、第二胎5萬元、第三胎以上8萬元。",
+          "keywords": [
+            [
+              "生育津貼"
+            ],
+            [
+              "生育補助",
+              "第三胎"
+            ],
+            [
+              "生育補助",
+              "8萬"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "hcc-04",
+          "category": "社會福利",
+          "title": "65歲以上長者健保費全額補助不排富",
+          "target": "65歲以上健保費全額補助（不排富）",
+          "quote": "65歲以上健保費全額補助不排富、年金視財政狀況全面發放。",
+          "keywords": [
+            [
+              "健保費",
+              "65歲"
+            ],
+            [
+              "健保費",
+              "全額補助"
+            ],
+            [
+              "長者",
+              "健保費",
+              "補助"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "hcc-05",
+          "category": "青年就業",
+          "title": "青年首次創業最高支持30萬元並提供品牌行銷輔導",
+          "target": "青年首次創業最高30萬元",
+          "quote": "青年首次創業最高支持30萬元，提供品牌行銷輔導。",
+          "keywords": [
+            [
+              "首次創業"
+            ],
+            [
+              "青年創業",
+              "30萬"
+            ],
+            [
+              "青年創業",
+              "補助"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "hcc-06",
+          "category": "環境與能源",
+          "title": "全面升級縣內路燈為LED並於重要路段設特色燈具",
+          "target": "縣內路燈全面升級為LED路燈",
+          "quote": "全面升級縣內路燈為Led路燈，重要路段特色燈具（如竹北燈、自由之花），閃耀新竹縣。",
+          "keywords": [
+            [
+              "LED路燈"
+            ],
+            [
+              "路燈",
+              "LED"
+            ],
+            [
+              "路燈",
+              "升級"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "partial",
+        "note": "縣市政府主網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只讀得到部分局處網站（新竹縣政府衛生局最新消息、新竹縣政府文化局文化新聞）與媒體線索，其他局處的施政可能漏記。"
+      }
+    },
+    {
+      "id": "miaoli",
+      "city": "苗栗縣",
+      "region": "CENTRAL",
+      "name": "鍾東錦",
+      "party": "中國國民黨",
+      "incumbent": true,
+      "termLabel": "苗栗縣第 20 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%8B%97%E6%A0%97%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "text-layer"
+      },
+      "promises": [
+        {
+          "id": "ml-01",
+          "category": "經濟產業",
+          "title": "推動苗栗成為中台灣半導體重鎮",
+          "target": "",
+          "quote": "積極收攏桃竹苗大矽谷的產業紅利，推動苗栗成為中台灣半導體重鎮，讓企業進來、人才留下、建設到位、成果全民共享。",
+          "keywords": [
+            [
+              "半導體重鎮"
+            ],
+            [
+              "大矽谷"
+            ],
+            [
+              "半導體",
+              "招商"
+            ],
+            [
+              "半導體",
+              "苗栗"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ml-02",
+          "category": "交通建設",
+          "title": "逐步擴增高速與快速道路路網及交流道",
+          "target": "",
+          "quote": "打開交通瓶頸，高速與快速道路路網及交流道逐步擴增",
+          "keywords": [
+            [
+              "交流道"
+            ],
+            [
+              "快速道路"
+            ],
+            [
+              "高速公路",
+              "苗栗"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ml-03",
+          "category": "環境與能源",
+          "title": "水力、電力同步升級",
+          "target": "",
+          "quote": "水力電力同步升級，積攢與六都競爭的硬實力",
+          "keywords": [
+            [
+              "穩定供水"
+            ],
+            [
+              "供電",
+              "苗栗"
+            ],
+            [
+              "自來水",
+              "苗栗"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ml-04",
+          "category": "育兒教育",
+          "title": "持續推進陽明交通大學與科學園區實驗中學",
+          "target": "陽明交通大學、科學園區實驗中學",
+          "quote": "而教育是我們的根本，陽明交通大學、科學園區實驗中學，持續推進。",
+          "keywords": [
+            [
+              "陽明交通大學"
+            ],
+            [
+              "陽明交大"
+            ],
+            [
+              "科學園區實驗中學"
+            ],
+            [
+              "實驗中學",
+              "苗栗"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "國立陽明交通大學在後龍籌設的篤行學院及產學校區新建工程已於2026年11月2日動土，主體工程預定2028年6月完工，科學園區實驗高中則仍在爭取中。",
+            "url": "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=1009930"
+          }
+        },
+        {
+          "id": "ml-05",
+          "category": "觀光文化",
+          "title": "將山林轉化為觀光量能，環保與觀光齊頭並進",
+          "target": "",
+          "quote": "孕育山林且轉化成觀光量能，環保與觀光齊頭並進",
+          "keywords": [
+            [
+              "山林",
+              "觀光"
+            ],
+            [
+              "生態旅遊"
+            ],
+            [
+              "觀光",
+              "環保"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "changhua",
+      "city": "彰化縣",
+      "region": "CENTRAL",
+      "name": "陳素月",
+      "party": "民主進步黨",
+      "incumbent": false,
+      "termLabel": "彰化縣第 20 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%BD%B0%E5%8C%96%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "ch-01",
+          "category": "育兒教育",
+          "title": "生育津貼3/5/8萬、坐月子補助2萬及0-3歲養護津貼",
+          "target": "生育津貼3/5/8萬；坐月子補助2萬；0-3歲每年1.2萬養護津貼",
+          "quote": "加碼試管補助；生育津貼（3/5/8萬）；坐月子補助2萬；0-3歲每年1.2萬養護津貼；擴增公托。",
+          "keywords": [
+            [
+              "坐月子補助"
+            ],
+            [
+              "養護津貼"
+            ],
+            [
+              "生育津貼",
+              "彰化"
+            ],
+            [
+              "試管補助"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ch-02",
+          "category": "社會福利",
+          "title": "65歲以上長者健保全額補助、長青卡擴大折抵",
+          "target": "65歲以上健保全額補助",
+          "quote": "65歲以上健保全額補助；長青卡擴大折抵(計程車/門診/場館)；建構在地安老與失智守護網。",
+          "keywords": [
+            [
+              "長青卡"
+            ],
+            [
+              "健保",
+              "65歲"
+            ],
+            [
+              "健保費",
+              "長者",
+              "補助"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ch-03",
+          "category": "青年就業",
+          "title": "青創與購屋貸款200萬首二年免息",
+          "target": "貸款200萬首二年免息",
+          "quote": "青創與購屋貸款200萬首二年免息；打造創生基地；升級職涯學院；推動海外實習。",
+          "keywords": [
+            [
+              "青創",
+              "貸款"
+            ],
+            [
+              "購屋貸款",
+              "免息"
+            ],
+            [
+              "青年",
+              "貸款",
+              "利息"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ch-04",
+          "category": "農漁業",
+          "title": "公糧運費補助提高至每公斤1元、農職保全額補助",
+          "target": "公糧運費補助1元/kg；農職保全額補助",
+          "quote": "建置農產冷鏈中心；農職保全額補助；公糧運費補助提高至1元/kg；籌設彰化農產行銷公司；推動動保新農業。",
+          "keywords": [
+            [
+              "公糧運費"
+            ],
+            [
+              "農職保"
+            ],
+            [
+              "冷鏈中心",
+              "農產"
+            ],
+            [
+              "農產行銷公司"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ch-05",
+          "category": "交通建設",
+          "title": "推動彰化鐵路高架化與大車站計畫、台中捷運綠線延伸彰化",
+          "target": "彰化鐵路高架化與大車站計畫；台中捷運綠線延伸彰化",
+          "quote": "推動彰化鐵路高架化與大車站計畫、台中捷運綠線延伸彰化",
+          "keywords": [
+            [
+              "鐵路高架化"
+            ],
+            [
+              "大車站計畫"
+            ],
+            [
+              "捷運綠線",
+              "彰化"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ch-06",
+          "category": "觀光文化",
+          "title": "建置彰化PASS平台並推動鹿港歷史風景區再生",
+          "target": "彰化PASS平台",
+          "quote": "建置彰化 PASS 平台；推動鹿港歷史風景區再生；打造南東螺、北烏溪雙水岸觀光廊帶；活化舊城鐵道文化。",
+          "keywords": [
+            [
+              "彰化PASS"
+            ],
+            [
+              "彰化 PASS"
+            ],
+            [
+              "鹿港歷史風景區"
+            ],
+            [
+              "雙水岸",
+              "觀光廊帶"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "nantou",
+      "city": "南投縣",
+      "region": "CENTRAL",
+      "name": "許淑華",
+      "party": "中國國民黨",
+      "incumbent": true,
+      "termLabel": "南投縣第 20 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%8D%97%E6%8A%95%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "nt-01",
+          "category": "經濟產業",
+          "title": "開發草屯、南雲、旺來與茄冬產業園區，90家廠商進駐",
+          "target": "開發草屯、南雲、旺來、茄冬產業園區；90家廠商進駐",
+          "quote": "產業升級｜開發草屯、南雲、旺來與茄冬產業園區，90 家廠商進駐，拓展就業機會",
+          "keywords": [
+            [
+              "茄冬產業園區"
+            ],
+            [
+              "旺來產業園區"
+            ],
+            [
+              "南雲產業園區"
+            ],
+            [
+              "草屯產業園區"
+            ],
+            [
+              "產業園區",
+              "廠商進駐"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "竹山南雲產業園區開發計畫暨細部計畫已獲開發許可，南投縣政府於2026年6月20日公告許可函及定稿計畫書，園區尚待開發。",
+            "url": "https://www.nantou.gov.tw/big5/bureau/news_content.php?dptid=376480000AU180000&cid=2636&id=167233"
+          }
+        },
+        {
+          "id": "nt-02",
+          "category": "環境與能源",
+          "title": "啟動廚餘回收中心建置，落實垃圾減量",
+          "target": "啟動本縣廚餘回收中心建置",
+          "quote": "啟動本縣廚餘回收中心建置，從源頭落實垃圾減量",
+          "keywords": [
+            [
+              "廚餘回收中心"
+            ],
+            [
+              "有機廢棄物資源化中心"
+            ],
+            [
+              "廚餘",
+              "回收"
+            ],
+            [
+              "垃圾減量"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "南投縣環保局於2026年11月9日公布有機廢棄物資源化中心BOT案綜合評審會議紀錄，中心仍處民間投資人甄審階段、尚未興建。",
+            "url": "https://www.ntepb.gov.tw/news/Details.aspx?Parser=9,3,20,,,,16108"
+          }
+        },
+        {
+          "id": "nt-03",
+          "category": "育兒教育",
+          "title": "免費營養午餐每餐再加10元",
+          "target": "免費營養午餐每餐再加10元",
+          "quote": "免費營養午餐每餐再加 10 元，讓孩子吃得營養又健康",
+          "keywords": [
+            [
+              "免費營養午餐"
+            ],
+            [
+              "營養午餐",
+              "10元"
+            ],
+            [
+              "營養午餐",
+              "加碼"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "南投縣政府於2026年11月22日新聞稿表示，縣立高中及公立國中小營養午餐補助將自2027年2月起每生每餐加碼10元，尚未實施。",
+            "url": "https://www.nantou.gov.tw/big5/bureau/news_content.php?dptid=376480000AU240000&cid=75&id=169563"
+          }
+        },
+        {
+          "id": "nt-04",
+          "category": "都市更新與住宅",
+          "title": "開設鄉鎮青年諮詢站，青宅陸續完工",
+          "target": "開設鄉鎮青年諮詢站；青宅陸續完工",
+          "quote": "青年安居｜開設鄉鎮青年諮詢站、青宅陸續完工，鼓勵夢想南投生根",
+          "keywords": [
+            [
+              "青年諮詢站"
+            ],
+            [
+              "青年住宅"
+            ],
+            [
+              "青宅"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "南投市文化路青年住宅第1期已完工，南投縣政府自2025年4月26日起辦理讓售選屋。",
+            "url": "https://www.nantou.gov.tw/big5/bureau/news_content.php?dptid=376480000AU180000&cid=3305&id=160936"
+          }
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "yunlin",
+      "city": "雲林縣",
+      "region": "CENTRAL",
+      "name": "劉建國",
+      "party": "民主進步黨",
+      "incumbent": false,
+      "termLabel": "雲林縣第 20 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%9B%B2%E6%9E%97%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "yl-01",
+          "category": "醫療長照",
+          "title": "爭取高齡醫學暨健康福祉中心、台大虎尾醫院擴建拚醫學中心",
+          "target": "高齡醫學暨健康福祉中心39億；台大虎尾醫院擴建139億；斗六＋虎尾1,500床；拚醫學中心",
+          "quote": "爭取高齡醫學暨健康福祉中心39億，台大虎尾醫院擴建139億，斗六＋虎尾 1,500床，拚醫學中心。",
+          "keywords": [
+            [
+              "高齡醫學暨健康福祉中心"
+            ],
+            [
+              "台大虎尾醫院"
+            ],
+            [
+              "虎尾院區",
+              "擴建"
+            ],
+            [
+              "醫學中心",
+              "虎尾"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "yl-02",
+          "category": "社會福利",
+          "title": "65歲以上健保、假牙、皮蛇疫苗免費，敬老卡12000點",
+          "target": "65歲以上健保、裝假牙、打皮蛇疫苗免費；敬老卡12000點；敬老金最高18000元",
+          "quote": "65歲以上健保、裝假牙、打皮蛇疫苗都免費，敬老卡12000點、敬老金最高18000元",
+          "keywords": [
+            [
+              "敬老卡",
+              "12000點"
+            ],
+            [
+              "敬老金",
+              "18000元"
+            ],
+            [
+              "假牙",
+              "65歲"
+            ],
+            [
+              "皮蛇",
+              "疫苗"
+            ],
+            [
+              "帶狀皰疹",
+              "疫苗"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "yl-03",
+          "category": "交通建設",
+          "title": "完成斗六鐵路高架化及麥寮濁水溪堤防快速道路",
+          "target": "完成斗六鐵路高架化、麥寮濁水溪堤防快速道路；幸福小黃公車2.0、公共自行車2.0",
+          "quote": "擴大高鐵接駁專車、幸福小黃公車 2.0、公共自行車 2.0，完成斗六鐵路高架化、麥寮濁水溪堤防快速道路，大北港區南北新闢道路。",
+          "keywords": [
+            [
+              "斗六鐵路高架化"
+            ],
+            [
+              "濁水溪堤防快速道路"
+            ],
+            [
+              "幸福小黃"
+            ],
+            [
+              "大北港",
+              "新闢道路"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "yl-04",
+          "category": "農漁業",
+          "title": "打造AI農業雙技（科技+生技）園區，升級AI智慧農業",
+          "target": "AI農業雙技(科技+生技)園區；國家級動植物防檢疫中心10億",
+          "quote": "打造AI農業雙技(科技+生技)園區，升級AI智慧農業，冷鏈加工品牌及外銷，已爭取國家級動植物防檢疫中心10億。",
+          "keywords": [
+            [
+              "農業雙技"
+            ],
+            [
+              "動植物防檢疫中心"
+            ],
+            [
+              "AI智慧農業"
+            ],
+            [
+              "冷鏈",
+              "外銷"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "yl-05",
+          "category": "青年就業",
+          "title": "推動好薪安居成家計畫，一區域一AI青創基地",
+          "target": "一區域一AI青創基地；成家購屋補貼",
+          "quote": "推動好薪安居成家計畫，一區域一AI青創基地，創業加碼、成家購屋補貼。",
+          "keywords": [
+            [
+              "好薪安居成家計畫"
+            ],
+            [
+              "青創基地"
+            ],
+            [
+              "購屋補貼",
+              "青年"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "yl-06",
+          "category": "經濟產業",
+          "title": "打造AI無人機新創園區、醫療照護產業園區",
+          "target": "AI無人機新創園區；醫療照護產業園區；文化科技產業聚落",
+          "quote": "已爭取AI人才培育中心，打造AI 無人機新創園區，醫療照護產業園區，文化科技產業聚落。",
+          "keywords": [
+            [
+              "無人機新創園區"
+            ],
+            [
+              "醫療照護產業園區"
+            ],
+            [
+              "AI人才培育中心"
+            ],
+            [
+              "文化科技產業聚落"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "partial",
+        "note": "縣市政府主網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只讀得到部分局處網站（雲林縣環境保護局環保新聞）與媒體線索，其他局處的施政可能漏記。"
+      }
+    },
+    {
+      "id": "chiayi_city",
+      "city": "嘉義市",
+      "region": "SOUTH",
+      "name": "王美惠",
+      "party": "民主進步黨",
+      "incumbent": false,
+      "termLabel": "嘉義市第 12 屆市長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%98%89%E7%BE%A9%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "text-layer"
+      },
+      "promises": [
+        {
+          "id": "cyc-01",
+          "category": "經濟產業",
+          "title": "推動北港路沿線開發、擴大後湖工業區及周邊發展",
+          "target": "推動北港路沿線開發；擴大後湖工業區",
+          "quote": "推動北港路沿線開發、擴大後湖工業區及周邊發展，接續「大南方新矽谷」的國家資源",
+          "keywords": [
+            [
+              "後湖工業區"
+            ],
+            [
+              "北港路",
+              "開發"
+            ],
+            [
+              "大南方新矽谷"
+            ],
+            [
+              "百萬人口生活圈"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "cyc-02",
+          "category": "社會福利",
+          "title": "提供長輩交通津貼、敬老愛心車隊、健保費及假牙補助",
+          "target": "長輩交通津貼；敬老愛心車隊；健保費及假牙補助；增加樂齡活力據點",
+          "quote": "建立全齡照顧體系，提供長輩交通津貼、敬老愛心車隊、健保費及假牙補助，改善居家安全並增加樂齡活力據點",
+          "keywords": [
+            [
+              "長輩交通津貼"
+            ],
+            [
+              "敬老愛心車隊"
+            ],
+            [
+              "假牙補助"
+            ],
+            [
+              "健保費",
+              "長輩"
+            ],
+            [
+              "樂齡活力據點"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "cyc-03",
+          "category": "育兒教育",
+          "title": "補助學童全民英檢報名費、加碼育兒補助與營養午餐經費",
+          "target": "補助學童全民英檢報名費；建置幼兒園書館及社區運動據點",
+          "quote": "加碼育兒補助與營養午餐經費，增加國中小外語學習能量，補助學童全民英檢報名費，支持青年出國參賽及表演，建置幼兒園書館及社區運動據點",
+          "keywords": [
+            [
+              "全民英檢",
+              "報名費"
+            ],
+            [
+              "營養午餐",
+              "經費"
+            ],
+            [
+              "育兒補助"
+            ],
+            [
+              "社區運動據點"
+            ],
+            [
+              "出國參賽",
+              "補助"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "cyc-04",
+          "category": "觀光文化",
+          "title": "成立跨域文化觀光發展推動委員會，串聯森林鐵路與山海觀光",
+          "target": "成立跨域文化觀光發展推動委員會",
+          "quote": "成立跨域文化觀光發展推動委員會，以木都歷史、林業文化、美食及特色街區為核心，串聯森林鐵路與山海觀光",
+          "keywords": [
+            [
+              "跨域文化觀光發展推動委員會"
+            ],
+            [
+              "文化觀光",
+              "委員會"
+            ],
+            [
+              "森林鐵路",
+              "觀光"
+            ],
+            [
+              "木都"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "cyc-05",
+          "category": "交通建設",
+          "title": "加強高鐵站直達市區便利性，擴大公車及公共自行車路網",
+          "target": "",
+          "quote": "加強高鐵站直達市區的便利性，擴大公車及公共自行車路網。善用鐵路高架化後沿線的都市空間，多管齊下解決市區停車問題",
+          "keywords": [
+            [
+              "高鐵",
+              "市區",
+              "公車"
+            ],
+            [
+              "公共自行車"
+            ],
+            [
+              "鐵路高架化",
+              "沿線"
+            ],
+            [
+              "停車",
+              "市區"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "cyc-06",
+          "category": "都市更新與住宅",
+          "title": "興建婚育宅，完善托育服務",
+          "target": "興建婚育宅",
+          "quote": "興建婚育宅，完善托育服務，讓孩子健康成長、青年成家、長輩安心",
+          "keywords": [
+            [
+              "婚育宅"
+            ],
+            [
+              "婚育",
+              "住宅"
+            ],
+            [
+              "托育服務"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "chiayi_county",
+      "city": "嘉義縣",
+      "region": "SOUTH",
+      "name": "蔡易餘",
+      "party": "民主進步黨",
+      "incumbent": false,
+      "termLabel": "嘉義縣第 20 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%98%89%E7%BE%A9%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "cy-01",
+          "category": "經濟產業",
+          "title": "加速嘉義科學園區三期，強化水電基礎吸引供應鏈進駐",
+          "target": "加速嘉義科學園區三期；台積電持續擴廠",
+          "quote": "加速嘉義科學園區三期，強化水電基礎、讓台積電持續擴廠，吸引供應鏈進駐。",
+          "keywords": [
+            [
+              "嘉義科學園區",
+              "三期"
+            ],
+            [
+              "嘉科三期"
+            ],
+            [
+              "台積電",
+              "擴廠"
+            ],
+            [
+              "供應鏈",
+              "嘉科"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "cy-02",
+          "category": "育兒教育",
+          "title": "投入100億元重建老舊校舍，籌設矽光子半導體學院",
+          "target": "100億元重建老舊校舍；配置數位平板與整合型數位學生證；矽光子半導體學院籌設",
+          "quote": "投入100億元重建老舊校舍，推動AI智慧學習，配置數位平板與整合型數位學生證，強化雙語教學，提升學生國際競爭力。加速推動矽光子半導體學院籌設，培育在地半導體人才。",
+          "keywords": [
+            [
+              "老舊校舍",
+              "重建"
+            ],
+            [
+              "矽光子半導體學院"
+            ],
+            [
+              "數位學生證"
+            ],
+            [
+              "數位平板",
+              "學生"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "cy-03",
+          "category": "農漁業",
+          "title": "推動32.6億元現代化屠宰冷鏈廠與區域物流中心",
+          "target": "32.6億元現代化屠宰冷鏈廠與區域物流中心",
+          "quote": "推動32.6億元現代化屠宰冷鏈廠與區域物流中心，導入智慧農業科技補助，協助農漁民降低成本、提高收益。",
+          "keywords": [
+            [
+              "屠宰冷鏈廠"
+            ],
+            [
+              "屠宰",
+              "冷鏈"
+            ],
+            [
+              "區域物流中心"
+            ],
+            [
+              "智慧農業",
+              "補助"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "cy-04",
+          "category": "社會福利",
+          "title": "一鄉鎮一公托、生育津貼好孕369、敬老卡可搭計程車",
+          "target": "一鄉鎮一公托；生育津貼好孕369；重陽敬老金再加碼；敬老卡新增搭乘計程車",
+          "quote": "一鄉鎮一公托、生育津貼好孕369。重陽敬老金再加碼、敬老卡新增搭乘計程車等多元用途。",
+          "keywords": [
+            [
+              "好孕369"
+            ],
+            [
+              "一鄉鎮一公托"
+            ],
+            [
+              "敬老卡",
+              "計程車"
+            ],
+            [
+              "重陽敬老金"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "cy-05",
+          "category": "治安防災",
+          "title": "實施嘉科百年防洪計畫，以防洪標準倍增為目標",
+          "target": "防洪標準倍增；加速完成退水",
+          "quote": "以「防洪標準倍增」與「加速完成退水」為目標，實施嘉科百年防洪計畫，強化低窪聚落的「防水設施」，透過智慧防汛監測與抽水站升級",
+          "keywords": [
+            [
+              "百年防洪計畫"
+            ],
+            [
+              "防洪標準",
+              "倍增"
+            ],
+            [
+              "抽水站",
+              "升級"
+            ],
+            [
+              "智慧防汛"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "cy-06",
+          "category": "交通建設",
+          "title": "爭取新建嘉義國際機場，推動台82線分流高架",
+          "target": "爭取新建嘉義國際機場；台82線分流高架；六大產業路網星鏈計畫；30分鐘生活圈；台鐵水上、太保支線",
+          "quote": "爭取新建嘉義國際機場。推動台82線分流高架與六大產業路網星鏈計畫，打造30分鐘生活圈，提升通勤與物流效率。打造台鐵水上、太保支線。",
+          "keywords": [
+            [
+              "嘉義國際機場"
+            ],
+            [
+              "台82線",
+              "分流高架"
+            ],
+            [
+              "路網星鏈計畫"
+            ],
+            [
+              "太保",
+              "支線"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "leads",
+        "note": "縣市政府網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只能以媒體報導為線索，且一律經人工確認後才更新；顯示「尚未啟動」不代表沒有進度。"
+      }
+    },
+    {
+      "id": "pingtung",
+      "city": "屏東縣",
+      "region": "SOUTH",
+      "name": "周春米",
+      "party": "民主進步黨",
+      "incumbent": true,
+      "termLabel": "屏東縣第 20 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%B1%8F%E6%9D%B1%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "pt-01",
+          "category": "交通建設",
+          "title": "加速高鐵延伸、高屏二快，推動屏南快道及捷運延伸",
+          "target": "加速高鐵延伸、高屏二快進度；推動屏南快道、捷運延伸工程",
+          "quote": "加速高鐵延伸、高屏二快進度；推動屏南快道、捷運延伸工程。",
+          "keywords": [
+            [
+              "高屏二快"
+            ],
+            [
+              "屏南快道"
+            ],
+            [
+              "高鐵延伸",
+              "屏東"
+            ],
+            [
+              "捷運延伸",
+              "屏東"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "pt-02",
+          "category": "都市更新與住宅",
+          "title": "以高鐵特定區、屏東科學園區為核心啟動周邊都市更新",
+          "target": "高鐵特定區與屏東科學園區周邊都市更新；現代化新都心",
+          "quote": "以高鐵特定區與屏東科學園區為核心，啟動周邊「都市更新」，打造現代化新都心。",
+          "keywords": [
+            [
+              "高鐵特定區",
+              "都市更新"
+            ],
+            [
+              "屏東科學園區",
+              "都市更新"
+            ],
+            [
+              "新都心",
+              "屏東"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "pt-03",
+          "category": "育兒教育",
+          "title": "全面改善校園老舊廁所、操場，推動數位與雙語教學升級",
+          "target": "全面改善老舊廁所、操場；強化圖書設備",
+          "quote": "推動校園數位與雙語教學升級，全面改善老舊廁所、操場，強化圖書設備，縮短城鄉教育落差。",
+          "keywords": [
+            [
+              "老舊廁所"
+            ],
+            [
+              "操場",
+              "改善"
+            ],
+            [
+              "雙語教學",
+              "升級"
+            ],
+            [
+              "校園數位"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "pt-04",
+          "category": "農漁業",
+          "title": "強化農漁業冷鏈包裝設備，加碼香蕉防風柱等韌性設備",
+          "target": "農漁業冷鏈包裝等現代化設備；加碼強化香蕉防風柱等農業韌性設備",
+          "quote": "強化農漁業冷鏈包裝等現代化設備，佈局全球市場。加碼強化香蕉防風柱等農業韌性設備，減少災害損失。",
+          "keywords": [
+            [
+              "香蕉防風柱"
+            ],
+            [
+              "防風柱",
+              "香蕉"
+            ],
+            [
+              "冷鏈",
+              "包裝",
+              "農漁"
+            ],
+            [
+              "農業韌性設備"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "pt-05",
+          "category": "醫療長照",
+          "title": "建構全縣急重症跨鄉鎮支援網絡",
+          "target": "全縣急重症跨鄉鎮支援網絡",
+          "quote": "極大化縣內醫療量能，建構「全縣急重症跨鄉鎮支援網絡」。",
+          "keywords": [
+            [
+              "急重症跨鄉鎮支援網絡"
+            ],
+            [
+              "急重症",
+              "跨鄉鎮"
+            ],
+            [
+              "醫療量能",
+              "屏東"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "pt-06",
+          "category": "社會福利",
+          "title": "推動關懷據點2.0，增加非營利幼兒園及褓姆",
+          "target": "關懷據點2.0；增加非營利幼兒園及褓姆",
+          "quote": "落實「長照服務可及性，在地照顧零距離」與「關懷據點2.0」；增加非營利幼兒園及褓姆，讓長輩安心、年輕人減壓。",
+          "keywords": [
+            [
+              "關懷據點2.0"
+            ],
+            [
+              "關懷據點",
+              "2.0"
+            ],
+            [
+              "非營利幼兒園"
+            ],
+            [
+              "長照服務",
+              "零距離"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "leads",
+        "note": "縣市政府網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只能以媒體報導為線索，且一律經人工確認後才更新；顯示「尚未啟動」不代表沒有進度。"
+      }
+    },
+    {
+      "id": "yilan",
+      "city": "宜蘭縣",
+      "region": "NORTH",
+      "name": "林國漳",
+      "party": "民主進步黨",
+      "incumbent": false,
+      "termLabel": "宜蘭縣第 20 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%AE%9C%E8%98%AD%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "il-01",
+          "category": "社會福利",
+          "title": "敬老卡加碼為每月1千點、每年1萬2千點",
+          "target": "每月1千點、每年1萬2千點",
+          "quote": "敬老卡加碼：每月1千點、每年1萬2千點，多元使用",
+          "keywords": [
+            [
+              "敬老卡"
+            ],
+            [
+              "敬老",
+              "點數"
+            ],
+            [
+              "長者",
+              "點數"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "il-02",
+          "category": "育兒教育",
+          "title": "生育補助每胎3萬元並補助0-6歲掛號費及疫苗",
+          "target": "每胎3萬元；補助0-6歲掛號費及疫苗",
+          "quote": "生育補助加碼：每胎3萬元；補助0-6歲掛號費及疫苗",
+          "keywords": [
+            [
+              "生育補助"
+            ],
+            [
+              "生育津貼",
+              "宜蘭"
+            ],
+            [
+              "掛號費",
+              "疫苗",
+              "補助"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "il-03",
+          "category": "交通建設",
+          "title": "補助TPASS月票每年最高3千6百元",
+          "target": "每年最高3千6百元",
+          "quote": "通勤補助：補助TPASS月票每年最高3千6百元",
+          "keywords": [
+            [
+              "TPASS",
+              "補助"
+            ],
+            [
+              "TPASS",
+              "宜蘭"
+            ],
+            [
+              "通勤補助",
+              "月票"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "il-04",
+          "category": "農漁業",
+          "title": "農業保險補助95%並升級冷鏈、打造品牌",
+          "target": "農業保險補助95%",
+          "quote": "宜蘭好農：農業保險補助95%並升級冷鏈、打造品牌、拓展通路",
+          "keywords": [
+            [
+              "農業保險"
+            ],
+            [
+              "農業保險",
+              "95%"
+            ],
+            [
+              "冷鏈",
+              "農產品"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "il-05",
+          "category": "青年就業",
+          "title": "成立青年專責局處並辦理青年住宅",
+          "target": "成立青年專責局處",
+          "quote": "青年有未來：成立青年專責局處，辦理青年住宅，補助青年就業、創業",
+          "keywords": [
+            [
+              "青年專責"
+            ],
+            [
+              "青年局"
+            ],
+            [
+              "青年住宅"
+            ],
+            [
+              "青年事務",
+              "宜蘭"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "il-06",
+          "category": "環境與能源",
+          "title": "分年徵收五十二甲濕地核心區私有地並重議範圍",
+          "target": "分年徵收核心區私有地、重議範圍",
+          "quote": "保障五十二甲濕地居民權益：分年徵收核心區私有地、重議範圍，兼顧生態與居民權益",
+          "keywords": [
+            [
+              "五十二甲濕地"
+            ],
+            [
+              "五十二甲",
+              "徵收"
+            ],
+            [
+              "濕地",
+              "私有地"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "hualien",
+      "city": "花蓮縣",
+      "region": "EAST",
+      "name": "游淑貞",
+      "party": "中國國民黨",
+      "incumbent": false,
+      "termLabel": "花蓮縣第 20 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%8A%B1%E8%93%AE%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "hl-01",
+          "category": "交通建設",
+          "title": "推動觀光輕軌電車，串聯各鄉鎮東西橫向交通路網",
+          "target": "",
+          "quote": "推動觀光輕軌電車，串聯各鄉鎮東西橫向交通路網",
+          "keywords": [
+            [
+              "觀光輕軌"
+            ],
+            [
+              "輕軌電車"
+            ],
+            [
+              "輕軌",
+              "花蓮"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "hl-02",
+          "category": "經濟產業",
+          "title": "推動「花蓮+購」商圈集點平台並定期加碼消費回饋",
+          "target": "",
+          "quote": "串聯商圈推動「花蓮+購」集點平台，定期加碼消費回饋",
+          "keywords": [
+            [
+              "花蓮+購"
+            ],
+            [
+              "花蓮＋購"
+            ],
+            [
+              "集點平台"
+            ],
+            [
+              "商圈",
+              "消費回饋"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "hl-03",
+          "category": "行政治理",
+          "title": "成立智庫發展委員會及智慧公共事務溝通機制",
+          "target": "",
+          "quote": "設立即時化智慧公共事務溝通機制，成立智庫發展委員會",
+          "keywords": [
+            [
+              "智庫發展委員會"
+            ],
+            [
+              "智庫",
+              "委員會"
+            ],
+            [
+              "智慧公共事務"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "hl-04",
+          "category": "醫療長照",
+          "title": "增設社區長照聚點，輔以雲端科技醫療3.0",
+          "target": "",
+          "quote": "增設社區長照聚點，輔以雲端科技醫療3.0",
+          "keywords": [
+            [
+              "長照據點"
+            ],
+            [
+              "長照聚點"
+            ],
+            [
+              "雲端科技醫療"
+            ],
+            [
+              "社區",
+              "長照",
+              "增設"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "hl-05",
+          "category": "都市更新與住宅",
+          "title": "建制老屋健檢、延壽、耐震補強及危老重建配套",
+          "target": "",
+          "quote": "建制老屋健檢、延壽、耐震補強及危老重建配套",
+          "keywords": [
+            [
+              "老屋健檢"
+            ],
+            [
+              "耐震補強"
+            ],
+            [
+              "危老重建"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "hl-06",
+          "category": "農漁業",
+          "title": "發展有機智慧六級化農業，打造花蓮百大農產好禮",
+          "target": "",
+          "quote": "發展有機、智慧及六級化農業，打造花蓮百大農產好禮",
+          "keywords": [
+            [
+              "百大農產"
+            ],
+            [
+              "農產好禮"
+            ],
+            [
+              "六級化",
+              "農業"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "taitung",
+      "city": "臺東縣",
+      "region": "EAST",
+      "name": "吳秀華",
+      "party": "中國國民黨",
+      "incumbent": false,
+      "termLabel": "臺東縣第 20 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E6%9D%B1%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "tt-01",
+          "category": "青年就業",
+          "title": "設立青年專責單位及返鄉辦公室，建置青創基地與創業基金",
+          "target": "",
+          "quote": "設立青年專責單位及返鄉辦公室，整合住宅、就業、創業與育兒資源。建置青創基地、創業基金及一站式平台，提供資金、輔導及市場媒合。",
+          "keywords": [
+            [
+              "返鄉辦公室"
+            ],
+            [
+              "青年專責單位"
+            ],
+            [
+              "青創基地"
+            ],
+            [
+              "創業基金",
+              "青年"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tt-02",
+          "category": "社會福利",
+          "title": "分階段擴大65至69歲長者健保補助",
+          "target": "65至69歲長者健保補助",
+          "quote": "強化兒少、高齡及弱勢照顧，分階段擴大65至69歲長者健保補助。",
+          "keywords": [
+            [
+              "65至69歲",
+              "健保"
+            ],
+            [
+              "65歲至69歲",
+              "健保"
+            ],
+            [
+              "長者",
+              "健保補助"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tt-03",
+          "category": "育兒教育",
+          "title": "推動一鄉鎮一公托",
+          "target": "",
+          "quote": "推動一鄉鎮一公托，完善托育及親子支持，減輕家庭育兒負擔。",
+          "keywords": [
+            [
+              "一鄉鎮一公托"
+            ],
+            [
+              "公共托育"
+            ],
+            [
+              "公托",
+              "鄉鎮"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tt-04",
+          "category": "其他",
+          "title": "設置多功能全民運動館，興建國際標準室內溫水游泳池",
+          "target": "",
+          "quote": "設置多功能全民運動館，興建國際標準室內溫水游泳池，強化社區健康。",
+          "keywords": [
+            [
+              "溫水游泳池"
+            ],
+            [
+              "國際標準",
+              "游泳池"
+            ],
+            [
+              "全民運動館"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tt-05",
+          "category": "都市更新與住宅",
+          "title": "太平溪整治美化並活化鯉魚山",
+          "target": "",
+          "quote": "推動宜居永續花園城市。太平溪整治美化，活化鯉魚山，打造休閒、遊憩、親水新亮點。",
+          "keywords": [
+            [
+              "太平溪"
+            ],
+            [
+              "鯉魚山"
+            ],
+            [
+              "花園城市",
+              "宜居"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "tt-06",
+          "category": "農漁業",
+          "title": "設立智慧農業大學並持續擴大有機促進區",
+          "target": "",
+          "quote": "持續擴大有機促進區；設立智慧農業大學，推動智能農業。",
+          "keywords": [
+            [
+              "智慧農業大學"
+            ],
+            [
+              "有機促進區"
+            ],
+            [
+              "智能農業"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "partial",
+        "note": "縣市政府主網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只讀得到部分局處網站（臺東縣衛生局衛生新聞、臺東縣稅務局最新消息）與媒體線索，其他局處的施政可能漏記。"
+      }
+    },
+    {
+      "id": "penghu",
+      "city": "澎湖縣",
+      "region": "ISLANDS",
+      "name": "陳振中",
+      "party": "中國國民黨",
+      "incumbent": false,
+      "termLabel": "澎湖縣第 20 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%BE%8E%E6%B9%96%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "text-layer"
+      },
+      "promises": [
+        {
+          "id": "ph-01",
+          "category": "觀光文化",
+          "title": "升級媽祖園區並舉辦國際媽祖節",
+          "target": "",
+          "quote": "一、翻轉四季觀光：升級媽祖園區、辦國際媽祖節",
+          "keywords": [
+            [
+              "媽祖園區"
+            ],
+            [
+              "國際媽祖節"
+            ],
+            [
+              "媽祖",
+              "觀光"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ph-02",
+          "category": "交通建設",
+          "title": "延伸七美、望安機場跑道",
+          "target": "",
+          "quote": "二、優化交通運輸：提升海空運量；完善公車路網；延伸七美、望安機場跑道",
+          "keywords": [
+            [
+              "七美機場",
+              "跑道"
+            ],
+            [
+              "望安機場",
+              "跑道"
+            ],
+            [
+              "機場跑道",
+              "延長"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ph-03",
+          "category": "醫療長照",
+          "title": "服務滿三年醫護每月5,000元留任津貼",
+          "target": "服務滿三年醫護每月5,000元留任津貼",
+          "quote": "給予服務滿三年醫護每月5,000元留任津貼。",
+          "keywords": [
+            [
+              "醫護",
+              "留任津貼"
+            ],
+            [
+              "醫事人員",
+              "留任津貼"
+            ],
+            [
+              "護理人員",
+              "留任"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ph-04",
+          "category": "社會福利",
+          "title": "外籍看護家庭每月補助10,000元",
+          "target": "外籍看護家庭每月補助10,000元",
+          "quote": "外籍看護家庭每月補助10,000元。",
+          "keywords": [
+            [
+              "外籍看護",
+              "補助"
+            ],
+            [
+              "外籍看護家庭"
+            ],
+            [
+              "外看",
+              "補助"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ph-05",
+          "category": "育兒教育",
+          "title": "推動幼兒園免午餐點心費",
+          "target": "",
+          "quote": "六、全齡養育補助：推動幼兒園免午餐點心費",
+          "keywords": [
+            [
+              "幼兒園",
+              "午餐"
+            ],
+            [
+              "幼兒園",
+              "點心"
+            ],
+            [
+              "免午餐點心費"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "ph-06",
+          "category": "環境與能源",
+          "title": "設置新式氣化焚化爐（轉廢為能）並優化廚餘場",
+          "target": "",
+          "quote": "設置新式氣化焚化爐（轉廢為能）並優化廚餘場。",
+          "keywords": [
+            [
+              "氣化焚化爐"
+            ],
+            [
+              "氣化爐"
+            ],
+            [
+              "焚化爐",
+              "轉廢為能"
+            ],
+            [
+              "廚餘場"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "kinmen",
+      "city": "金門縣",
+      "region": "ISLANDS",
+      "name": "陳玉珍",
+      "party": "中國國民黨",
+      "incumbent": false,
+      "termLabel": "金門縣第 9 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%87%91%E9%96%80%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "image-reading"
+      },
+      "promises": [
+        {
+          "id": "km-01",
+          "category": "社會福利",
+          "title": "興建第二座大同之家並設置家戶遠端照護系統",
+          "target": "",
+          "quote": "為了要改變金門老人等安養床的不便，玉珍要建「第二座大同之家」，同時設置家戶遠端照護系統，讓遠在臺灣打拚的子女也能照看父母。",
+          "keywords": [
+            [
+              "第二座大同之家"
+            ],
+            [
+              "大同之家",
+              "興建"
+            ],
+            [
+              "遠端照護"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "km-02",
+          "category": "青年就業",
+          "title": "強化青年新創及文創輔導並成立基金",
+          "target": "",
+          "quote": "為了改變金門青年創業的不便，玉珍未來將強化青年新創及文創的輔導，成立基金，增加資源。",
+          "keywords": [
+            [
+              "青年",
+              "創業",
+              "基金"
+            ],
+            [
+              "新創",
+              "文創",
+              "輔導"
+            ],
+            [
+              "青年新創"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "km-03",
+          "category": "育兒教育",
+          "title": "籌建金門第一座坐月子中心並打造兒童室內新樂園",
+          "target": "",
+          "quote": "為讓新手媽媽能安心養子女，玉珍會籌建金門第一座坐月子中心，一站式育兒智慧平台，以及打造「兒童室內新樂園」。",
+          "keywords": [
+            [
+              "坐月子中心"
+            ],
+            [
+              "產後護理之家"
+            ],
+            [
+              "兒童室內新樂園"
+            ],
+            [
+              "育兒智慧平台"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "km-04",
+          "category": "醫療長照",
+          "title": "興建醫事人員宿舍大樓並提供轉診家屬陪病處所",
+          "target": "",
+          "quote": "所以玉珍會提供醫事人員更好的福利待遇，興建醫事人員宿舍大樓，加強在地醫療，還會提供陪同轉診來台的家屬安心陪病的處所。",
+          "keywords": [
+            [
+              "醫事人員宿舍"
+            ],
+            [
+              "醫護",
+              "宿舍"
+            ],
+            [
+              "轉診",
+              "陪病"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "km-05",
+          "category": "交通建設",
+          "title": "建一艘「台金客輪」，包一定比例機位供縣民優先使用",
+          "target": "",
+          "quote": "為了要改變鄉親交通的不便，玉珍要建一艘「台金客輪」，還要有包一定比例的機位提供金門縣民優先使用，讓金門鄉親往返方便",
+          "keywords": [
+            [
+              "台金客輪"
+            ],
+            [
+              "臺金客輪"
+            ],
+            [
+              "機位",
+              "縣民優先"
+            ],
+            [
+              "包機位"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        },
+        {
+          "id": "km-06",
+          "category": "觀光文化",
+          "title": "打造四季運動觀光品牌、推動追星演唱會觀光及夜間觀光場所",
+          "target": "",
+          "quote": "玉珍還會打造四季運動觀光品牌及推動追星演唱會觀光及打造夜間觀光場所，讓大家來金門觀光更有趣。",
+          "keywords": [
+            [
+              "運動觀光"
+            ],
+            [
+              "演唱會",
+              "觀光"
+            ],
+            [
+              "夜間觀光"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": []
+        }
+      ],
+      "coverage": {
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
+      }
+    },
+    {
+      "id": "lienchiang",
+      "city": "連江縣",
+      "region": "ISLANDS",
+      "name": "王忠銘",
+      "party": "中國國民黨",
+      "incumbent": true,
+      "termLabel": "連江縣第 9 屆縣長",
+      "promiseSource": {
+        "type": "中選會選舉公報",
+        "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%80%A3%E6%B1%9F%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+        "page": 1,
+        "transcriptMethod": "text-layer"
+      },
+      "promises": [
+        {
+          "id": "lc-01",
+          "category": "交通建設",
+          "title": "規劃新建「新新臺馬輪」改善離島交通",
+          "target": "",
+          "quote": "四、規劃新建「新新臺馬輪」，改善離島交通設計。",
+          "keywords": [
+            [
+              "新新臺馬輪"
+            ],
+            [
+              "新新台馬輪"
+            ],
+            [
+              "臺馬輪",
+              "新建"
+            ],
+            [
+              "台馬輪",
+              "新建"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "交通部航港局已啟動「新新臺馬輪」建置計畫，以9000噸級為目標並已提報交通部（馬祖日報2025年11月28日報導）。",
+            "url": "https://www.matsu-news.gov.tw/news/article/237047"
+          }
+        },
+        {
+          "id": "lc-02",
+          "category": "交通建設",
+          "title": "興建離島浮動平台，通暢人貨運輸",
+          "target": "",
+          "quote": "三、興建離島浮動平台，通暢人貨運輸。",
+          "keywords": [
+            [
+              "浮動平台"
+            ],
+            [
+              "浮動碼頭"
+            ],
+            [
+              "離島",
+              "浮動"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "東莒猛澳港浮動平台截至2026年10月15日仍在施工中。",
+            "url": "https://www.matsu-news.gov.tw/news/article/245270"
+          }
+        },
+        {
+          "id": "lc-03",
+          "category": "社會福利",
+          "title": "修改生育補助辦法，增加人工生育補助費",
+          "target": "",
+          "quote": "五、修改生育補助辦法，增加人工生育補助費。",
+          "keywords": [
+            [
+              "生育補助辦法"
+            ],
+            [
+              "人工生育",
+              "補助"
+            ],
+            [
+              "人工生殖",
+              "補助"
+            ],
+            [
+              "生育補助"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "連江縣政府2026年11月發布的社會福利手冊已列有人工生殖技術費用補助，修改生育補助辦法、提高補助費尚待完成。",
+            "url": "https://www.matsu-news.gov.tw/news/article/246045"
+          }
+        },
+        {
+          "id": "lc-04",
+          "category": "經濟產業",
+          "title": "擴大酒廠產能，推動大陸及國際白酒市場",
+          "target": "",
+          "quote": "六、擴大酒廠產能，積極推動大陸及國際白酒市場。",
+          "keywords": [
+            [
+              "酒廠",
+              "產能"
+            ],
+            [
+              "馬祖酒廠"
+            ],
+            [
+              "白酒",
+              "市場"
+            ]
+          ],
+          "trackability": "medium",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "馬祖酒廠新廠尚未完工，縣議會於2026年10月12日定期會質詢新廠進度。",
+            "url": "https://www.matsu-news.gov.tw/news/article/245191"
+          }
+        },
+        {
+          "id": "lc-05",
+          "category": "都市更新與住宅",
+          "title": "賡續推動四鄉五島社會住宅",
+          "target": "",
+          "quote": "九、賡續推動四鄉五島社會住宅，落實居住正義。",
+          "keywords": [
+            [
+              "社會住宅"
+            ],
+            [
+              "社宅"
+            ],
+            [
+              "四鄉五島",
+              "住宅"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "北竿「北竿好室」社會住宅新建工程進行中，截至2026年11月27日以整地及土方開挖為主。",
+            "url": "https://www.matsu-news.gov.tw/news/article/246426"
+          }
+        },
+        {
+          "id": "lc-06",
+          "category": "交通建設",
+          "title": "續推華信馬高航班星期三加班航線",
+          "target": "",
+          "quote": "十、續推華信馬高航班星期三加班航線。",
+          "keywords": [
+            [
+              "華信",
+              "馬高"
+            ],
+            [
+              "華信",
+              "加班"
+            ],
+            [
+              "馬祖",
+              "高雄",
+              "航班"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "縣長王忠銘於2026年12月2日拜會華信航空，爭取高雄－馬祖定期航線增班至每週三班。",
+            "url": "https://www.matsu-news.gov.tw/news/article/246572"
+          }
+        },
+        {
+          "id": "lc-07",
+          "category": "醫療長照",
+          "title": "推動免費肺癌篩檢",
+          "target": "",
+          "quote": "八、推動免費肺癌篩檢。",
+          "keywords": [
+            [
+              "肺癌篩檢"
+            ],
+            [
+              "低劑量",
+              "電腦斷層"
+            ],
+            [
+              "肺癌",
+              "篩檢",
+              "免費"
+            ]
+          ],
+          "trackability": "high",
+          "status": "NOT_STARTED",
+          "progress": 0,
+          "lastChanged": null,
+          "evidence": [],
+          "context": {
+            "text": "縣長王忠銘於2026年7月29日主管週報責成衛生局研議補助鄉親肺癌篩檢，尚未實施。",
+            "url": "https://www.matsu-news.gov.tw/news/article/243095"
+          }
+        }
+      ],
+      "coverage": {
+        "level": "leads",
+        "note": "縣市政府網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只能以媒體報導為線索，且一律經人工確認後才更新；顯示「尚未啟動」不代表沒有進度。"
+      }
+    }
+  ]
+}

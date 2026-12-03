@@ -1,0 +1,26 @@
+{
+  "county": "yunlin",
+  "city": "雲林縣",
+  "winner": "劉建國",
+  "party": "民主進步黨",
+  "termLabel": "雲林縣第 20 屆縣長",
+  "source": {
+    "type": "中選會選舉公報",
+    "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%9B%B2%E6%9E%97%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+    "page": 1
+  },
+  "transcriptMethod": "image-reading",
+  "platformTranscript": [
+    "新雲林 新幸福　雲林好生活 交給劉建國",
+    "醫療品質好｜爭取高齡醫學暨健康福祉中心39億，台大虎尾醫院擴建139億，斗六＋虎尾 1,500床，拚醫學中心。",
+    "工作薪水好｜已爭取AI人才培育中心，打造AI 無人機新創園區，醫療照護產業園區，文化科技產業聚落。",
+    "長幼顧得好｜65歲以上健保、裝假牙、打皮蛇疫苗都免費，敬老卡12000點、敬老金最高18000元，老少每周至少兩瓶鮮奶或豆奶，營養午餐免費升級2.0。",
+    "囡仔培育好｜推動0－18歲成長圓夢加值計畫，發展AI、偏鄉及技職教育，讓孩子有舞台、夢想有未來。",
+    "青年發展好｜推動好薪安居成家計畫，一區域一AI青創基地，創業加碼、成家購屋補貼。",
+    "交通建設好｜擴大高鐵接駁專車、幸福小黃公車 2.0、公共自行車 2.0，完成斗六鐵路高架化、麥寮濁水溪堤防快速道路，大北港區南北新闢道路。",
+    "農民收入到｜打造AI農業雙技(科技+生技)園區，升級AI智慧農業，冷鏈加工品牌及外銷，已爭取國家級動植物防檢疫中心10億。",
+    "山海一定好｜大南方新矽谷-雲林啟航計畫，擴大科技產業效益串聯20鄉鎮，創造就業、帶動經濟、全縣共好。",
+    "勇敢轉型 新雲林 改變 拚這次"
+  ],
+  "notes": "Winner is No. 3 劉建國 (民主進步黨), lower-left block of page 1 (page 2 is the polling-station list). The 政見 is an embedded image (no text layer), so it was transcribed by reading a tight re-crop (crops/雲林縣縣長_fix.png, box 235,980-765,1290 pt) plus 400-DPI zooms; the automatic crop was full-width and also contained candidate No. 4 林佳瑜, which was ignored. OCR misreads that were checked against the image: '139億' (OCR '130億'), '囡仔' (OCR '婁仔'), '斗六＋虎尾' (OCR '斗六十虎尾'), '麥寮' and '新闢'. The last transcript line '勇敢轉型 新雲林 改變 拚這次' is a stylised graphic logo at the top-right of the platform box (OCR cannot read it; it will show as a weak line). Some items mention things already secured ('已爭取AI人才培育中心', '已爭取國家級動植物防檢疫中心10億'); the promises focus on the forward-looking parts. Not selected: 0－18歲成長圓夢加值計畫, 營養午餐免費升級2.0/鮮奶豆奶, 大南方新矽谷-雲林啟航計畫."
+}

@@ -1,0 +1,29 @@
+{
+  "county": "kaohsiung",
+  "city": "高雄市",
+  "winner": "賴瑞隆",
+  "party": "民主進步黨",
+  "termLabel": "高雄市第 5 屆市長",
+  "source": {
+    "type": "中選會選舉公報",
+    "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%AB%98%E9%9B%84%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+    "page": 1
+  },
+  "transcriptMethod": "image-reading",
+  "platformTranscript": [
+    "南方崛起 邁向國際",
+    "The Rising South, Kaohsiung for the World.",
+    "高雄的下一個黃金十年！",
+    "我是出身菜市場的勞工之子，感謝市民栽培，讓我得以人生最精華的二十年，為高雄全心奉獻、參與城市關鍵時刻。",
+    "身為關鍵第四棒，賴瑞隆要在既有基礎上再創高峰，打造38區共好、老青幼共融、百業興盛的國際「幸福之都」。",
+    "拚產業：世界產業聚落 以半導體封測、AI算力應用、校際人才三大中心為核心，擘劃大亞灣計畫，推動跨域加值。與民間成立「產業升級基金」，助中小微企業升級，基礎製造高值化，壯大海洋、智慧農漁、金融科技與觀光產業。",
+    "留人才：青年希望城市 首重勞工、提高薪資。強化人才培育、心理支持，建構TOD社宅、租金補貼，擴大實習補助、首創傳產轉正留任加碼獎勵。增加創業、就業及海外圓夢補助，讓青年安居樂業。",
+    "強交通：國際海空門戶 深化CityGPT人本交通，推動國道、海港、空港、捷運四線齊發。加速捷運黃、紅、紫線等進度；推進國七、高屏二快、台61線、台86線、台39線；升級小港機場、增闢航點及廣體客機；完善大南方交通網。",
+    "顧生活：全齡幸福家園 生育補助每胎5萬元、育兒津貼每月最高1萬元，每年60小時延托券、一學區一公托，0至6歲每月1千元津貼；敬老卡每年1萬5千點、擴大用途，增設長照據點、共融公園，協助喘息服務、老宅升級及電梯補助，打造敢生、樂養、好托、安老高雄。",
+    "最友善：宜居樂活高雄 雙語教育預算倍增、AI學習、教師國際培力及行政減壓，建構安心校園；發揚台語、客語、眷村、原住民及新住民文化。支持多元藝術創作、體育、動物友善、性別友善；強化偏鄉醫療資源、弱勢照顧、淨零環境、防災韌性，兼顧國際競爭力與城市底蘊。",
+    "心若定，高雄一定贏；路若明，台灣向前行。",
+    "懇請支持接棒能立即上手的賴瑞隆，延續「緊緊緊」執行力，發揮「拚拚拚」精神，以市政優先，延續光榮、加深繁榮，開創高雄人的勝利！",
+    "高雄市長候選人 賴瑞隆"
+  ],
+  "notes": "Winner block verified: 號次 5 賴瑞隆, 推薦之政黨 民主進步黨 (bottom-left block, page 1). The 政見 is an image (no text layer) in two columns; transcribed from 400-DPI renders (glyphs checked at 900-1000 DPI). The automatic crop 高雄市市長.png spans the full page width (includes a 法務部 anti-vote-buying ad and the tail of candidate 3/4 blocks), so two column crops of the winner's platform only (高雄市市長_left/_right) were added for OCR. Each headed section (拚產業/留人才/強交通/顧生活/最友善) is one transcript element: heading, a space, then the body. Glyphs: 增闢航點 confirmed at high zoom (OCR gives 增關). Corrected 2026-12-02: comparing the glyphs at ≥2400 DPI with Noto Sans CJK TC 拚/拼 reference renders shows 拚 (right-hand part with a 厶/弁 top, not 丷/并) in 拚產業 and 「拚拚拚」. The original reading of 拼 at 900-1000 DPI was wrong; OCR's 拚 was right. Transcript elements 6 and 12 were changed from 拼 to 拚; no promise quote, title, target or keyword contains this text. The bulletin text layer shows the header as '高雄市第�屆' (font glyph issue); the intro sentence reads 高雄市第5屆市長選舉. Not selected: 半導體封測/AI算力應用/校際人才三大中心與大亞灣計畫, TOD社宅與租金補貼, 雙語教育預算倍增, 長照據點/喘息服務/老宅電梯補助. Cross-check by second reader: winner block (號次5 賴瑞隆, 民主進步黨) re-confirmed; all 6 quotes and all 13 transcript lines re-compared with fresh 400-DPI renders (增闢 re-checked at 1000 DPI; that reader's 拼 reading of 拚產業/「拚拚拚」 is superseded by the 2026-12-02 correction above, which the second reader later confirmed independently at 2400-4800 DPI) - no other corrections needed; titles/targets add nothing beyond the quotes and none of the 6 promises is a past achievement or a pure slogan."
+}

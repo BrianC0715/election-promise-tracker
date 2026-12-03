@@ -1,0 +1,31 @@
+{
+  "county": "taipei",
+  "city": "臺北市",
+  "winner": "蔣萬安",
+  "party": "中國國民黨",
+  "termLabel": "臺北市第 9 屆市長",
+  "source": {
+    "type": "中選會選舉公報",
+    "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+    "page": 1
+  },
+  "transcriptMethod": "image-reading",
+  "platformTranscript": [
+    "安心生活 大有可為 蔣萬安",
+    "台北無限——實現",
+    "掃描QR CODE 了解更多資訊",
+    "安心守護 生命的每一個階段",
+    "【安心生】・提供1萬戶婚育居住資源・減免婚育家庭房屋稅、地價稅・好孕2U PLUS，補助加碼、期限延長・3萬元月子加菜金、醫療性凍卵補助・新生兒8小時免費臨托券、擴大私立幼兒園補助",
+    "【安心拼】・推出青年「心空間 × 心生活」心理支持・打造玉成AI青年職住基地、延吉青職培力基地・設立青年發展與投資基金・擴大職前訓練、職能進修及AI／數位職訓・強化兒少、女性、職場及社區心理健康服務・建置新職能大樓與跨世代學習空間",
+    "【安心住】・轉型公有住宅為樂齡住宅・推動增建電梯、青銀換居・增加高齡友善住宅及照護服務・活化閒置公有土地，整合托幼、長照、醫療、文化",
+    "【安心顧】・擴大寵物保險補助，提供高齡/長期收容認養犬貓免費健檢・完善災後心理復原及第一線工作者照顧・升級U-Sport Family・率先成立臺北市消費者保護基金會，確保消費者權益",
+    "萬全準備 城市的下一個十年",
+    "【可智慧】・導入CiviClaw市府AI數位助理・推出AI旅遊秘書・打造自駕交通示範城市",
+    "【可創新】・串聯北士科、內科與南港為AI＋Bio共同創新中心・建置台北AI算力點、公共GPU算力中樞・成立台北AI旗艦創業基金・台北AI全球起飛計畫，提供國際法遵、專利及海外市場資源",
+    "【可韌性】・降溫城市2.0，科學治熱・升級行動防災APP・建置數位鑑識第二實驗室",
+    "【可均衡】・北區科技廊帶、西區首都門戶、東區活力核心、南區新生活圈・啟動台北南區新生計畫，從水源新天地出發，串聯水岸、運動、文化、商業、大學與生活",
+    "【可悠活】・建構捷運站周邊300公尺舒適步行圈・增設微型廣場、樹蔭、座椅、飲水及候車空間・設置行人友善區、路口降速及行人庇護島・河岸更親水、山林更好走・打造臺北新水岸人本通行環境",
+    "台北安可 Taipei Encore"
+  ],
+  "notes": "Winner block verified: 號次 5 蔣萬安, 推薦之政黨 中國國民黨 (bottom-left block of page 1). The 政見 is a single graphic image (no text layer); transcribed by reading 400-DPI renders of the image. The graphic has two panels (安心守護 生命的每一個階段 / 萬全準備 城市的下一個十年); each panel has bullet lists grouped under vertical labels (安心生、安心拼、安心住、安心顧 / 可智慧、可創新、可韌性、可均衡、可悠活). In the transcript each group is one element: the vertical label is written as 【label】 and each printed bullet as ・. Extra crops of the winner's platform image only (臺北市市長_hd title row, 臺北市市長_left / _right panels) were made so OCR reads each panel in order; the slogan/logo lines (台北無限——實現, 台北安可 Taipei Encore) and the 可韌性 line are not captured cleanly by OCR and were checked visually at 400-1000 DPI. tpe-01 quote spans two adjacent bullets in 安心生 because the single bullet 「提供1萬戶婚育居住資源」 is shorter than 15 characters; both bullets concern housing support for 婚育 families. Letters read as 'AI' (OCR sometimes gives 'Al'). Incumbent audit (2026-12-02): none of the 6 promises was fully implemented before 2026-12-25, so none was removed. The official 2026-08-19 press release confirms 月子加菜金 starts in 116年, the larger 凍卵 subsidy in 116年1月, the 1萬戶 婚育 housing is future and the 房地稅 cut awaits law changes. No official record was found of an existing AI算力點/公共GPU算力中樞, 300公尺步行圈 or 消費者保護基金會. Bulletin items that the same release schedules for 115年9月 and 115年10月 (新生兒8小時免費臨托券, 好孕2U PLUS) were never selected as promises. context added to tpe-01/02/03. Coordinator 2026-12-02: removed tpe-03 context (玉成社會住宅 上梁/預計完工) because the official source does not establish that the 玉成AI青年職住基地 is the same facility, and the 2026-01 completion estimate is stale."
+}

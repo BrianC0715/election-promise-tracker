@@ -1,0 +1,24 @@
+{
+  "county": "tainan",
+  "city": "臺南市",
+  "winner": "陳亭妃",
+  "party": "民主進步黨",
+  "termLabel": "臺南市第 5 屆市長",
+  "source": {
+    "type": "中選會選舉公報",
+    "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E5%8D%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
+    "page": 1
+  },
+  "transcriptMethod": "image-reading",
+  "platformTranscript": [
+    "串連溪南溪北 光榮大台南",
+    "✦「科技三軸」・農業科技・半導體與AI科技・醫療科技",
+    "✦「五大觀光軸」・大新營觀光軸・曾文南科觀光軸・濱海藍帶觀光軸・大目降觀光軸・府城新豐觀光軸",
+    "✦「交通七彩行」・國道四橫三縱・鐵路地下化與立體化・捷運.輕軌.自行車道.糖鐵五分車",
+    "✦「四季農漁業」・加強農漁業資訊平台・強化災損通報SOP・連結冷鏈與加工・建構行銷通路・建立台南品牌",
+    "✦「福利六都齊」全面盤點六都各項社福標準 台南比不上其他五都 逐年逐步補足",
+    "▶掃描QRcode 進入AI政見影片",
+    "為了讓大家更清楚了解亭妃的政見，也讓未來的市民能更方便地檢視與監督，我們特別改變過去呈現政見的方式。運用AI動畫，直接點出關鍵，讓大家用更輕鬆的方式，一次掌握亭妃對台南未來的擘畫。"
+  ],
+  "notes": "Winner block verified: 號次 3 陳亭妃, 推薦之政黨 民主進步黨 (bottom-left block, page 1; the PDF has only 1 page). The 政見 is a low-resolution (72 ppi) graphic with headline keywords only - no detailed measures, numbers or deadlines - so all promises are 'medium'. Read from 400-DPI renders (upsampled); every item was legible. Group crops of the winner's platform only (臺南市市長_g0..g6) were added because OCR of the automatic crop was poor. Transcript: ✦ = the printed four-point star before each group heading, ・ = printed bullets, spaces = line breaks inside centred text. The graphic itself says the full 政見 is presented as an AI video (QR code), which is not part of the bulletin text and was not used. OCR misreads 曾→會, 藍→藝, 軌→執, 鐵→錢 (checked visually). Cross-check (second reader, against 5-14x upsampled renders of the native 512x285 px platform image): winner block (號次 3 陳亭妃, 民主進步黨) and every transcript line and quote confirmed. FIXES: (1) Removed the former tn-03 '「科技三軸」・農業科技・半導體與AI科技・醫療科技': it only names three sectors and has no action or deliverable, so it is a slogan rather than a checkable commitment. The former tn-04/tn-05 were renumbered tn-03/tn-04, leaving 4 promises. (2) Retitled tn-02 so it no longer contains '曾文南科'. In the native image that first glyph is only about 10 px tall, and its top could be the 人 roof of 會 as well as the 丷 of 曾. The transcript and quote keep 曾 because 曾文 is the Tainan place name; treat it as an inferred reading. 藍 in 濱海藍帶 was confirmed from the 皿 strokes in the pixel data."
+}
