@@ -60,6 +60,7 @@ def patch_paths(tmp_path, monkeypatch):
     monkeypatch.setattr(rd, "REVIEW_QUEUE_PATH", paths["queue.json"])
     monkeypatch.setattr(rd, "RUN_LOG_PATH", paths["run.json"])
     monkeypatch.setattr(rd, "PENDING_PATH", paths["pending.json"])
+    monkeypatch.setattr(rd, "FEED_HEALTH_PATH", tmp_path / "feed_health.json")
     import datetime as dt
     monkeypatch.setattr(rd, "today_tw", lambda: dt.date(2027, 1, 10))
     return paths
@@ -173,3 +174,45 @@ def test_media_lead_is_queued_for_every_matching_county(tmp_path, monkeypatch):
     # next poll: the story is now seen and queued once per county -> nothing is added
     assert cl.main() == 0
     assert len(json.loads((tmp_path / "pending.json").read_text(encoding="utf-8"))) == 2
+
+
+def test_feed_that_fails_twice_stops_counting_for_coverage(tmp_path, monkeypatch):
+    paths = patch_paths(tmp_path, monkeypatch)
+    sources = {"tiers": {"A": {"domainSuffixes": [".gov.tw", "gov.taipei"]}},
+               "feeds": {"taipei": [{"name": "市府新聞稿", "type": "html", "url": "https://www.gov.taipei/news"}]}}
+    src_path = tmp_path / "sources.json"
+    src_path.write_text(json.dumps(sources, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(rd, "SOURCES_PATH", src_path)
+    monkeypatch.setattr(rd, "FEED_HEALTH_PATH", tmp_path / "feed_health.json")
+    failing = [{"county": "taipei", "feed": "市府新聞稿", "url": "https://www.gov.taipei/news", "listed": 0, "new": 0,
+                "kept": 0, "error": "list failed: timeout"}]
+    monkeypatch.setattr(rd, "collect_county", lambda cid, since, seen, src, mx=None:
+                        ([], [dict(s) for s in failing] if cid == "taipei" else []))
+    assert rd.main(["--counties", "taipei", "--no-llm"]) == 0
+    data = json.loads(paths["mayors.json"].read_text(encoding="utf-8"))
+    assert data["mayors"][0]["coverage"]["level"] == "full"  # one failure may be a hiccup
+    assert rd.main(["--counties", "taipei", "--no-llm"]) == 0
+    data = json.loads(paths["mayors.json"].read_text(encoding="utf-8"))
+    assert data["mayors"][0]["coverage"]["level"] == "leads"
+    assert data["meta"]["lastRunSummary"]["feedsDown"] == ["taipei:市府新聞稿"]
+    # the feed works again -> counts again immediately
+    failing[0]["error"] = None
+    assert rd.main(["--counties", "taipei", "--no-llm"]) == 0
+    data = json.loads(paths["mayors.json"].read_text(encoding="utf-8"))
+    assert data["mayors"][0]["coverage"]["level"] == "full"
+
+
+class HalfDownGemini(FakeGemini):
+    """The search model is gone (404) but the judge models work: the health check must still run."""
+    def __init__(self, cfg, api_key=None):
+        super().__init__(cfg, api_key)
+        self.exhausted = {"gemini-2.5-flash-lite": "HTTP 404"}
+
+
+def test_llm_health_check_runs_even_if_one_model_is_gone(tmp_path, monkeypatch):
+    paths = patch_paths(tmp_path, monkeypatch)
+    monkeypatch.setattr(rd, "Gemini", HalfDownGemini)
+    monkeypatch.setattr(rd, "collect_county", lambda cid, since, seen, src, mx=None: ([], []))
+    assert rd.main(["--counties", "taipei", "--no-search"]) == 0
+    s = json.loads(paths["mayors.json"].read_text(encoding="utf-8"))["meta"]["lastRunSummary"]
+    assert s["llmHealth"]["ok"] is True and s["llmHealth"]["model"] == "fake-judge"

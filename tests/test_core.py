@@ -174,3 +174,12 @@ def test_coverage_levels():
     assert partial["level"] == "partial" and "衛生局新聞" in partial["note"] and "待驗證" not in partial["note"]
     assert coverage_for("media", cfg)["level"] == "leads"
     assert coverage_for("unknown", cfg)["level"] == "leads"
+
+
+def test_coverage_ignores_feeds_that_keep_failing():
+    from agent.common import coverage_for
+    cfg = {"tiers": {"A": {"domainSuffixes": [".gov.tw"]}},
+           "feeds": {"x": [{"name": "縣府新聞", "url": "https://www.x.gov.tw/rss"},
+                           {"name": "中央社", "url": "https://www.cna.com.tw/rss", "tier": "B", "leads": True}]}}
+    assert coverage_for("x", cfg)["level"] == "full"
+    assert coverage_for("x", cfg, {"https://www.x.gov.tw/rss"})["level"] == "leads"

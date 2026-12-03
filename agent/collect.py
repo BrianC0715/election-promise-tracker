@@ -216,8 +216,8 @@ def collect_feed(county: str, feed: dict, since: dt.date, seen: set[str], source
     Returns (items, stats). Never raises for a single broken feed; the error is
     reported in stats so one county cannot break the whole run.
     """
-    stats = {"county": county, "feed": feed.get("name", feed["url"]), "listed": 0, "new": 0, "kept": 0, "error": None,
-             "oldUrls": []}
+    stats = {"county": county, "feed": feed.get("name", feed["url"]), "url": feed["url"], "listed": 0, "new": 0, "kept": 0,
+             "error": None, "oldUrls": []}
     try:
         listing = list_rss(feed) if feed["type"] == "rss" else list_html(feed)
     except Exception as exc:  # noqa: BLE001

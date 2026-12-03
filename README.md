@@ -30,11 +30,13 @@
 
 | 標示 | 意思 | 縣市（依 `config/sources.json` 自動計算） |
 |---|---|---|
-| （無） | 每日讀取縣市政府新聞稿 | 其餘 13 縣市 |
+| （無） | 每日讀取縣市政府新聞稿 | 其餘縣市 |
 | ◐ 部分涵蓋 | 主網站讀不到，只讀得到部分局處網站 | 桃園市、高雄市、新竹縣、雲林縣、臺東縣 |
-| ⚠ 僅媒體線索 | 沒有可讀的官方網站，只能靠媒體報導，一律人工確認 | 新竹市、嘉義縣、屏東縣、連江縣 |
+| ⚠ 僅媒體線索 | 沒有可讀的官方網站，只能靠媒體報導，一律人工確認 | 新竹市、嘉義縣、屏東縣、連江縣（澎湖縣見下方） |
 
-`probe: true` 的來源是本機連不到、但 GitHub 主機可能連得到的入口網站；確認可用後拿掉 `probe` 才會算進涵蓋程度。若要完整涵蓋，可在一台位於台灣的電腦上安裝 [GitHub self-hosted runner](https://docs.github.com/actions/hosting-your-own-runners)，再把 workflow 的 `runs-on` 改成 `self-hosted`。
+標示會**自動反映實際情況**：官方來源連續 2 次每日查核都連不上，就不再算進涵蓋程度（例如澎湖縣政府網站從 GitHub 主機連不上，會自動改標 ⚠，並改用媒體線索）；恢復連線後自動改回。連線狀態記在 `state/feed_health.json`。
+
+高雄市政府、嘉義縣政府的入口網站從 GitHub 主機也連不上，已停用（`disabled`）。若要完整涵蓋，可在一台位於台灣的電腦上安裝 [GitHub self-hosted runner](https://docs.github.com/actions/hosting-your-own-runners)，再把 workflow 的 `runs-on` 改成 `self-hosted`。
 
 ## 管理者操作
 

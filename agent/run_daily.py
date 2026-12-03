@@ -21,6 +21,7 @@ from .collect import Item, collect_county
 from .common import (
     AGENT_CONFIG_PATH,
     CHANGELOG_PATH,
+    FEED_HEALTH_PATH,
     MAYORS_PATH,
     PENDING_PATH,
     REVIEW_QUEUE_PATH,
@@ -45,6 +46,29 @@ from .validate_data import validate_data
 MAX_REVIEW_ITEMS_PER_RUN = 10
 PENDING_MAX_AGE_DAYS = 14
 COLLECT_WORKERS = 8
+FEED_DOWN_AFTER_FAILURES = 2  # consecutive failed runs before a feed stops counting for the site's coverage notice
+
+
+def update_feed_health(health: dict, stats: list[dict], today: dt.date) -> dict:
+    """Track consecutive failures per feed URL so the site never claims coverage it does not have."""
+    for st in stats:
+        url = st.get("url")
+        if not url:
+            continue
+        h = health.setdefault(url, {"feed": st.get("feed"), "county": st.get("county"), "fails": 0})
+        h["feed"], h["county"] = st.get("feed"), st.get("county")
+        if st.get("error"):
+            h["fails"] = int(h.get("fails", 0)) + 1
+            h["lastFail"] = today.isoformat()
+            h["lastError"] = str(st["error"])[:200]
+        else:
+            h["fails"] = 0
+            h["lastOk"] = today.isoformat()
+    return health
+
+
+def down_feed_urls(health: dict) -> set[str]:
+    return {u for u, h in health.items() if int(h.get("fails", 0)) >= FEED_DOWN_AFTER_FAILURES}
 
 
 def rotate(counties: list[str], k: int, today: dt.date) -> list[str]:
@@ -72,6 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     seen_map: dict[str, str] = load_json(SEEN_PATH, {})
     pending_raw: list[dict] = load_json(PENDING_PATH, [])
     queue = load_json(REVIEW_QUEUE_PATH, {"items": []})
+    feed_health: dict = load_json(FEED_HEALTH_PATH, {})
 
     today = today_tw()
     term_start = dt.date.fromisoformat(cfg.get("termStart", data["meta"]["termStart"]))
@@ -110,6 +135,7 @@ def main(argv: list[str] | None = None) -> int:
             for st in stats:
                 for u in st.pop("oldUrls", []):
                     seen_map.setdefault(u, today.isoformat())
+            update_feed_health(feed_health, stats, today)
             report["counties"][cid] = {"feeds": stats, "items": len(items)}
             totals["items"] += len(items)
             totals["sources"] += len(stats)
@@ -200,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
     # ---------------------------------------------------------------- AI health (one tiny call only if nothing else ran)
     llm_health: dict | None = None
     if use_llm:
-        if llm.last_ok_model is None and not llm.exhausted:
+        if llm.last_ok_model is None:  # generate() skips models already marked unavailable
             try:
                 llm.generate("judge", "請只回覆兩個字：正常", temperature=0.0)
             except Exception as exc:  # noqa: BLE001
@@ -230,8 +256,12 @@ def main(argv: list[str] | None = None) -> int:
         "llm": llm.stats() if use_llm else None, "llmEnabled": use_llm, "llmHealth": llm_health, "preTerm": pre_term_today,
     }
     changed = bool(totals["applied"] or totals["timeline"])
-    for m in data["mayors"]:  # keep the site's coverage notice in sync with config/sources.json
-        m["coverage"] = coverage_for(m["id"], sources)
+    configured = {f["url"] for fs in sources.get("feeds", {}).values() for f in fs}
+    feed_health = {u: h for u, h in feed_health.items() if u in configured}
+    down = down_feed_urls(feed_health)
+    for m in data["mayors"]:  # keep the site's coverage notice in sync with config + feeds that keep failing
+        m["coverage"] = coverage_for(m["id"], sources, down)
+    summary["feedsDown"] = sorted(f"{h.get('county')}:{h.get('feed')}" for u, h in feed_health.items() if u in down)
     data["meta"]["lastRun"] = finished
     data["meta"]["lastRunSummary"] = summary
     if changed:
@@ -251,6 +281,7 @@ def main(argv: list[str] | None = None) -> int:
     save_json(SEEN_PATH, seen_map)
     save_json(PENDING_PATH, still_pending)
     save_json(REVIEW_QUEUE_PATH, queue)
+    save_json(FEED_HEALTH_PATH, feed_health)
     issue_url = ap.open_review_issue(new_review, today)
     if issue_url:
         report["reviewIssue"] = issue_url

@@ -155,7 +155,8 @@
         "url": "https://www.kcg.gov.tw/CityNews1.aspx?n=3A379BB94CA5F12D&sms=36A0BB334ECB4011",
         "linkPattern": "^https://www\\.kcg\\.gov\\.tw/CityNews_Detail1\\.aspx\\?n=3A379BB94CA5F12D&",
         "maxItems": 40,
-        "probe": true
+        "disabled": true,
+        "note": "Unreachable from GitHub-hosted runners (connect timeout in 3 runs on 2026-12-03); retry from a Taiwan-based runner."
       },
       {
         "name": "高雄市政府交通局最新消息",
@@ -455,7 +456,8 @@
         "type": "rss",
         "url": "https://www.cyhg.gov.tw/OpenData.aspx?SN=ED87775962C4A230",
         "maxItems": 40,
-        "probe": true
+        "disabled": true,
+        "note": "Unreachable from GitHub-hosted runners (connect timeout in 3 runs on 2026-12-03); retry from a Taiwan-based runner."
       },
       {
         "name": "中央社地方新聞（媒體線索，需人工確認）",
@@ -667,6 +669,58 @@
         "type": "rss",
         "url": "https://www.penghu.gov.tw/NwsRss?websiteid=ch&menuid=10088",
         "maxItems": 40
+      },
+      {
+        "name": "中央社地方新聞（媒體線索，需人工確認）",
+        "type": "rss",
+        "url": "https://feeds.feedburner.com/rsscna/local",
+        "filterKeywords": [
+          "澎湖縣政府",
+          "澎縣府",
+          "陳振中"
+        ],
+        "maxItems": 10,
+        "tier": "B",
+        "leads": true
+      },
+      {
+        "name": "中央社政治新聞（媒體線索，需人工確認）",
+        "type": "rss",
+        "url": "https://feeds.feedburner.com/rsscna/politics",
+        "filterKeywords": [
+          "澎湖縣政府",
+          "澎縣府",
+          "陳振中"
+        ],
+        "maxItems": 10,
+        "tier": "B",
+        "leads": true
+      },
+      {
+        "name": "自由時報地方新聞（媒體線索，需人工確認）",
+        "type": "rss",
+        "url": "https://news.ltn.com.tw/rss/local.xml",
+        "filterKeywords": [
+          "澎湖縣政府",
+          "澎縣府",
+          "陳振中"
+        ],
+        "maxItems": 10,
+        "tier": "B",
+        "leads": true
+      },
+      {
+        "name": "自由時報政治新聞（媒體線索，需人工確認）",
+        "type": "rss",
+        "url": "https://news.ltn.com.tw/rss/politics.xml",
+        "filterKeywords": [
+          "澎湖縣政府",
+          "澎縣府",
+          "陳振中"
+        ],
+        "maxItems": 10,
+        "tier": "B",
+        "leads": true
       }
     ],
     "kinmen": [

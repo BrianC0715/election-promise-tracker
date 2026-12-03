@@ -5,9 +5,21 @@
   "preTermMode": "observe",
   "maxItemsPerFeed": 40,
   "models": {
-    "judge": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"],
-    "reviewer": ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-flash"],
-    "search": ["gemini-2.5-flash-lite"]
+    "judge": [
+      "gemini-3.8-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "reviewer": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.6-flash",
+      "gemini-3.1-flash-lite",
+      "gemini-3.8-flash"
+    ],
+    "search": [
+      "gemini-2.5-flash-lite"
+    ]
   },
   "budget": {
     "maxLlmCallsPerRun": 40,
@@ -19,8 +31,9 @@
     "maxCharsPerDoc": 3500
   },
   "groundedSearch": {
-    "enabled": true,
-    "countiesPerRun": 4
+    "enabled": false,
+    "countiesPerRun": 4,
+    "_comment": "Disabled 2026-12-03: gemini-2.5-flash-lite (the only model with free Google Search grounding) now returns 404 'no longer available to new users'. Official feeds remain the main source."
   },
   "seenRetentionDays": 90
 }

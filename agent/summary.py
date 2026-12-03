@@ -19,7 +19,14 @@ def main() -> None:
     print(f"- 送人工審核：{s.get('sentToReview')} 項（待審總數 {len(q.get('items', []))}）；已排除：{s.get('rejected')} 項")
     llm = s.get("llm") or {}
     if llm:
-        print(f"- Gemini 呼叫：{llm.get('calls')} 次（免費額度用完的模型：{', '.join(llm.get('exhausted', {})) or '無'}）")
+        print(f"- Gemini 呼叫：{llm.get('calls')} 次（暫停使用的模型：{', '.join(llm.get('exhausted', {})) or '無'}）")
+    health = s.get("llmHealth") or {}
+    if s.get("llmEnabled"):
+        print(f"- AI 判讀：{'正常（' + str(health.get('model')) + '）' if health.get('ok') else '無法使用（請看下方問題）'}")
+    else:
+        print("- AI 判讀：未啟用（沒有 GEMINI_API_KEY）")
+    if s.get("feedsDown"):
+        print(f"- 連續連不上、暫不計入涵蓋的來源：{'、'.join(s['feedsDown'])}")
     if run.get("reviewIssue"):
         print(f"- 待審核 Issue：{run['reviewIssue']}")
     errs = run.get("errors") or []

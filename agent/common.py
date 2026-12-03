@@ -27,6 +27,7 @@ SOURCES_PATH = CONFIG_DIR / "sources.json"
 AGENT_CONFIG_PATH = CONFIG_DIR / "agent.json"
 SEEN_PATH = STATE_DIR / "seen.json"
 PENDING_PATH = STATE_DIR / "pending.json"
+FEED_HEALTH_PATH = STATE_DIR / "feed_health.json"
 REVIEW_QUEUE_PATH = STATE_DIR / "review_queue.json"
 RUN_LOG_PATH = STATE_DIR / "last_run.json"
 
@@ -237,15 +238,16 @@ COVERAGE_NOTES = {
 }
 
 
-def coverage_for(county: str, sources_cfg: dict) -> dict:
+def coverage_for(county: str, sources_cfg: dict, down_urls: set[str] | frozenset[str] = frozenset()) -> dict:
     """How much of a county's official news the daily run can read (shown on the site).
 
     full    = the government-wide press-release list is configured and enabled
     partial = only bureau-level official sites (the county has a coverage note in sources.json)
     leads   = no tier-A feed at all: media / government-run newspapers, human review only
-    Probe feeds (not yet verified from GitHub's network) do not count until confirmed.
+    Probe feeds (not yet verified from GitHub's network) do not count until confirmed, and neither do
+    feeds that failed in consecutive daily runs (``down_urls``, see run_daily.update_feed_health).
     """
-    feeds = [f for f in sources_cfg.get("feeds", {}).get(county, []) if not f.get("disabled")]
+    feeds = [f for f in sources_cfg.get("feeds", {}).get(county, []) if not f.get("disabled") and f["url"] not in down_urls]
     official = [f for f in feeds if not f.get("probe") and not f.get("leads")
                 and source_tier(f["url"], sources_cfg) == "A" and f.get("tier", "A") == "A"]
     if not official:
