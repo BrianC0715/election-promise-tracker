@@ -1,0 +1,8 @@
+# Only the static site (index.html + data/) needs to be deployed.
+agent/
+tests/
+state/
+config/
+.github/
+requirements.txt
+data/schema/
