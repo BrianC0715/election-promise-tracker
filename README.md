@@ -84,4 +84,4 @@ GEMINI_API_KEY=... python -m agent.run_daily --counties taipei --dry-run
 
 ## 更正與回報
 
-自動化流程無法保證 100% 正確，每筆紀錄都附官方原文與連結供查證。發現錯誤請開 Issue；所有資料異動都保留在 git 歷史中。
+自動化流程無法保證 100% 正確，每筆紀錄都附官方原文與連結供查證。發現錯誤請填 [更正回報表單](https://forms.gle/6yzv7FMX8TPPnpZQ7)（不需帳號）或開 Issue；所有資料異動都保留在 git 歷史中。網站的「回報錯誤」連結設定在 `index.html` 的 `FEEDBACK_URL`。

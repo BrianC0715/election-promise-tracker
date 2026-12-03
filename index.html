@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2026 台灣縣市長當選人政見追蹤 | PromiseTracker TW</title>
   <meta name="description" content="追蹤 2026 九合一選舉 22 位縣市長當選人的政見落實進度。政見依中選會選舉公報，進度只採計政府官方資料，每天自動查核並附原文出處。" />
+  <link rel="canonical" href="https://election-promise-tracker.vercel.app/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E6%94%BF%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PromiseTracker TW" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:url" content="https://election-promise-tracker.vercel.app/" />
+  <meta property="og:title" content="2026 縣市長政見落實追蹤｜PromiseTracker TW" />
+  <meta property="og:description" content="22 位縣市長當選人的政見，逐字取自中選會選舉公報；進度只採計政府官方資料，每天自動查核並附原文出處。" />
+  <meta property="og:image" content="https://election-promise-tracker.vercel.app/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="2026 縣市長政見落實追蹤：22 位當選人，政見取自中選會選舉公報" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026 縣市長政見落實追蹤｜PromiseTracker TW" />
+  <meta name="twitter:description" content="22 位縣市長當選人的政見，逐字取自中選會選舉公報；進度只採計政府官方資料，每天自動查核並附原文出處。" />
+  <meta name="twitter:image" content="https://election-promise-tracker.vercel.app/og-image.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -87,6 +103,7 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
+          <a data-feedback-link href="#" target="_blank" rel="noopener" title="發現資料有誤？告訴我們（不需註冊帳號）" class="hidden px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition">回報錯誤</a>
           <button type="button" data-open-modal="methodModal" class="hidden sm:inline-flex px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition">查核方法</button>
           <a id="repoLink" href="https://github.com/BrianC0715/election-promise-tracker" target="_blank" rel="noopener" title="原始碼與完整變更紀錄（GitHub）" class="p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition text-slate-600 dark:text-slate-300">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
@@ -297,7 +314,7 @@
         <div class="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-xl space-y-1.5 border border-amber-200 dark:border-amber-900">
           <p class="font-bold text-amber-900 dark:text-amber-200">限制與更正</p>
           <p>部分縣市政府網站會擋下境外或機房的連線，或設有機器人驗證（本站不會繞過）。這些縣市在首長卡片上標示 ◐（只讀得到部分局處網站）或 ⚠（只能以媒體報導為線索，一律人工確認），其進度可能落後於實際。</p>
-          <p>自動化流程無法保證 100% 正確，因此每筆紀錄都附官方原文與連結供查證。發現錯誤請到 <a class="underline" href="https://github.com/BrianC0715/election-promise-tracker/issues" target="_blank" rel="noopener">GitHub Issues</a> 回報；所有資料異動都保留在 git 歷史中。</p>
+          <p>自動化流程無法保證 100% 正確，因此每筆紀錄都附官方原文與連結供查證。發現錯誤請<span data-feedback-wrap class="hidden">用 <a data-feedback-link class="underline font-semibold" href="#" target="_blank" rel="noopener">回報表單</a>（不需註冊帳號），或</span>到 <a class="underline" href="https://github.com/BrianC0715/election-promise-tracker/issues" target="_blank" rel="noopener">GitHub Issues</a> 回報；收到後會查證並公開更正，所有資料異動都保留在 git 歷史中。</p>
         </div>
       </div>
       <div class="p-4 bg-slate-50 dark:bg-slate-800/30 border-t border-slate-100 dark:border-slate-800 text-right">
@@ -309,13 +326,21 @@
   <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 text-xs text-slate-500 dark:text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
       <p>© 2026 PromiseTracker TW 公民科技計畫・客觀、可查證、開放原始碼</p>
-      <p>資料依據：中選會選舉公報、各縣市政府官方網站</p>
+      <p>資料依據：中選會選舉公報、各縣市政府官方網站<span data-feedback-wrap class="hidden">・<a data-feedback-link class="underline hover:text-slate-700 dark:hover:text-slate-200" href="#" target="_blank" rel="noopener">回報錯誤</a></span></p>
     </div>
   </footer>
 
   <script>
     'use strict';
     const REPO_URL = 'https://github.com/BrianC0715/election-promise-tracker';
+    // 一般民眾的更正回報表單（Google 表單）。留空則只顯示 GitHub Issues。
+    const FEEDBACK_URL = 'https://forms.gle/6yzv7FMX8TPPnpZQ7';
+    function setupFeedbackLinks() {
+      const url = safeUrl(FEEDBACK_URL);
+      if (!FEEDBACK_URL || url === '#') return;
+      document.querySelectorAll('[data-feedback-link]').forEach(a => { a.href = url; a.classList.remove('hidden'); });
+      document.querySelectorAll('[data-feedback-wrap]').forEach(el => el.classList.remove('hidden'));
+    }
 
     const STATUS_ORDER = ['NOT_STARTED', 'PLANNING', 'LEGISLATION_PROCUREMENT', 'PARTIAL_PILOT', 'COMPLETED'];
     const STATUS_RULES = {
@@ -747,6 +772,7 @@
     // ---------------------------------------------------------------- 進入點
     async function init() {
       initEventListeners();
+      setupFeedbackLinks();
       try {
         const res = await fetch('data/mayors.json', { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
