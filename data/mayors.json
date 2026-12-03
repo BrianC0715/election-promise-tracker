@@ -5,13 +5,13 @@
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
     "lastUpdated": "2026-12-02T19:55:46+08:00",
-    "lastRun": "2026-12-03T14:49:16+08:00",
+    "lastRun": "2026-12-03T15:24:03+08:00",
     "lastRunSummary": {
       "date": "2026-12-03",
-      "finishedAt": "2026-12-03T14:49:16+08:00",
-      "sourcesChecked": 65,
-      "sourceErrors": 4,
-      "itemsRead": 69,
+      "finishedAt": "2026-12-03T15:24:03+08:00",
+      "sourcesChecked": 67,
+      "sourceErrors": 2,
+      "itemsRead": 6,
       "candidates": 0,
       "statusChanges": 0,
       "timelineEntries": 0,
@@ -19,25 +19,24 @@
       "rejected": 0,
       "pendingForRetry": 0,
       "llm": {
-        "calls": 1,
-        "searchCalls": 1,
+        "calls": 5,
+        "searchCalls": 0,
         "perModel": {
-          "gemini-2.5-flash-lite": 1
+          "gemini-3.8-flash": 2,
+          "gemini-3.6-flash": 2,
+          "gemini-3.5-flash-lite": 1
         },
-        "exhausted": {
-          "gemini-2.5-flash-lite": "HTTP 404"
-        },
-        "lastOkModel": null
+        "exhausted": {},
+        "lastOkModel": "gemini-3.5-flash-lite"
       },
       "llmEnabled": true,
       "llmHealth": {
-        "ok": false,
-        "model": null,
-        "exhaustedModels": [
-          "gemini-2.5-flash-lite"
-        ]
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "exhaustedModels": []
       },
-      "preTerm": true
+      "preTerm": true,
+      "feedsDown": []
     },
     "resultsNote": "當選人名單以中選會公告為準",
     "methodologyNote": "政見摘自中選會選舉公報；進度只採計新任期政府官方文件，每筆附原文與連結。"
