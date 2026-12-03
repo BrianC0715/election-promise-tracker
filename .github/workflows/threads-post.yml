@@ -1,0 +1,60 @@
+name: Threads auto-post
+
+# Posts to the project's Threads account through the official Threads API.
+#   12:30 Asia/Taipei: launch post, dated posts (feedback form, inauguration day…), Monday weekly recap
+#   20:30 Asia/Taipei: next post of the 22-county series, then a progress post on days with stage changes
+# Nothing is published unless the repository variable THREADS_MODE is "live" (default: preview only), and never
+# before the optional repository variable THREADS_START (e.g. 2026-12-25) or while the website is not public.
+# Manual "Run workflow" defaults to a preview; choose "live" to post right away.
+on:
+  schedule:
+    - cron: "30 4 * * *"  # 12:30 Asia/Taipei
+    - cron: "30 12 * * *" # 20:30 Asia/Taipei
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run = 只預覽不發文；live = 立刻實際發文"
+        type: choice
+        options: [dry-run, live]
+        default: dry-run
+      slot:
+        description: "時段（auto = 依目前時間）"
+        type: choice
+        options: [auto, noon, evening]
+        default: auto
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: threads-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # latest data, not the commit the run was queued for
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Post to Threads
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          THREADS_SECRET_WRITER: ${{ secrets.THREADS_SECRET_WRITER }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          THREADS_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || vars.THREADS_MODE || 'dry-run' }}
+          THREADS_START: ${{ vars.THREADS_START }} # optional go-live date, e.g. 2026-12-25 (nothing is posted before it)
+          SLOT: ${{ github.event.schedule == '30 4 * * *' && 'noon' || github.event.schedule == '30 12 * * *' && 'evening' || inputs.slot || 'auto' }}
+        run: python -m agent.threads_post --slot "$SLOT"
