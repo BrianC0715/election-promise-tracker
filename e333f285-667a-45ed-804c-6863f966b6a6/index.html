@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 台灣縣市長當選人政見追蹤 | PromiseTracker TW</title>
+  <meta name="description" content="追蹤 2026 九合一選舉 22 位縣市長當選人的政見落實進度。政見依中選會選舉公報，進度只採計政府官方資料，每天自動查核並附原文出處。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+    // 主題在畫面繪製前套用，避免閃爍
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans TC', 'Inter', system-ui, sans-serif;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    details > summary { cursor: pointer; list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-blue-500 selection:text-white">
+
+  <!-- 頂部通告列：選舉與任期資訊 -->
+  <aside class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="electionBanner">載入中…</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-slate-400 hidden md:inline">判定原則：沒有政府官方文件佐證，就不調整進度</span>
+        <button type="button" data-open-modal="methodModal" class="text-emerald-400 hover:text-emerald-300 font-medium underline">資料來源與查核方法</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 資料狀態橫幅 -->
+  <section aria-label="資料狀態" class="bg-gradient-to-r from-blue-50 via-slate-100 to-emerald-50 dark:from-slate-900 dark:via-slate-900/80 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="dataVersionBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-mono font-bold bg-blue-600 text-white">
+          <span class="w-1.5 h-1.5 rounded-full bg-white"></span><span>—</span>
+        </span>
+        <span class="font-semibold text-slate-800 dark:text-slate-200">政見依據：中選會選舉公報</span>
+        <span id="seatSummary" class="text-slate-500 dark:text-slate-400"></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-slate-600 dark:text-slate-300">
+        <span>最後自動查核：<strong id="lastRunText" class="font-mono text-slate-800 dark:text-slate-200">—</strong></span>
+        <span>最後資料異動：<strong id="lastUpdatedText" class="font-mono text-slate-800 dark:text-slate-200">—</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主導覽列 -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-emerald-500 flex items-center justify-center text-white font-black text-lg shadow-md">政</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight">PromiseTracker TW</h1>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 font-bold border border-blue-200 dark:border-blue-800">2026 縣市長</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">22 位縣市長當選人政見落實追蹤・每日自動查核官方資料</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" data-open-modal="methodModal" class="hidden sm:inline-flex px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition">查核方法</button>
+          <a id="repoLink" href="https://github.com/BrianC0715/election-promise-tracker" target="_blank" rel="noopener" title="原始碼與完整變更紀錄（GitHub）" class="p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition text-slate-600 dark:text-slate-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
+          </a>
+          <button id="exportJsonBtn" type="button" title="下載完整資料（JSON）" class="p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition text-slate-600 dark:text-slate-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          </button>
+          <button id="themeToggleBtn" type="button" aria-label="切換深色/淺色模式" class="p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition text-slate-600 dark:text-slate-300">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+    <div id="loadError" class="hidden p-4 rounded-2xl border border-rose-300 bg-rose-50 text-rose-800 text-sm"></div>
+
+    <!-- 區塊 1：席次與全局指標 -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs text-slate-500 dark:text-slate-400">追蹤縣市</p>
+        <p id="totalMayorsMetric" class="text-2xl font-black text-slate-900 dark:text-white mt-1">— <span class="text-xs font-normal text-slate-400">席</span></p>
+        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">直轄市與縣市長</span>
+      </div>
+      <div class="bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs text-blue-700 dark:text-blue-300 font-semibold">中國國民黨</p>
+        <p id="kmtCountMetric" class="text-2xl font-black text-blue-600 dark:text-blue-400 mt-1">— <span class="text-xs font-normal text-slate-400">席</span></p>
+        <span id="kmtShare" class="text-[10px] text-blue-600"></span>
+      </div>
+      <div class="bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">民主進步黨</p>
+        <p id="dppCountMetric" class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">— <span class="text-xs font-normal text-slate-400">席</span></p>
+        <span id="dppShare" class="text-[10px] text-emerald-600"></span>
+      </div>
+      <div class="bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs text-slate-700 dark:text-slate-300 font-semibold">無黨籍</p>
+        <p id="indCountMetric" class="text-2xl font-black text-slate-600 dark:text-slate-400 mt-1">— <span class="text-xs font-normal text-slate-400">席</span></p>
+        <span id="indCities" class="text-[10px] text-slate-500"></span>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs text-slate-500 dark:text-slate-400">列管政見</p>
+        <p id="totalPromisesMetric" class="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1">— <span class="text-xs font-normal text-slate-400">項</span></p>
+        <span class="text-[10px] text-slate-400">皆摘自選舉公報原文</span>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs text-slate-500 dark:text-slate-400">官方佐證紀錄</p>
+        <p id="totalEvidenceMetric" class="text-2xl font-black text-purple-600 dark:text-purple-400 mt-1">— <span class="text-xs font-normal text-slate-400">則</span></p>
+        <span class="text-[10px] text-purple-500 font-medium">每則附原文與連結</span>
+      </div>
+    </section>
+
+    <!-- 區塊 2：篩選與首長選擇 -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900 dark:text-slate-100">選擇 2026 當選首長</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點選卡片檢視政見清單、目前階段與官方佐證時間軸</p>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="regionFilterBar"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <div class="flex items-center gap-1.5 overflow-x-auto" id="partyFilterBar"></div>
+        <div class="text-[11px] text-slate-400 hidden sm:block">國民黨(藍) • 民進黨(綠) • 無黨籍(灰)</div>
+      </div>
+      <div id="mayorsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 max-h-64 overflow-y-auto pr-1"></div>
+    </section>
+
+    <!-- 區塊 3：首長看板 + 查核面板 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-7 space-y-4">
+        <div id="selectedMayorProfile" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm"></div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <span>政見項目</span>
+              <span id="filteredPromiseCount" class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0 項</span>
+            </h3>
+            <div class="relative w-full sm:w-56">
+              <input id="promiseSearchInput" type="text" placeholder="搜尋政見關鍵字..." class="w-full text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-slate-100" />
+            </div>
+          </div>
+          <div id="categoryFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+            <span class="text-xs font-medium text-slate-600 dark:text-slate-400">依階段篩選：</span>
+            <select id="statusFilterSelect" aria-label="依階段篩選政見" class="text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="ALL">全部階段</option>
+              <option value="NOT_STARTED">尚未啟動 (0%)</option>
+              <option value="PLANNING">規劃研議中 (25%)</option>
+              <option value="LEGISLATION_PROCUREMENT">預算/審議推進中 (50%)</option>
+              <option value="PARTIAL_PILOT">部分落實/試辦中 (75%)</option>
+              <option value="COMPLETED">已落實/達成指標 (100%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="promisesContainer" class="space-y-3"></div>
+      </section>
+
+      <section class="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
+        <!-- 每日自動查核 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span>每日自動查核</span>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">每天台灣時間 07:00 讀取各縣市政府官方新聞</p>
+            </div>
+            <a id="actionsLink" target="_blank" rel="noopener" class="text-[11px] font-medium text-blue-600 dark:text-blue-400 hover:underline">執行紀錄 ↗</a>
+          </div>
+          <div id="runSummary" class="grid grid-cols-2 gap-2 text-xs"></div>
+          <a id="reviewLink" target="_blank" rel="noopener" class="block text-center text-xs font-semibold px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100">查看待人工審核項目 ↗</a>
+        </div>
+
+        <!-- 最近變更 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">最近變更</h3>
+          <div id="changelogList" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- 判定標準 -->
+        <div class="bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-xs space-y-2 text-slate-600 dark:text-slate-400">
+          <p class="font-bold text-slate-800 dark:text-slate-200">🛡️ 階段判定標準</p>
+          <ul id="statusRulesList" class="space-y-1.5 leading-relaxed"></ul>
+          <p class="leading-relaxed pt-1 border-t border-slate-200 dark:border-slate-800">只採計<strong>新任期（2026/12/25 起）</strong>的正式施政作為；就職前的官方動態只列入時間軸，不計入進度。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 證據時間軸 Modal -->
+  <div id="timelineModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <span id="modalCategoryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300"></span>
+          <h3 id="modalPromiseTitle" class="text-base font-bold text-slate-900 dark:text-slate-100 mt-1"></h3>
+        </div>
+        <button type="button" data-close-modal class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label="關閉">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl text-xs">
+          <div><span class="text-slate-400">目前階段：</span><span id="modalCurrentStatus" class="font-bold text-slate-800 dark:text-slate-200"></span></div>
+          <div><span class="text-slate-400">完成度：</span><span id="modalProgressPct" class="font-bold text-blue-600 dark:text-blue-400"></span></div>
+          <div class="col-span-2">
+            <span class="text-slate-400">選舉公報原文：</span>
+            <p id="modalQuote" class="font-medium text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed"></p>
+            <a id="modalSourceLink" target="_blank" rel="noopener" class="inline-block mt-1 text-blue-600 dark:text-blue-400 hover:underline"></a>
+          </div>
+          <div class="col-span-2">
+            <span class="text-slate-400">承諾指標：</span>
+            <p id="modalTargetMetric" class="font-medium text-slate-700 dark:text-slate-300 mt-0.5"></p>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold text-slate-900 dark:text-slate-200 mb-3">📅 官方佐證時間軸</h4>
+          <div id="modalTimelineEvents" class="relative pl-6 border-l-2 border-slate-200 dark:border-slate-800 space-y-4"></div>
+        </div>
+      </div>
+      <div class="p-4 bg-slate-50 dark:bg-slate-800/30 border-t border-slate-100 dark:border-slate-800 text-right">
+        <button type="button" data-close-modal class="px-4 py-1.5 rounded-xl text-xs font-medium bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 公報政見全文 Modal -->
+  <div id="platformModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+        <h3 id="platformTitle" class="text-sm font-bold text-slate-900 dark:text-slate-100"></h3>
+        <button type="button" data-close-modal class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label="關閉">✕</button>
+      </div>
+      <div id="platformBody" class="p-5 overflow-y-auto space-y-2 text-xs text-slate-700 dark:text-slate-300"></div>
+      <div class="p-4 bg-slate-50 dark:bg-slate-800/30 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <a id="platformPdfLink" target="_blank" rel="noopener" class="text-xs text-blue-600 dark:text-blue-400 hover:underline">開啟選舉公報 PDF ↗</a>
+        <button type="button" data-close-modal class="px-4 py-1.5 rounded-xl text-xs font-medium bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 查核方法 Modal -->
+  <div id="methodModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">資料來源與查核方法</h3>
+        <button type="button" data-close-modal class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label="關閉">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-1.5 border border-slate-200 dark:border-slate-700">
+          <p class="font-bold text-slate-900 dark:text-slate-100">1. 政見從哪裡來</p>
+          <p>全部取自<strong>中央選舉委員會選舉公報</strong>中各當選人登記的政見。每條列管政見都附公報原文引句與 PDF 連結，從中挑選具體、日後可查證的項目（每人最多 7 項）。連任者的公報常列出首任政績：就職前已完成的不列管，仍在進行中的會註明「就職前背景」與官方來源。</p>
+        </div>
+        <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-1.5 border border-slate-200 dark:border-slate-700">
+          <p class="font-bold text-slate-900 dark:text-slate-100">2. 進度怎麼判定</p>
+          <p>分為五個階段（見右側「階段判定標準」），每次最多前進一個階段。只採計新任期（2026/12/25 起）的正式施政作為；當選人就職前的個人談話、重申競選承諾都不算進度。</p>
+        </div>
+        <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-1.5 border border-slate-200 dark:border-slate-700">
+          <p class="font-bold text-slate-900 dark:text-slate-100">3. 只採信哪些來源</p>
+          <p><strong>A 級</strong>：政府機關網站（.gov.tw、gov.taipei），可作為調整進度的依據。<strong>B 級</strong>：主流媒體，只當線索，必須人工確認。其他來源（社群、評論、內容農場）一律不採用。</p>
+        </div>
+        <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-1.5 border border-slate-200 dark:border-slate-700">
+          <p class="font-bold text-slate-900 dark:text-slate-100">4. 每天自動化流程</p>
+          <p>每天台灣時間 07:00 由 GitHub Actions 執行：讀取各縣市政府官方新聞稿（媒體報導每 2 小時收集一次，只當線索）→ 以政見關鍵字篩選 → AI（Gemini 免費版）判讀 → <strong>程式驗證</strong>（AI 引用的句子必須逐字出現在官方原文、日期合理、一次最多升一級）→ 第二個 AI 模型獨立覆核 → 全部通過才寫入。跳級、降級、標記「已落實」、媒體來源等有疑慮的變更，一律送管理者人工審核。</p>
+        </div>
+        <div class="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-xl space-y-1.5 border border-amber-200 dark:border-amber-900">
+          <p class="font-bold text-amber-900 dark:text-amber-200">限制與更正</p>
+          <p>部分縣市政府網站會擋下境外或機房的連線，或設有機器人驗證（本站不會繞過）。這些縣市在首長卡片上標示 ◐（只讀得到部分局處網站）或 ⚠（只能以媒體報導為線索，一律人工確認），其進度可能落後於實際。</p>
+          <p>自動化流程無法保證 100% 正確，因此每筆紀錄都附官方原文與連結供查證。發現錯誤請到 <a class="underline" href="https://github.com/BrianC0715/election-promise-tracker/issues" target="_blank" rel="noopener">GitHub Issues</a> 回報；所有資料異動都保留在 git 歷史中。</p>
+        </div>
+      </div>
+      <div class="p-4 bg-slate-50 dark:bg-slate-800/30 border-t border-slate-100 dark:border-slate-800 text-right">
+        <button type="button" data-close-modal class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 PromiseTracker TW 公民科技計畫・客觀、可查證、開放原始碼</p>
+      <p>資料依據：中選會選舉公報、各縣市政府官方網站</p>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+    const REPO_URL = 'https://github.com/BrianC0715/election-promise-tracker';
+
+    const STATUS_ORDER = ['NOT_STARTED', 'PLANNING', 'LEGISLATION_PROCUREMENT', 'PARTIAL_PILOT', 'COMPLETED'];
+    const STATUS_RULES = {
+      NOT_STARTED: { label: '尚未啟動', percent: 0, rule: '沒有任何正式施政作為。',
+        badgeClass: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-300 dark:border-slate-700' },
+      PLANNING: { label: '規劃研議中', percent: 25, rule: '政府正式宣布啟動規劃、成立專案小組、委託研究或公布計畫草案。',
+        badgeClass: 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border-sky-300 dark:border-sky-800' },
+      LEGISLATION_PROCUREMENT: { label: '預算/審議推進中', percent: 50, rule: '法規草案送議會或預告、預算編列或通過、招標公告發布。',
+        badgeClass: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-300 dark:border-indigo-800' },
+      PARTIAL_PILOT: { label: '部分落實/試辦中', percent: 75, rule: '開始受理申請、試辦上路、部分完成或工程開工。',
+        badgeClass: 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-300 dark:border-amber-800' },
+      COMPLETED: { label: '已落實/達成指標', percent: 100, rule: '官方文件明確顯示承諾目標已全部達成（須人工確認）。',
+        badgeClass: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800' }
+    };
+    const REGIONS = [['ALL', '全部區域'], ['NORTH', '北部'], ['CENTRAL', '中部'], ['SOUTH', '南部'], ['EAST', '東部'], ['ISLANDS', '離島']];
+
+    function getPartyTheme(partyName = '') {
+      if (partyName.includes('國民黨')) {
+        return { key: 'KMT', name: '中國國民黨', barColor: 'bg-blue-600', barBg: 'bg-blue-100 dark:bg-blue-950/80',
+          textColor: 'text-blue-600 dark:text-blue-400', borderColor: 'border-blue-500', ringColor: 'ring-blue-500/20',
+          activeBg: 'bg-blue-50/90 dark:bg-blue-950/60',
+          badgeClass: 'bg-blue-50 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200 dark:border-blue-800' };
+      }
+      if (partyName.includes('民進黨') || partyName.includes('民主進步黨')) {
+        return { key: 'DPP', name: '民主進步黨', barColor: 'bg-emerald-600', barBg: 'bg-emerald-100 dark:bg-emerald-950/80',
+          textColor: 'text-emerald-600 dark:text-emerald-400', borderColor: 'border-emerald-500', ringColor: 'ring-emerald-500/20',
+          activeBg: 'bg-emerald-50/90 dark:bg-emerald-950/60',
+          badgeClass: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' };
+      }
+      return { key: 'IND', name: '無黨籍', barColor: 'bg-slate-500', barBg: 'bg-slate-200 dark:bg-slate-800',
+        textColor: 'text-slate-600 dark:text-slate-400', borderColor: 'border-slate-500', ringColor: 'ring-slate-500/20',
+        activeBg: 'bg-slate-100/90 dark:bg-slate-800/60',
+        badgeClass: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300 border border-slate-300 dark:border-slate-700' };
+    }
+
+    // ---------------------------------------------------------------- 安全輸出
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function safeUrl(u) {
+      try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : '#'; } catch (e) { return '#'; }
+    }
+
+    // ---------------------------------------------------------------- 時間（台灣時區）
+    function twToday() {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    }
+    function dayDiff(fromIso, toIso) {
+      return Math.round((Date.parse(toIso + 'T00:00:00Z') - Date.parse(fromIso + 'T00:00:00Z')) / 86400000);
+    }
+    function fmtTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d)) return esc(iso);
+      return d.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
+
+    // ---------------------------------------------------------------- 狀態
+    let DATA = null;
+    let CHANGELOG = [];
+    let mayorsData = [];
+    let currentSelectedMayorId = 'taipei';
+    let currentRegionFilter = 'ALL';
+    let currentPartyFilter = 'ALL';
+    let currentCategoryFilter = 'ALL';
+    let currentStatusFilter = 'ALL';
+    let currentSearchKeyword = '';
+
+    const avgProgress = promises => promises.length ? Math.round(promises.reduce((s, p) => s + (p.progress || 0), 0) / promises.length) : 0;
+    const beforeTerm = () => DATA && twToday() < DATA.meta.termStart;
+
+    // ---------------------------------------------------------------- 渲染：頁首資訊
+    function renderHeaderInfo() {
+      const meta = DATA.meta;
+      const today = twToday();
+      const banner = document.getElementById('electionBanner');
+      if (today < meta.termStart) {
+        banner.innerHTML = `<strong>2026/11/28 九合一選舉</strong>：距離 <strong>${esc(meta.termStart.replaceAll('-', '/'))} 宣誓就職</strong> 尚餘 <strong class="text-emerald-400">${dayDiff(today, meta.termStart)}</strong> 天・${esc(meta.resultsNote || '')}`;
+      } else {
+        banner.innerHTML = `<strong>新任期第 ${dayDiff(meta.termStart, today) + 1} 天</strong>（${esc(meta.termStart.replaceAll('-', '/'))} – ${esc(meta.termEnd.replaceAll('-', '/'))}）`;
+      }
+      document.querySelector('#dataVersionBadge span:last-child').textContent = meta.dataVersion;
+      document.getElementById('lastRunText').textContent = meta.lastRun ? fmtTime(meta.lastRun) : '尚未執行';
+      document.getElementById('lastUpdatedText').textContent = fmtTime(meta.lastUpdated);
+      document.getElementById('actionsLink').href = `${REPO_URL}/actions/workflows/daily-update.yml`;
+      document.getElementById('reviewLink').href = `${REPO_URL}/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-review`;
+    }
+
+    function updateGlobalMetrics() {
+      const counts = { KMT: 0, DPP: 0, IND: 0 };
+      const indCities = [];
+      let totalPromises = 0, totalEvidence = 0;
+      mayorsData.forEach(m => {
+        const k = getPartyTheme(m.party).key;
+        counts[k]++;
+        if (k === 'IND') indCities.push(m.city);
+        m.promises.forEach(p => { totalPromises++; totalEvidence += (p.evidence || []).length; });
+      });
+      const n = mayorsData.length;
+      const unit = t => ` <span class="text-xs font-normal text-slate-400">${t}</span>`;
+      document.getElementById('totalMayorsMetric').innerHTML = n + unit('席');
+      document.getElementById('kmtCountMetric').innerHTML = counts.KMT + unit('席');
+      document.getElementById('dppCountMetric').innerHTML = counts.DPP + unit('席');
+      document.getElementById('indCountMetric').innerHTML = counts.IND + unit('席');
+      document.getElementById('kmtShare').textContent = n ? `${(counts.KMT / n * 100).toFixed(1)}%` : '';
+      document.getElementById('dppShare').textContent = n ? `${(counts.DPP / n * 100).toFixed(1)}%` : '';
+      document.getElementById('indCities').textContent = indCities.join('、');
+      document.getElementById('totalPromisesMetric').innerHTML = totalPromises + unit('項');
+      document.getElementById('totalEvidenceMetric').innerHTML = totalEvidence + unit('則');
+      document.getElementById('seatSummary').textContent = `• 國民黨 ${counts.KMT} 席 • 民進黨 ${counts.DPP} 席 • 無黨籍 ${counts.IND} 席`;
+    }
+
+    // ---------------------------------------------------------------- 渲染：篩選列
+    function renderFilterBars() {
+      const regionBar = document.getElementById('regionFilterBar');
+      regionBar.innerHTML = REGIONS.map(([key, label]) => {
+        const count = key === 'ALL' ? mayorsData.length : mayorsData.filter(m => m.region === key).length;
+        const active = currentRegionFilter === key;
+        return `<button data-region="${key}" class="region-btn shrink-0 px-3 py-1 text-xs font-semibold rounded-lg ${active ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}">${label} (${count})</button>`;
+      }).join('');
+      regionBar.querySelectorAll('.region-btn').forEach(btn => btn.addEventListener('click', () => {
+        currentRegionFilter = btn.dataset.region;
+        renderFilterBars();
+        renderMayorsGrid();
+      }));
+
+      const parties = [['ALL', '全部黨派', 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900'],
+        ['KMT', '中國國民黨', 'bg-blue-600 text-white'], ['DPP', '民主進步黨', 'bg-emerald-600 text-white'], ['IND', '無黨籍', 'bg-slate-600 text-white']];
+      const partyBar = document.getElementById('partyFilterBar');
+      partyBar.innerHTML = '<span class="font-medium text-slate-500 dark:text-slate-400 shrink-0">政黨篩選：</span>' + parties.map(([key, label, activeCls]) => {
+        const count = key === 'ALL' ? mayorsData.length : mayorsData.filter(m => getPartyTheme(m.party).key === key).length;
+        const active = currentPartyFilter === key;
+        return `<button data-party="${key}" class="party-btn shrink-0 px-3 py-1 text-xs font-semibold rounded-lg border ${active ? activeCls + ' border-transparent' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100'}">${label} (${count})</button>`;
+      }).join('');
+      partyBar.querySelectorAll('.party-btn').forEach(btn => btn.addEventListener('click', () => {
+        currentPartyFilter = btn.dataset.party;
+        renderFilterBars();
+        renderMayorsGrid();
+      }));
+    }
+
+    // ---------------------------------------------------------------- 渲染：首長卡片
+    function renderMayorsGrid() {
+      const grid = document.getElementById('mayorsGrid');
+      const filtered = mayorsData.filter(m =>
+        (currentRegionFilter === 'ALL' || m.region === currentRegionFilter) &&
+        (currentPartyFilter === 'ALL' || getPartyTheme(m.party).key === currentPartyFilter));
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full py-6 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">此篩選條件下沒有首長，請調整篩選。</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(m => {
+        const t = getPartyTheme(m.party);
+        const avg = avgProgress(m.promises);
+        const selected = m.id === currentSelectedMayorId;
+        return `
+          <button type="button" data-mayor-id="${esc(m.id)}" class="mayor-btn text-left p-2.5 rounded-xl border transition-all flex flex-col justify-between gap-1.5 ${selected ? `${t.activeBg} ${t.borderColor} ring-2 ${t.ringColor} shadow-sm` : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'}">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${esc(m.city)}</span>
+              <span class="text-[10px] px-1.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono">${avg}%</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-1.5 w-full">
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100">${esc(m.name)}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${t.badgeClass}">${t.name}</span>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-400 mt-0.5">
+              <span>政見 ${m.promises.length} 項</span>
+              <span>${coverageMark(m)}${m.incumbent ? '連任' : '新任'}</span>
+            </div>
+            <div class="w-full ${t.barBg} h-1 rounded-full overflow-hidden mt-0.5">
+              <div class="h-full ${t.barColor} rounded-full transition-all duration-300" style="width: ${avg}%"></div>
+            </div>
+          </button>`;
+      }).join('');
+      grid.querySelectorAll('.mayor-btn').forEach(btn => btn.addEventListener('click', () => {
+        currentSelectedMayorId = btn.dataset.mayorId;
+        currentCategoryFilter = 'ALL';
+        renderMayorsGrid();
+        renderSelectedMayorView();
+        history.replaceState(null, '', '#' + currentSelectedMayorId);
+      }));
+    }
+
+    // 來源標示：媒體與政府所屬報紙標出名稱，其餘顯示網域
+    function sourceLabel(url) {
+      try {
+        const h = new URL(url).hostname.replace(/^www\./, '');
+        if (h === 'ltn.com.tw' || h.endsWith('.ltn.com.tw')) return '自由時報';
+        if (h === 'matsu-news.gov.tw') return '馬祖日報';
+        if (h === 'cna.com.tw') return '中央社';
+        return h;
+      } catch (e) { return '原始網頁'; }
+    }
+
+    // ---------------------------------------------------------------- 資料涵蓋程度（部分縣市政府網站無法自動讀取）
+    const COVERAGE_LABELS = { partial: '部分涵蓋', leads: '僅媒體線索' };
+    function coverageMark(m) {
+      const c = m.coverage;
+      if (!c || !COVERAGE_LABELS[c.level]) return '';
+      return `<span class="text-amber-600 dark:text-amber-400 font-bold mr-1" title="資料涵蓋：${esc(COVERAGE_LABELS[c.level])}">${c.level === 'leads' ? '⚠' : '◐'}</span>`;
+    }
+    function coverageNotice(m) {
+      const c = m.coverage;
+      if (!c || !COVERAGE_LABELS[c.level]) return '';
+      return `<p class="text-[11px] mt-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-200">${c.level === 'leads' ? '⚠' : '◐'} 資料涵蓋：<strong>${esc(COVERAGE_LABELS[c.level])}</strong>。${esc(c.note)}</p>`;
+    }
+
+    // ---------------------------------------------------------------- 渲染：首長看板
+    function renderSelectedMayorView() {
+      const mayor = mayorsData.find(m => m.id === currentSelectedMayorId) || mayorsData[0];
+      const t = getPartyTheme(mayor.party);
+      const avg = avgProgress(mayor.promises);
+      const statusWord = beforeTerm() ? '當選人' : '現任';
+      const src = mayor.promiseSource || {};
+      document.getElementById('selectedMayorProfile').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100">${esc(mayor.city)}</span>
+              <span class="text-lg sm:text-xl font-bold ${t.textColor}">${esc(mayor.name)}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full font-bold ${t.badgeClass}"><span class="inline-block w-2 h-2 rounded-full ${t.barColor} mr-1"></span>${esc(mayor.party)}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium">${mayor.incumbent ? '連任' : '新任'}・${statusWord}</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${esc(mayor.termLabel)}（任期 ${esc(DATA.meta.termStart.replaceAll('-', '/'))} – ${esc(DATA.meta.termEnd.replaceAll('-', '/'))}）</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-100 dark:border-slate-800/80">政見出處：<a class="text-blue-600 dark:text-blue-400 hover:underline" href="${esc(safeUrl(src.url))}" target="_blank" rel="noopener">${esc(src.type || '選舉公報')}${src.page ? `（第 ${esc(src.page)} 頁）` : ''} ↗</a><button type="button" id="openPlatformBtn" class="ml-3 text-blue-600 dark:text-blue-400 hover:underline font-medium">看公報政見全文</button></p>
+            ${src.note ? `<p class="text-[11px] text-slate-500 dark:text-slate-400">${esc(src.note)}</p>` : ''}
+            ${coverageNotice(mayor)}
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 text-center sm:text-right shrink-0">
+            <div class="text-xs text-slate-500 dark:text-slate-400">政見整體落實度</div>
+            <div class="text-3xl font-black ${t.textColor} font-mono mt-0.5">${avg}%</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">列管 ${mayor.promises.length} 項政見</div>
+          </div>
+        </div>`;
+      renderCategoryFilters(mayor);
+      renderPromisesList(mayor);
+      document.getElementById('openPlatformBtn').addEventListener('click', () => openPlatformModal(mayor));
+    }
+
+    function renderCategoryFilters(mayor) {
+      const container = document.getElementById('categoryFilterBar');
+      const cats = Array.from(new Set(mayor.promises.map(p => p.category)));
+      const btn = (key, label) => `<button data-cat="${esc(key)}" class="cat-btn shrink-0 px-2.5 py-1 text-xs font-semibold rounded-lg ${currentCategoryFilter === key ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${esc(label)}</button>`;
+      container.innerHTML = btn('ALL', '全部領域') + cats.map(c => btn(c, c)).join('');
+      container.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => {
+        currentCategoryFilter = b.dataset.cat;
+        renderCategoryFilters(mayor);
+        renderPromisesList(mayor);
+      }));
+    }
+
+    function renderPromisesList(mayor) {
+      const container = document.getElementById('promisesContainer');
+      const t = getPartyTheme(mayor.party);
+      const kw = currentSearchKeyword.toLowerCase();
+      const list = mayor.promises.filter(p =>
+        (currentCategoryFilter === 'ALL' || p.category === currentCategoryFilter) &&
+        (currentStatusFilter === 'ALL' || p.status === currentStatusFilter) &&
+        (!kw || `${p.title} ${p.target} ${p.category} ${p.quote}`.toLowerCase().includes(kw)));
+      document.getElementById('filteredPromiseCount').textContent = `${list.length} 項`;
+      if (!list.length) {
+        container.innerHTML = '<div class="p-8 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 text-slate-400 text-xs">沒有符合條件的政見，請調整篩選。</div>';
+        return;
+      }
+      container.innerHTML = list.map(p => {
+        const rule = STATUS_RULES[p.status] || STATUS_RULES.NOT_STARTED;
+        const evidence = p.evidence || [];
+        const latest = evidence[0];
+        const latestText = latest
+          ? `<strong>最新動態（${esc(latest.date)}）：</strong>${esc(latest.summary)}${latest.preTerm ? '（就職前，不計入進度）' : ''}`
+          : (beforeTerm() ? '新任期尚未開始（12/25 就職），目前沒有官方進度紀錄。' : '目前沒有官方進度紀錄。');
+        return `
+          <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 hover:border-slate-300 dark:hover:border-slate-700 transition">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">${esc(p.category)}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${rule.badgeClass}">${rule.label}</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">${esc(p.title)}</h4>
+              </div>
+              <span class="text-base sm:text-lg font-black font-mono ${t.textColor} shrink-0">${p.progress}%</span>
+            </div>
+            <details class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 leading-relaxed">
+              <summary><strong class="text-slate-700 dark:text-slate-300">承諾指標：</strong>${p.target ? esc(p.target) : '公報未載明量化指標'} <span class="text-blue-600 dark:text-blue-400">（看公報原文）</span></summary>
+              <p class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700">「${esc(p.quote)}」</p>
+            </details>
+            ${p.context ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed"><strong class="text-slate-600 dark:text-slate-300">就職前背景（不計入進度）：</strong>${esc(p.context.text)} <a class="text-blue-600 dark:text-blue-400 hover:underline" href="${esc(safeUrl(p.context.url))}" target="_blank" rel="noopener">來源：${esc(sourceLabel(p.context.url))}↗</a></p>` : ''}
+            <div class="w-full ${t.barBg} h-2 rounded-full overflow-hidden">
+              <div class="h-full ${t.barColor} rounded-full transition-all duration-500" style="width: ${p.progress}%"></div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="text-slate-500 dark:text-slate-400 truncate max-w-xs sm:max-w-md">${latestText}</div>
+              <button type="button" data-promise-id="${esc(p.id)}" class="view-timeline-btn ${t.textColor} hover:underline font-semibold shrink-0">查看佐證時間軸 (${evidence.length}) →</button>
+            </div>
+          </article>`;
+      }).join('');
+      container.querySelectorAll('.view-timeline-btn').forEach(b => b.addEventListener('click', () => openTimelineModal(b.dataset.promiseId)));
+    }
+
+    // ---------------------------------------------------------------- 渲染：查核面板
+    function renderRunPanel() {
+      const s = DATA.meta.lastRunSummary;
+      const box = document.getElementById('runSummary');
+      if (!s) {
+        box.innerHTML = '<div class="col-span-2 text-slate-400">自動查核尚未開始執行。</div>';
+      } else {
+        const cell = (label, value) => `<div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800"><div class="text-slate-400">${label}</div><div class="font-bold text-slate-800 dark:text-slate-200 font-mono text-sm">${esc(value)}</div></div>`;
+        box.innerHTML = [
+          cell('查核日期', s.date),
+          cell('官方來源', `${s.sourcesChecked} 個${s.sourceErrors ? `（${s.sourceErrors} 個失敗）` : ''}`),
+          cell('讀取文件', `${s.itemsRead} 則`),
+          cell('關鍵字命中', `${s.candidates} 則`),
+          cell('自動更新進度', `${s.statusChanges} 項`),
+          cell('送人工審核', `${s.sentToReview} 項`),
+          cell('新增佐證', `${s.timelineEntries} 則`),
+          cell('AI 判讀', !s.llmEnabled ? '未啟用' : (s.llmHealth && s.llmHealth.ok) ? '正常' : ((s.llmHealth && s.llmHealth.exhaustedModels && s.llmHealth.exhaustedModels.length) ? '今日免費額度用完' : '異常'))
+        ].join('');
+      }
+      const ul = document.getElementById('statusRulesList');
+      ul.innerHTML = STATUS_ORDER.map(k => `<li><span class="inline-block px-1.5 py-0.5 rounded border text-[10px] font-bold mr-1 ${STATUS_RULES[k].badgeClass}">${STATUS_RULES[k].label} ${STATUS_RULES[k].percent}%</span>${STATUS_RULES[k].rule}</li>`).join('');
+    }
+
+    function renderChangelog() {
+      const box = document.getElementById('changelogList');
+      if (!CHANGELOG.length) {
+        box.innerHTML = '<p class="text-slate-400">目前沒有變更。新任期 12/25 開始後，有官方佐證的進度變更會列在這裡。</p>';
+        return;
+      }
+      box.innerHTML = CHANGELOG.slice(0, 8).map(c => `
+        <div class="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
+          <div class="flex justify-between gap-2 text-[11px] text-slate-400"><span>${esc(c.date)}</span><span>${esc(c.city)} ${esc(c.mayor)}</span></div>
+          <div class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">${esc(c.promiseTitle)}</div>
+          <div class="text-slate-500 dark:text-slate-400 mt-0.5">${c.type === 'status' ? `${esc(STATUS_RULES[c.from]?.label)} → <strong>${esc(STATUS_RULES[c.to]?.label)}</strong>` : '新增官方佐證'}・<a class="text-blue-600 dark:text-blue-400 hover:underline" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.source)} ↗</a></div>
+        </div>`).join('');
+    }
+
+    // ---------------------------------------------------------------- Modal
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModals() { document.querySelectorAll('[role="dialog"]').forEach(m => m.classList.add('hidden')); }
+
+    async function openPlatformModal(mayor) {
+      const body = document.getElementById('platformBody');
+      document.getElementById('platformTitle').textContent = `${mayor.city} ${mayor.name}｜選舉公報政見全文`;
+      document.getElementById('platformPdfLink').href = safeUrl((mayor.promiseSource || {}).url);
+      body.innerHTML = '<p class="text-slate-400">載入中…</p>';
+      openModal('platformModal');
+      try {
+        const res = await fetch(`data/platforms/${encodeURIComponent(mayor.id)}.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const j = await res.json();
+        const how = j.transcriptMethod === 'text-layer'
+          ? '以下文字取自公報 PDF 的文字內容。'
+          : '公報上的政見為圖片，以下文字由 AI 判讀轉錄，並經 OCR 比對及第二次逐字複核。';
+        body.innerHTML = `<p class="text-slate-400 pb-2 border-b border-slate-100 dark:border-slate-800">${how}如有出入，以選舉公報 PDF 為準。</p>` +
+          (j.platformTranscript || []).map(t => `<p class="leading-relaxed">${esc(t)}</p>`).join('');
+      } catch (err) {
+        body.innerHTML = `<p class="text-rose-600">載入失敗（${esc(err.message)}），請直接開啟公報 PDF。</p>`;
+      }
+    }
+
+    function openTimelineModal(promiseId) {
+      let promise = null, mayor = null;
+      mayorsData.forEach(m => m.promises.forEach(p => { if (p.id === promiseId) { promise = p; mayor = m; } }));
+      if (!promise) return;
+      const rule = STATUS_RULES[promise.status] || STATUS_RULES.NOT_STARTED;
+      const src = mayor.promiseSource || {};
+      document.getElementById('modalCategoryBadge').textContent = `${mayor.city} ${mayor.name} • ${promise.category}`;
+      document.getElementById('modalPromiseTitle').textContent = promise.title;
+      document.getElementById('modalCurrentStatus').textContent = rule.label;
+      document.getElementById('modalProgressPct').textContent = `${promise.progress}%`;
+      document.getElementById('modalQuote').textContent = `「${promise.quote}」`;
+      const link = document.getElementById('modalSourceLink');
+      link.href = safeUrl(src.url);
+      link.textContent = `${src.type || '選舉公報'}${src.page ? `（第 ${src.page} 頁）` : ''} ↗`;
+      document.getElementById('modalTargetMetric').textContent = promise.target || '公報未載明量化指標';
+      const events = promise.evidence || [];
+      document.getElementById('modalTimelineEvents').innerHTML = events.length ? events.map(ev => `
+        <div class="relative">
+          <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full ${ev.statusEffect ? 'bg-blue-500' : 'bg-slate-400'} ring-4 ring-white dark:ring-slate-900"></span>
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span class="font-bold text-slate-900 dark:text-slate-100">${esc(ev.date)}</span>
+              <span class="flex items-center gap-1.5">
+                ${ev.statusEffect ? `<span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${STATUS_RULES[ev.statusEffect].badgeClass}">→ ${STATUS_RULES[ev.statusEffect].label}</span>` : ''}
+                ${ev.preTerm ? '<span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-[10px]">就職前・不計進度</span>' : ''}
+                <span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-[10px]">${ev.tier === 'A' ? '政府官方' : '媒體（人工確認）'}</span>
+              </span>
+            </div>
+            <p class="text-xs text-slate-800 dark:text-slate-200 font-medium leading-relaxed">${esc(ev.summary)}</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed border-l-2 border-slate-300 dark:border-slate-600 pl-2">原文：「${esc(ev.quote)}」</p>
+            <a class="inline-block text-[11px] text-blue-600 dark:text-blue-400 hover:underline" href="${esc(safeUrl(ev.url))}" target="_blank" rel="noopener">出處：${esc(ev.source)}${ev.title ? `｜${esc(ev.title)}` : ''} ↗</a>
+            ${ev.approvedBy ? `<p class="text-[10px] text-slate-400">人工審核：${esc(ev.approvedBy)}</p>` : ''}
+          </div>
+        </div>`).join('')
+        : `<div class="text-slate-400 text-xs py-2">目前沒有官方佐證紀錄。${beforeTerm() ? '新任期將於 12/25 開始。' : ''}</div>`;
+      openModal('timelineModal');
+    }
+
+    // ---------------------------------------------------------------- 事件
+    function initEventListeners() {
+      document.getElementById('promiseSearchInput').addEventListener('input', e => {
+        currentSearchKeyword = e.target.value.trim();
+        renderPromisesList(mayorsData.find(m => m.id === currentSelectedMayorId) || mayorsData[0]);
+      });
+      document.getElementById('statusFilterSelect').addEventListener('change', e => {
+        currentStatusFilter = e.target.value;
+        renderPromisesList(mayorsData.find(m => m.id === currentSelectedMayorId) || mayorsData[0]);
+      });
+      document.querySelectorAll('[data-open-modal]').forEach(b => b.addEventListener('click', () => openModal(b.dataset.openModal)));
+      document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModals));
+      document.querySelectorAll('[role="dialog"]').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModals(); }));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `PromiseTracker_TW_2026_${twToday()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        localStorage.theme = dark ? 'dark' : 'light';
+      });
+    }
+
+    // ---------------------------------------------------------------- 進入點
+    async function init() {
+      initEventListeners();
+      try {
+        const res = await fetch('data/mayors.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        DATA = await res.json();
+        mayorsData = DATA.mayors;
+        try {
+          const c = await fetch('data/changelog.json', { cache: 'no-store' });
+          CHANGELOG = c.ok ? await c.json() : [];
+        } catch (e) { CHANGELOG = []; }
+      } catch (err) {
+        const box = document.getElementById('loadError');
+        box.textContent = `資料載入失敗（${err.message}），請稍後重新整理。`;
+        box.classList.remove('hidden');
+        return;
+      }
+      const hash = decodeURIComponent(location.hash.slice(1));
+      if (mayorsData.some(m => m.id === hash)) currentSelectedMayorId = hash;
+      renderHeaderInfo();
+      updateGlobalMetrics();
+      renderFilterBars();
+      renderMayorsGrid();
+      renderSelectedMayorView();
+      renderRunPanel();
+      renderChangelog();
+    }
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

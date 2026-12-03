@@ -1,0 +1,23 @@
+{
+  "county": "miaoli",
+  "city": "苗栗縣",
+  "winner": "鍾東錦",
+  "party": "中國國民黨",
+  "termLabel": "苗栗縣第 20 屆縣長",
+  "source": {
+    "type": "中選會選舉公報",
+    "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%8B%97%E6%A0%97%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+    "page": 1
+  },
+  "transcriptMethod": "text-layer",
+  "platformTranscript": [
+    "苗栗崛起，展望輝煌新時代。",
+    "四年招商突破五千億大關，台積電、美光落腳苗栗，我們沉寂已久的故鄉，已是世界半導體產業鏈的核心城市之一，站在跨越高牆的關鍵時刻，我不會缺席。",
+    "積極收攏桃竹苗大矽谷的產業紅利，推動苗栗成為中台灣半導體重鎮，讓企業進來、人才留下、建設到位、成果全民共享。",
+    "我們不做誰的衛星城市，不當誰的後花園，更不接受永遠慢別人一步。打開交通瓶頸，高速與快速道路路網及交流道逐步擴增；水力電力同步升級，積攢與六都競爭的硬實力；打開社會福利的水龍頭，我們不做次等公民；孕育山林且轉化成觀光量能，環保與觀光齊頭並進，而教育是我們的根本，陽明交通大學、科學園區實驗中學，持續推進。",
+    "醫療院所遍地開花，國際大廠投資湧進，昂首踏步，穩健前行，站在台灣經貿發展的正中心，擺脫財政魔咒，把人民應有的權益，還歸於民。",
+    "苗栗願景，前程似錦",
+    "您好，我是鍾東錦。"
+  ],
+  "notes": "Winner block verified: 號次2 鍾東錦, 推薦之政黨 中國國民黨, top-right block of page 1 (candidate 1 陳品安's image platform on the left was excluded). The 政見 is real text, so it was copied from the text layer. The automatic crop ran from his block down to the bottom of the page and picked up the voting-rules and broadcast-schedule text, so 苗栗縣縣長_fix (his 政見 box only, x 935-1444, y 499-782 pt) was added, and verification uses only that crop. Pages 2-6 are polling stations and council candidates; there is no continuation. The platform is a short narrative with no numbers, deadlines or named budgets, so only 5 forward-looking items were picked and all are set to medium. Sentences that describe past results (四年招商突破五千億、台積電/美光落腳苗栗) were not counted as promises. '醫療院所遍地開花，國際大廠投資湧進' was also left out because it is unclear whether it is a goal or a description. The paragraph break before '醫療院所…' is a guess: the line before it fills the full width. Cross-check by second reader: winner #2 鍾東錦 / 中國國民黨 confirmed; text layer matches a 400-DPI render of the 政見 box exactly (all 7 lines, all 5 quotes); past results (四年招商、台積電/美光) correctly excluded. No corrections. Incumbent audit (2026-12-02): all 5 promises are ongoing, so none was removed. context added to ml-04: the 陽明交大 篤行學院/產學校區 broke ground on 2026-11-02 and the 實驗高中 is still being sought (miaoli.gov.tw press release). The first-term results in the bulletin (四年招商、台積電/美光) were already excluded."
+}

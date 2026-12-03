@@ -1,0 +1,26 @@
+{
+  "_comment": "Daily agent settings. All models listed are on the Gemini API FREE tier (no billing). If a model runs out of free quota the agent falls back to the next one; if all are exhausted it stops calling the API for the day (no charges are possible without a billing account).",
+  "termStart": "2026-12-25",
+  "lookbackDays": 3,
+  "preTermMode": "observe",
+  "maxItemsPerFeed": 40,
+  "models": {
+    "judge": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"],
+    "reviewer": ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-flash"],
+    "search": ["gemini-2.5-flash-lite"]
+  },
+  "budget": {
+    "maxLlmCallsPerRun": 40,
+    "maxSearchCallsPerRun": 4,
+    "minSecondsBetweenCalls": 13
+  },
+  "judge": {
+    "maxDocsPerCall": 5,
+    "maxCharsPerDoc": 3500
+  },
+  "groundedSearch": {
+    "enabled": true,
+    "countiesPerRun": 4
+  },
+  "seenRetentionDays": 90
+}

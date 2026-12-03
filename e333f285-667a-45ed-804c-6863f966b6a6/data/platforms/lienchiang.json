@@ -1,0 +1,26 @@
+{
+  "county": "lienchiang",
+  "city": "連江縣",
+  "winner": "王忠銘",
+  "party": "中國國民黨",
+  "termLabel": "連江縣第 9 屆縣長",
+  "source": {
+    "type": "中選會選舉公報",
+    "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%80%A3%E6%B1%9F%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+    "page": 1
+  },
+  "transcriptMethod": "text-layer",
+  "platformTranscript": [
+    "一、e化馬祖，打造智慧島嶼。",
+    "二、擴編行政組織、提升為民服務、提高行政效率。",
+    "三、興建離島浮動平台，通暢人貨運輸。",
+    "四、規劃新建「新新臺馬輪」，改善離島交通設計。",
+    "五、修改生育補助辦法，增加人工生育補助費。",
+    "六、擴大酒廠產能，積極推動大陸及國際白酒市場。",
+    "七、觀光遊憩多元行銷，開發南高屏旅遊市場。",
+    "八、推動免費肺癌篩檢。",
+    "九、賡續推動四鄉五島社會住宅，落實居住正義。",
+    "十、續推華信馬高航班星期三加班航線。"
+  ],
+  "notes": "Winner #1 王忠銘 (top-left magistrate block, page 1; only 2 magistrate candidates). Platform = 10 short items, all in the text layer and identical to the image. Pages 2-8 are council/township/village candidates, ads and polling info - no continuation of the winner's platform. lc-07 (item 八「推動免費肺癌篩檢」) uses an 11-character quote (short-quote exception approved by coordinator). Items 一/二/七 are vague (e化馬祖/擴編行政組織/南高屏旅遊市場). Keyword '馬祖酒廠' is a search alias for the platform's '酒廠'. Cross-check 2026-12-02 (third reader): winner block (號次1 王忠銘, 中國國民黨) re-confirmed; the 10 transcript lines and 7 quotes equal the text layer exactly and were compared with a 400-DPI render of the printed page - no corrections. Titles add nothing beyond the quotes (lc-01 drops '設計' from '改善離島交通設計', no addition). Incumbent flags (經歷 lists 連江縣第八屆縣長): the platform has no 任內成果 section and all 10 items are worded as future actions, but lc-05 (九、賡續推動四鄉五島社會住宅) and lc-06 (十、續推華信馬高航班星期三加班航線) explicitly continue existing first-term programmes ('賡續'/'續推'), so part of what they cover predates the new term - left for the incumbent audit. Count flag: 7 promises exceeds the 4-6 rule; not changed here (pending the incumbent audit/coordinator decision). INCUMBENT AUDIT (2026-12-02): none of the 7 items was fully implemented before 12/25, so nothing was removed and ids are unchanged; each item got a context note sourced from 馬祖日報 (matsu-news.gov.tw, the county government's newspaper; www.matsu.gov.tw timed out from this environment). Status: 新新臺馬輪 plan (9,000 t) submitted by 航港局 to MOTC; 猛澳港浮動平台 under construction (2026-10); 人工生殖補助 exists but the rule change/increase is pending; 馬祖酒廠新廠 not finished (2026-10); 北竿好室 社宅 site works (2026-11); 高馬航線 third weekly flight still being sought (2026-12-02); 肺癌篩檢補助 only being studied (2026-07-29). Count flag still open: 7 promises exceeds the 4-6 rule; if the cap is enforced, lc-04 (medium trackability) is the weakest candidate to drop."
+}

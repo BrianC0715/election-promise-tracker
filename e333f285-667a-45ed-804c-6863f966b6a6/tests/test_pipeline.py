@@ -1,0 +1,175 @@
+"""End-to-end test of the daily run with fake sources and a fake Gemini (no network)."""
+import json
+
+import agent.run_daily as rd
+from agent.collect import Item
+from agent.common import STATUS_ORDER
+
+
+def make_data():
+    mayors = []
+    for i in range(22):
+        cid = "taipei" if i == 0 else f"c{chr(97 + i)}"
+        prefix = "tpe" if i == 0 else f"p{chr(97 + i)}"
+        mayors.append({
+            "id": cid, "city": "臺北市" if i == 0 else f"縣市{i}", "region": "NORTH", "name": "測試人", "party": "中國國民黨",
+            "incumbent": True, "termLabel": "測試", "promiseSource": {"type": "中選會選舉公報", "url": "https://bulletin.cec.gov.tw/x.pdf"},
+            "promises": [
+                {"id": f"{prefix}-01", "category": "育兒教育", "title": "新生兒臨托券", "target": "", "quote": "新生兒8小時免費臨托券",
+                 "keywords": [["臨托券"]], "status": "NOT_STARTED", "progress": 0, "evidence": []},
+                {"id": f"{prefix}-02", "category": "交通建設", "title": "自駕交通示範城市", "target": "", "quote": "打造自駕交通示範城市",
+                 "keywords": [["自駕"]], "status": "NOT_STARTED", "progress": 0, "evidence": []},
+            ],
+        })
+    return {"meta": {"electionDate": "2026-11-28", "termStart": "2026-12-25", "termEnd": "2030-12-24", "dataVersion": "t",
+                     "lastUpdated": "2026-12-02T00:00:00+08:00", "lastRun": None, "lastRunSummary": None}, "mayors": mayors}
+
+
+class FakeGemini:
+    def __init__(self, cfg, api_key=None):
+        self.enabled = True
+        self.last_ok_model = None
+        self.exhausted = {}
+
+    def stats(self):
+        return {"calls": 3}
+
+    def generate(self, purpose, prompt, **kw):
+        from agent.llm import LLMResult
+        self.last_ok_model = f"fake-{purpose}"
+        if purpose == "judge":
+            out = {"assessments": [
+                {"docIndex": 0, "promiseId": "tpe-01", "proposedStatus": "PLANNING", "quote": "成立專案小組，啟動新生兒8小時免費臨托券規劃作業",
+                 "eventDate": "2027-01-08", "summary": "市府成立專案小組規劃臨托券", "reason": "正式啟動規劃", "confidence": "high"},
+                {"docIndex": 1, "promiseId": "tpe-02", "proposedStatus": "PARTIAL_PILOT", "quote": "自駕巴士今日起於信義區試辦上路",
+                 "eventDate": "2027-01-08", "summary": "自駕巴士試辦", "reason": "試辦上路", "confidence": "high"},
+                {"docIndex": 1, "promiseId": "tpe-02", "proposedStatus": "PLANNING", "quote": "這句話根本不在原文裡面喔喔喔",
+                 "eventDate": "2027-01-08", "summary": "捏造", "reason": "捏造", "confidence": "high"},
+            ]}
+            return LLMResult(text=json.dumps(out, ensure_ascii=False), model="fake-judge")
+        return LLMResult(text=json.dumps({"supports": True, "agreedStatus": "PLANNING", "reason": "符合"}, ensure_ascii=False),
+                         model="fake-reviewer")
+
+
+def patch_paths(tmp_path, monkeypatch):
+    paths = {name: tmp_path / name for name in ("mayors.json", "changelog.json", "seen.json", "queue.json", "run.json", "pending.json")}
+    paths["mayors.json"].write_text(json.dumps(make_data(), ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(rd, "MAYORS_PATH", paths["mayors.json"])
+    monkeypatch.setattr(rd, "CHANGELOG_PATH", paths["changelog.json"])
+    monkeypatch.setattr(rd, "SEEN_PATH", paths["seen.json"])
+    monkeypatch.setattr(rd, "REVIEW_QUEUE_PATH", paths["queue.json"])
+    monkeypatch.setattr(rd, "RUN_LOG_PATH", paths["run.json"])
+    monkeypatch.setattr(rd, "PENDING_PATH", paths["pending.json"])
+    import datetime as dt
+    monkeypatch.setattr(rd, "today_tw", lambda: dt.date(2027, 1, 10))
+    return paths
+
+
+class DownGemini(FakeGemini):
+    def generate(self, purpose, prompt, **kw):
+        from agent.llm import LLMUnavailable
+        raise LLMUnavailable("daily quota exhausted")
+
+
+def test_quota_outage_keeps_items_for_retry(tmp_path, monkeypatch):
+    paths = patch_paths(tmp_path, monkeypatch)
+    item = Item(county="taipei", feed="臺北市政府市府新聞稿", url="https://www.gov.taipei/a", title="臨托券規劃啟動", date="2027-01-08",
+                text="市府今日宣布成立專案小組，啟動新生兒8小時免費臨托券規劃作業。", tier="A")
+    monkeypatch.setattr(rd, "Gemini", DownGemini)
+    monkeypatch.setattr(rd, "collect_county", lambda cid, since, seen, src, mx=None: ([item] if cid == "taipei" and item.url not in seen else [], []))
+    assert rd.main(["--counties", "taipei", "--no-search"]) == 0
+    pending = json.loads(paths["pending.json"].read_text(encoding="utf-8"))
+    assert [p["item"]["url"] for p in pending] == ["https://www.gov.taipei/a"]
+    # next day the API works again: the pending item is judged even though its URL is already "seen"
+    monkeypatch.setattr(rd, "Gemini", FakeGemini)
+    assert rd.main(["--counties", "taipei", "--no-search"]) == 0
+    data = json.loads(paths["mayors.json"].read_text(encoding="utf-8"))
+    assert data["mayors"][0]["promises"][0]["status"] == "PLANNING"
+    assert json.loads(paths["pending.json"].read_text(encoding="utf-8")) == []
+
+
+def test_full_run(tmp_path, monkeypatch):
+    paths = patch_paths(tmp_path, monkeypatch)
+    monkeypatch.setattr(rd, "Gemini", FakeGemini)
+
+    items = [
+        Item(county="taipei", feed="臺北市政府市府新聞稿", url="https://www.gov.taipei/a", title="臨托券規劃啟動", date="2027-01-08",
+             text="市府今日宣布成立專案小組，啟動新生兒8小時免費臨托券規劃作業。", tier="A"),
+        Item(county="taipei", feed="臺北市政府市府新聞稿", url="https://www.gov.taipei/b", title="自駕巴士", date="2027-01-08",
+             text="自駕巴士今日起於信義區試辦上路，市民可免費搭乘。", tier="A"),
+        Item(county="taipei", feed="臺北市政府市府新聞稿", url="https://www.gov.taipei/c", title="無關新聞", date="2027-01-08",
+             text="市長出席藝文活動。", tier="A"),
+    ]
+    monkeypatch.setattr(rd, "collect_county", lambda cid, since, seen, src, mx=None: (items if cid == "taipei" else [], []))
+
+    assert rd.main(["--counties", "taipei", "--no-search"]) == 0
+
+    data = json.loads(paths["mayors.json"].read_text(encoding="utf-8"))
+    p1, p2 = data["mayors"][0]["promises"]
+    assert p1["status"] == "PLANNING" and p1["progress"] == 25 and p1["evidence"][0]["url"] == "https://www.gov.taipei/a"
+    assert p1["evidence"][0]["verifiedBy"] == ["rule-checks", "fake-judge", "fake-reviewer"]
+    assert p2["status"] == "NOT_STARTED" and p2["evidence"] == []  # skipped stage -> review, fabricated -> rejected
+    queue = json.loads(paths["queue.json"].read_text(encoding="utf-8"))
+    assert len(queue["items"]) == 1 and queue["items"][0]["proposedStatus"] == "PARTIAL_PILOT"
+    changelog = json.loads(paths["changelog.json"].read_text(encoding="utf-8"))
+    assert changelog[0]["type"] == "status" and changelog[0]["to"] == "PLANNING"
+    seen = json.loads(paths["seen.json"].read_text(encoding="utf-8"))
+    assert set(seen) == {"https://www.gov.taipei/a", "https://www.gov.taipei/b", "https://www.gov.taipei/c"}
+    s = data["meta"]["lastRunSummary"]
+    assert s["statusChanges"] == 1 and s["sentToReview"] == 1 and s["rejected"] == 1 and s["candidates"] == 2
+    assert all(st in STATUS_ORDER for st in (p1["status"], p2["status"]))
+
+    # Second run: same items are now "seen" -> nothing new happens.
+    monkeypatch.setattr(rd, "collect_county", lambda cid, since, seen, src, mx=None: ([i for i in items if i.url not in seen] if cid == "taipei" else [], []))
+    assert rd.main(["--counties", "taipei", "--no-search"]) == 0
+    data2 = json.loads(paths["mayors.json"].read_text(encoding="utf-8"))
+    assert data2["mayors"][0]["promises"][0]["evidence"] == p1["evidence"]
+
+
+def test_review_overflow_is_retried_not_dropped(tmp_path, monkeypatch):
+    paths = patch_paths(tmp_path, monkeypatch)
+    monkeypatch.setattr(rd, "Gemini", FakeGemini)
+    monkeypatch.setattr(rd, "MAX_REVIEW_ITEMS_PER_RUN", 0)
+    items = [
+        Item(county="taipei", feed="臺北市政府市府新聞稿", url="https://www.gov.taipei/a", title="臨托券規劃啟動", date="2027-01-08",
+             text="市府今日宣布成立專案小組，啟動新生兒8小時免費臨托券規劃作業。", tier="A"),
+        Item(county="taipei", feed="臺北市政府市府新聞稿", url="https://www.gov.taipei/b", title="自駕巴士", date="2027-01-08",
+             text="自駕巴士今日起於信義區試辦上路，市民可免費搭乘。", tier="A"),
+    ]
+    monkeypatch.setattr(rd, "collect_county", lambda cid, since, seen, src, mx=None: (items if cid == "taipei" else [], []))
+    assert rd.main(["--counties", "taipei", "--no-search"]) == 0
+    # the review item did not fit in today's review issue: it is kept for tomorrow instead of being lost
+    pending = json.loads(paths["pending.json"].read_text(encoding="utf-8"))
+    assert [p["item"]["url"] for p in pending] == ["https://www.gov.taipei/b"]
+    assert json.loads(paths["queue.json"].read_text(encoding="utf-8"))["items"] == []
+    data = json.loads(paths["mayors.json"].read_text(encoding="utf-8"))
+    assert data["mayors"][0]["promises"][0]["status"] == "PLANNING"
+
+
+def test_media_lead_is_queued_for_every_matching_county(tmp_path, monkeypatch):
+    import agent.collect_leads as cl
+    mayors_path = tmp_path / "mayors.json"
+    mayors_path.write_text(json.dumps(make_data(), ensure_ascii=False), encoding="utf-8")
+    feed = {"name": "中央社地方新聞", "type": "rss", "url": "https://feeds.example/cna", "leads": True, "tier": "B"}
+    sources_path = tmp_path / "sources.json"
+    sources_path.write_text(json.dumps({"feeds": {"taipei": [feed], "cb": [feed]}}, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(cl, "MAYORS_PATH", mayors_path)
+    monkeypatch.setattr(cl, "SOURCES_PATH", sources_path)
+    monkeypatch.setattr(cl, "SEEN_PATH", tmp_path / "seen.json")
+    monkeypatch.setattr(cl, "PENDING_PATH", tmp_path / "pending.json")
+    story = "https://www.cna.com.tw/news/aloc/202612010001.aspx"
+
+    def fake_collect(cid, feed, since, seen, sources, max_items):
+        if story in seen:
+            return [], {"oldUrls": []}
+        return [Item(county=cid, feed=feed["name"], url=story, title="兩縣市合推臨托券", date="2026-12-01",
+                     text="兩縣市今日宣布合作推出新生兒臨托券。", tier="B")], {"oldUrls": []}
+
+    monkeypatch.setattr(cl, "collect_feed", fake_collect)
+    assert cl.main() == 0
+    pending = json.loads((tmp_path / "pending.json").read_text(encoding="utf-8"))
+    assert sorted(p["item"]["county"] for p in pending) == ["cb", "taipei"]
+    assert all(p["lead"] for p in pending)
+    # next poll: the story is now seen and queued once per county -> nothing is added
+    assert cl.main() == 0
+    assert len(json.loads((tmp_path / "pending.json").read_text(encoding="utf-8"))) == 2

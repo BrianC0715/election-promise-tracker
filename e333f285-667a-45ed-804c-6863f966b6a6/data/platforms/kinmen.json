@@ -1,0 +1,21 @@
+{
+  "county": "kinmen",
+  "city": "金門縣",
+  "winner": "陳玉珍",
+  "party": "中國國民黨",
+  "termLabel": "金門縣第 9 屆縣長",
+  "source": {
+    "type": "中選會選舉公報",
+    "url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%87%91%E9%96%80%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+    "page": 1
+  },
+  "transcriptMethod": "image-reading",
+  "platformTranscript": [
+    "玉珍擔任三屆的縣議員及三屆的立法委員，二十多年來，一直把金門鄉親的大小事當作玉珍心底事，也一直在思考金門下一步要怎麼走。玉珍不是選舉到才開始準備，也不是為這場選舉才開始服務。「玉珍已經準備好了。」",
+    "自玉珍擔任立委以來，空中飛人早已是代名詞，一年往返數百次，因為玉珍的個性就是「拚」。因為拚，所以財劃法修法，玉珍幫金門爭取到101億元中央統籌稅款，金門每年多45億元進帳，讓縣庫可以再回到百億元賸餘；因為拚，在玉珍立委任內，迄今一共服務15666位鄉親；因為拚，所以玉珍在立法院的質詢，超過8成3都是金門相關議題。但玉珍知道鄉親還是在期待，期待金門要改變，期待有人能夠帶領金門走出困境，走向改變的道路。因此，玉珍決定繼續「拚」，繼續「拚改變」，繼續以「珍愛金門」的心「拚改變」！",
+    "為了要改變金門老人等安養床的不便，玉珍要建「第二座大同之家」，同時設置家戶遠端照護系統，讓遠在臺灣打拚的子女也能照看父母。為了改變金門青年創業的不便，玉珍未來將強化青年新創及文創的輔導，成立基金，增加資源。為了改變教育的現場，玉珍會重視小孩子雙語教育，拓展國際視野。持續降低師生比、投注更多特殊教育資源，同時重視金門傳統民俗技藝與金門話傳承。為讓新手媽媽能安心養子女，玉珍會籌建金門第一座坐月子中心，一站式育兒智慧平台，以及打造「兒童室內新樂園」。醫療照護的強化是玉珍一直努力的方向，所以玉珍會提供醫事人員更好的福利待遇，興建醫事人員宿舍大樓，加強在地醫療，還會提供陪同轉診來台的家屬安心陪病的處所。為了要改變鄉親交通的不便，玉珍要建一艘「台金客輪」，還要有包一定比例的機位提供金門縣民優先使用，讓金門鄉親往返方便，還我們金門人交通基本人權。在觀光方面，除既有觀光路線外，玉珍還會打造四季運動觀光品牌及推動追星演唱會觀光及打造夜間觀光場所，讓大家來金門觀光更有趣。玉珍也會持續推動和平穩定的兩岸關係，讓金酒當作領頭羊，帶領金門農漁畜牧產品銷往大陸。最後，玉珍會以「智慧金門」為目標，用AI科技提升行政效能，資訊透明、建立以民為主的政府治理。",
+    "玉珍要將累積的經驗、對地方的瞭解，以及改變金門未來的想法認真努力實現，希望能讓玉珍有機會和大家一起打拚，一起改變金門！",
+    "國民黨金門縣長候選人 陳玉珍 拚！改變！珍愛金門"
+  ],
+  "notes": "Winner #5 陳玉珍 (bottom-left block, page 1). Platform is an image of prose (4 paragraphs + KMT footer banner); transcribed from 400-DPI zooms (金門縣縣長_zoom full width + _zoomL/_zoomR overlapping halves), OCR of the full-width zoom agrees almost verbatim (OCR slips: 騰餘/連動/瘟牧 for printed 賸餘/運動/畜牧; '賸餘' confirmed at 800 DPI). Paragraph 2 is past record (101億元統籌稅款 etc.), not a promise. Bold emphasis in the original not marked. Footer has KMT emblem and a circle graphic (omitted). Checked pages 2-6: candidate #7 黃世團 + council candidates + voting info; the page-4 name hit is council candidate 董家瑋's 經歷 ('立法委員陳玉珍服務處主任'), not her platform. Other items not selected: 降低師生比/雙語教育, 金酒領頭羊帶動農漁畜牧產品銷往大陸, 智慧金門 AI 行政. Cross-check 2026-12-02 (third reader): winner block (號次5 陳玉珍, 中國國民黨) re-confirmed; all 5 transcript elements and 6 quotes compared character by character with fresh 400-DPI renders (key spots at 800-2400 DPI: 一艘, 統籌, 賸餘, 15666, 8成3, 瞭解) - no corrections. 拚 confirmed: at 2400 DPI the right-hand part has a 厶 (弁) top, matching Noto Sans CJK TC 拚 and not 拼 (因為拚, 「拚」, 臺灣打拚, 一起打拚, footer 拚！改變！). Titles add nothing beyond the quotes; paragraph 2 (101億元統籌稅款, 15666位鄉親, 8成3質詢) is the candidate's legislative record and is correctly not used as a promise."
+}
