@@ -4,35 +4,35 @@
     "termStart": "2026-12-25",
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
-    "lastUpdated": "2026-12-07T12:07:56+08:00",
-    "lastRun": "2026-12-07T12:07:56+08:00",
+    "lastUpdated": "2026-12-08T16:06:58+08:00",
+    "lastRun": "2026-12-08T16:06:58+08:00",
     "lastRunSummary": {
-      "date": "2026-12-07",
-      "finishedAt": "2026-12-07T12:07:56+08:00",
+      "date": "2026-12-08",
+      "finishedAt": "2026-12-08T16:06:58+08:00",
       "sourcesChecked": 67,
-      "sourceErrors": 2,
-      "itemsRead": 144,
-      "candidates": 3,
+      "sourceErrors": 4,
+      "itemsRead": 169,
+      "candidates": 8,
       "statusChanges": 0,
-      "timelineEntries": 2,
+      "timelineEntries": 1,
       "sentToReview": 0,
-      "rejected": 1,
+      "rejected": 0,
       "pendingForRetry": 0,
       "llm": {
-        "calls": 9,
+        "calls": 11,
         "searchCalls": 0,
         "perModel": {
-          "gemini-3.8-flash": 4,
-          "gemini-3.6-flash": 3,
-          "gemini-3.5-flash-lite": 2
+          "gemini-3.8-flash": 6,
+          "gemini-3.6-flash": 4,
+          "gemini-3.5-flash-lite": 1
         },
         "exhausted": {},
-        "lastOkModel": "gemini-3.5-flash-lite"
+        "lastOkModel": "gemini-3.6-flash"
       },
       "llmEnabled": true,
       "llmHealth": {
         "ok": true,
-        "model": "gemini-3.5-flash-lite",
+        "model": "gemini-3.6-flash",
         "exhaustedModels": []
       },
       "preTerm": true,
@@ -1695,6 +1695,23 @@
           "progress": 0,
           "lastChanged": null,
           "evidence": [
+            {
+              "date": "2026-12-07",
+              "source": "苗栗縣政府 縣府新聞",
+              "title": "信邦電子銅科廠動土 預計2029年投產將可增加50%產能",
+              "url": "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=1024714",
+              "quote": "信邦電子（TWSE:3023）今天在苗栗銅鑼科學園區舉行新廠動土典禮，基地面積約31,600平方公尺，投資金額約新台幣45億元，預計2028年完工、2029年投產，產能預估可增加約50%。苗栗縣政府表示，信邦「銅科廠」啟用後，將進一步擴充先進半導體設備相關產能，並為地方產業發展及人才就業注入新動能。",
+              "summary": "信邦電子於銅鑼科學園區舉行新廠動土典禮，擴充先進半導體設備產能。",
+              "tier": "A",
+              "statusEffect": null,
+              "preTerm": true,
+              "retrievedAt": "2026-12-08T15:59:24+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.6-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            },
             {
               "date": "2026-12-07",
               "source": "苗栗縣政府 縣府新聞",
