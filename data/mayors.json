@@ -5,34 +5,32 @@
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
     "lastUpdated": "2026-12-08T16:06:58+08:00",
-    "lastRun": "2026-12-08T16:06:58+08:00",
+    "lastRun": "2026-12-09T15:32:24+08:00",
     "lastRunSummary": {
-      "date": "2026-12-08",
-      "finishedAt": "2026-12-08T16:06:58+08:00",
+      "date": "2026-12-09",
+      "finishedAt": "2026-12-09T15:32:24+08:00",
       "sourcesChecked": 67,
-      "sourceErrors": 4,
-      "itemsRead": 169,
-      "candidates": 8,
+      "sourceErrors": 2,
+      "itemsRead": 153,
+      "candidates": 10,
       "statusChanges": 0,
-      "timelineEntries": 1,
+      "timelineEntries": 0,
       "sentToReview": 0,
-      "rejected": 0,
+      "rejected": 3,
       "pendingForRetry": 0,
       "llm": {
-        "calls": 11,
+        "calls": 4,
         "searchCalls": 0,
         "perModel": {
-          "gemini-3.8-flash": 6,
-          "gemini-3.6-flash": 4,
-          "gemini-3.5-flash-lite": 1
+          "gemini-3.8-flash": 4
         },
         "exhausted": {},
-        "lastOkModel": "gemini-3.6-flash"
+        "lastOkModel": "gemini-3.8-flash"
       },
       "llmEnabled": true,
       "llmHealth": {
         "ok": true,
-        "model": "gemini-3.6-flash",
+        "model": "gemini-3.8-flash",
         "exhaustedModels": []
       },
       "preTerm": true,
