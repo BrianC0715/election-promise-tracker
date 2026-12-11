@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-11",
+    "time": "2026-12-11T19:56:34+08:00",
+    "county": "nantou",
+    "city": "南投縣",
+    "mayor": "許淑華",
+    "promiseId": "nt-03",
+    "promiseTitle": "免費營養午餐每餐再加10元",
+    "type": "evidence",
+    "from": "NOT_STARTED",
+    "to": "NOT_STARTED",
+    "url": "https://www.nantou.gov.tw/big5/news_content.php?dptid=376480000&cid=75&id=169877",
+    "source": "南投縣政府 縣政新聞",
+    "summary": "許淑華縣長表示116年2月起南投縣立高中及國中小營養午餐每餐加碼補助10元。"
+  },
+  {
     "date": "2026-12-08",
     "time": "2026-12-08T16:04:17+08:00",
     "county": "miaoli",

@@ -4,38 +4,41 @@
     "termStart": "2026-12-25",
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
-    "lastUpdated": "2026-12-08T16:06:58+08:00",
-    "lastRun": "2026-12-10T19:02:38+08:00",
+    "lastUpdated": "2026-12-11T19:56:34+08:00",
+    "lastRun": "2026-12-11T19:56:34+08:00",
     "lastRunSummary": {
-      "date": "2026-12-10",
-      "finishedAt": "2026-12-10T19:02:38+08:00",
+      "date": "2026-12-11",
+      "finishedAt": "2026-12-11T19:56:34+08:00",
       "sourcesChecked": 67,
       "sourceErrors": 4,
-      "itemsRead": 155,
-      "candidates": 2,
+      "itemsRead": 116,
+      "candidates": 4,
       "statusChanges": 0,
-      "timelineEntries": 0,
+      "timelineEntries": 1,
       "sentToReview": 0,
       "rejected": 0,
       "pendingForRetry": 0,
       "llm": {
-        "calls": 3,
+        "calls": 4,
         "searchCalls": 0,
         "perModel": {
           "gemini-3.8-flash": 2,
-          "gemini-3.6-flash": 1
+          "gemini-3.6-flash": 1,
+          "gemini-3.5-flash-lite": 1
         },
         "exhausted": {},
-        "lastOkModel": "gemini-3.6-flash"
+        "lastOkModel": "gemini-3.5-flash-lite"
       },
       "llmEnabled": true,
       "llmHealth": {
         "ok": true,
-        "model": "gemini-3.6-flash",
+        "model": "gemini-3.5-flash-lite",
         "exhaustedModels": []
       },
       "preTerm": true,
       "feedsDown": [
+        "hsinchu_county:新竹縣政府衛生局最新消息",
+        "miaoli:苗栗縣政府 縣府新聞",
         "penghu:澎湖縣政府機關消息(RSS)",
         "penghu:澎湖縣政府縣政焦點"
       ]
@@ -1649,7 +1652,7 @@
       ],
       "coverage": {
         "level": "partial",
-        "note": "縣市政府主網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只讀得到部分局處網站（新竹縣政府衛生局最新消息、新竹縣政府文化局文化新聞）與媒體線索，其他局處的施政可能漏記。"
+        "note": "縣市政府主網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只讀得到部分局處網站（新竹縣政府文化局文化新聞）與媒體線索，其他局處的施政可能漏記。"
       }
     },
     {
@@ -1855,8 +1858,8 @@
         }
       ],
       "coverage": {
-        "level": "full",
-        "note": "每日讀取縣市政府新聞稿。"
+        "level": "leads",
+        "note": "縣市政府網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只能以媒體報導為線索，且一律經人工確認後才更新；顯示「尚未啟動」不代表沒有進度。"
       }
     },
     {
@@ -2141,7 +2144,25 @@
           "status": "NOT_STARTED",
           "progress": 0,
           "lastChanged": null,
-          "evidence": [],
+          "evidence": [
+            {
+              "date": "2026-12-11",
+              "source": "南投縣政府 縣政新聞",
+              "title": "許縣長頒發115學年度家長會長當選證書 感謝家長攜手守護孩子成長．共同打造優質教育環境",
+              "url": "https://www.nantou.gov.tw/big5/news_content.php?dptid=376480000&cid=75&id=169877",
+              "quote": "116年2月起更調高縣立高中及公立國中小學營養午餐經費，每名學生每餐加碼補助10元，每年增加預算6,600萬元，預計嘉惠全縣約3萬1千名學生，讓孩子吃得飽、吃得安心、吃得健康，也減輕家庭負擔。",
+              "summary": "許淑華縣長表示116年2月起南投縣立高中及國中小營養午餐每餐加碼補助10元。",
+              "tier": "A",
+              "statusEffect": null,
+              "preTerm": true,
+              "retrievedAt": "2026-12-11T19:52:58+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.6-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            }
+          ],
           "context": {
             "text": "南投縣政府於2026年11月22日新聞稿表示，縣立高中及公立國中小營養午餐補助將自2027年2月起每生每餐加碼10元，尚未實施。",
             "url": "https://www.nantou.gov.tw/big5/bureau/news_content.php?dptid=376480000AU240000&cid=75&id=169563"
