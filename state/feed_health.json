@@ -88,7 +88,7 @@
   "https://www.hcshb.gov.tw/News.aspx?n=24&sms=9046": {
     "feed": "新竹縣政府衛生局最新消息",
     "county": "hsinchu_county",
-    "fails": 6,
+    "fails": 7,
     "lastOk": "2026-12-09",
     "lastFail": "2026-12-16",
     "lastError": "list failed: HTTPSConnectionPool(host='www.hcshb.gov.tw', port=443): Max retries exceeded with url: /News.aspx?n=24&sms=9046 (Caused by NewConnectionError(\"HTTPSConnection(host='www.hcshb.gov.tw', por"
@@ -102,7 +102,7 @@
   "https://www.miaoli.gov.tw/OpenData.aspx?SN=F871C7470FAF2E95": {
     "feed": "苗栗縣政府 縣府新聞",
     "county": "miaoli",
-    "fails": 6,
+    "fails": 7,
     "lastOk": "2026-12-09",
     "lastFail": "2026-12-16",
     "lastError": "list failed: HTTPSConnectionPool(host='www.miaoli.gov.tw', port=443): Max retries exceeded with url: /OpenData.aspx?SN=F871C7470FAF2E95 (Caused by NewConnectionError(\"HTTPSConnection(host='www.miaoli."
@@ -160,14 +160,14 @@
   "https://www.penghu.gov.tw/ch/home.jsp?id=10087": {
     "feed": "澎湖縣政府縣政焦點",
     "county": "penghu",
-    "fails": 13,
+    "fails": 14,
     "lastFail": "2026-12-16",
     "lastError": "list failed: HTTPSConnectionPool(host='www.penghu.gov.tw', port=443): Max retries exceeded with url: /ch/home.jsp?id=10087 (Caused by NewConnectionError(\"HTTPSConnection(host='www.penghu.gov.tw', port"
   },
   "https://www.penghu.gov.tw/NwsRss?websiteid=ch&menuid=10088": {
     "feed": "澎湖縣政府機關消息(RSS)",
     "county": "penghu",
-    "fails": 13,
+    "fails": 14,
     "lastFail": "2026-12-16",
     "lastError": "list failed: HTTPSConnectionPool(host='www.penghu.gov.tw', port=443): Max retries exceeded with url: /NwsRss?websiteid=ch&menuid=10088 (Caused by NewConnectionError(\"HTTPSConnection(host='www.penghu.g"
   },
