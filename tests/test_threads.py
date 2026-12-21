@@ -355,3 +355,59 @@ def test_reminder_the_day_before_if_the_site_is_still_locked(monkeypatch, tmp_pa
                       env={"THREADS_START": "2026-12-25"}, public=False, issues=issues)
     assert code == 0 and published(fake) == []
     assert issues == ["明天（2026-12-25）開始自動發文：請先公開網站"]
+
+
+# ------------------------------------------------------------------ scheduled runs go by the actual Taiwan time
+def tw(h, m, day=25):
+    return dt.datetime(2026, 12, day, h, m, tzinfo=tp.TW_TZ)
+
+
+def test_window_slot_follows_taiwan_time():
+    assert tp.window_slot(tw(0, 0)) is None and tp.window_slot(tw(11, 59)) is None
+    assert tp.window_slot(tw(12, 0)) == "noon" and tp.window_slot(tw(18, 59)) == "noon"
+    assert tp.window_slot(tw(19, 0)) == "evening" and tp.window_slot(tw(23, 59)) == "evening"
+    # GitHub runs on UTC: 17:30 UTC on 12/24 is 01:30 on 12/25 in Taiwan → quiet
+    assert tp.window_slot(dt.datetime(2026, 12, 24, 17, 30, tzinfo=dt.timezone.utc)) is None
+
+
+def test_late_run_after_midnight_stays_quiet(monkeypatch, tmp_path):
+    # the "20:30" run of 12/24 tends to start around 01:30 on 12/25, while the site is still locked: no false alarm
+    fake, issues = FakeThreads(), []
+    code, summary = run_bot(monkeypatch, tmp_path, fake, ["--slot", "window", "--now", "2026-12-25T01:30"],
+                            env={"THREADS_START": "2026-12-25"}, public=False, issues=issues)
+    assert code == 0 and fake.calls == [] and issues == []
+    assert "不在發文時段" in summary
+
+
+def test_go_live_day_by_the_clock(monkeypatch, tmp_path):
+    env = {"THREADS_START": "2026-12-25"}
+    fake = FakeThreads()
+    code, _ = run_bot(monkeypatch, tmp_path, fake, ["--slot", "window", "--now", "2026-12-25T13:20"], env=env)
+    launch, reply = published(fake)
+    assert code == 0 and launch["text"].startswith("今天 22 位縣市長宣誓就職") and reply["reply_to_id"] == "m1"
+    # another afternoon run that day: the launch was the day's dated post → nothing more
+    fake = FakeThreads(posts=[{"id": "m1", "text": launch["text"], "timestamp": "2026-12-25T05:20:00+0000"}])
+    code, _ = run_bot(monkeypatch, tmp_path, fake, ["--slot", "window", "--now", "2026-12-25T15:40"], env=env)
+    assert code == 0 and published(fake) == []
+    # evening run: the first county
+    code, _ = run_bot(monkeypatch, tmp_path, fake, ["--slot", "window", "--now", "2026-12-25T20:10"], env=env)
+    (county,) = published(fake)
+    assert code == 0 and county["text"].startswith("【22 縣市政見追蹤 1/22】")
+
+
+def test_manual_run_has_no_quiet_hours(monkeypatch, tmp_path):
+    fake = FakeThreads()
+    code, _ = run_bot(monkeypatch, tmp_path, fake, ["--slot", "auto", "--now", "2026-12-25T09:30"],
+                      env={"THREADS_START": "2026-12-25"})
+    assert code == 0 and published(fake)[0]["text"].startswith("今天 22 位縣市長宣誓就職")
+
+
+def test_one_dated_post_a_day_and_the_weekly_recap_goes_first():
+    monday = D(2026, 12, 28)
+    seen = [ex(SITE_POST, D(2026, 12, 25))]  # feedback call still pending (say, no afternoon run on 12/26–27)
+    log = [entry("2026-12-26")]
+    first = tp.plan("noon", monday, seen, DATA, log, {})
+    assert [p.key for p in first] == ["weekly:2026-12-21"]
+    seen.append(ex(first[0].text, monday))
+    assert tp.plan("noon", monday, seen, DATA, log, {}) == []  # a second afternoon run posts nothing more
+    assert [p.key for p in tp.plan("noon", monday + dt.timedelta(days=1), seen, DATA, log, {})] == ["feedback"]
