@@ -5,13 +5,13 @@
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
     "lastUpdated": "2026-12-11T19:56:34+08:00",
-    "lastRun": "2026-12-20T09:39:31+08:00",
+    "lastRun": "2026-12-21T09:47:57+08:00",
     "lastRunSummary": {
-      "date": "2026-12-20",
-      "finishedAt": "2026-12-20T09:39:31+08:00",
+      "date": "2026-12-21",
+      "finishedAt": "2026-12-21T09:47:57+08:00",
       "sourcesChecked": 67,
       "sourceErrors": 4,
-      "itemsRead": 91,
+      "itemsRead": 97,
       "candidates": 2,
       "statusChanges": 0,
       "timelineEntries": 0,
@@ -19,10 +19,10 @@
       "rejected": 0,
       "pendingForRetry": 0,
       "llm": {
-        "calls": 2,
+        "calls": 1,
         "searchCalls": 0,
         "perModel": {
-          "gemini-3.8-flash": 2
+          "gemini-3.8-flash": 1
         },
         "exhausted": {},
         "lastOkModel": "gemini-3.8-flash"
