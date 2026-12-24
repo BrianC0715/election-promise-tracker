@@ -2,9 +2,9 @@
 
 What gets posted and when (Asia/Taipei):
   * first run          : launch post (+ the method post as a reply)
-  * 12:00–18:59        : dated posts (inauguration on 12/25, Monday weekly recap, feedback form from 12/6, "why 0%"
+  * 12:00–16:59        : dated posts (inauguration on 12/25, Monday weekly recap, feedback form from 12/6, "why 0%"
                          12/10–12/24), at most one a day
-  * 19:00–23:59        : next post of the 22-county series, then a progress post on days the site recorded stage changes
+  * 17:00–23:59        : next post of the 22-county series, then a progress post on days the site recorded stage changes
   * 00:00–11:59        : nothing
 GitHub often starts scheduled runs hours late or skips some, so the workflow fires every 30 minutes with --slot window
 and the actual Taiwan time picks the slot: a late run after midnight stays quiet instead of posting at 1 a.m.
@@ -49,7 +49,9 @@ WEEKLY_FROM = dt.date(2026, 12, 28)
 LAUNCH_PERIOD_END = dt.date(2027, 1, 31)
 # Scheduled runs (--slot window) go by the actual Taiwan time, because GitHub often starts them hours late.
 NOON_FROM = dt.time(12, 0)     # nothing is posted before this
-EVENING_FROM = dt.time(19, 0)  # from here on: county series and progress posts
+# from here on: county series and progress posts. GitHub actually starts this workflow only ~4 times a day, 6–7 hours
+# apart, so the evening window must be at least that long to catch a run every day.
+EVENING_FROM = dt.time(17, 0)
 REFRESH_WITHIN_DAYS = 30   # refresh the 60-day token when fewer days are left (needs THREADS_SECRET_WRITER)
 REMIND_WITHIN_DAYS = 14    # without THREADS_SECRET_WRITER: open a reminder issue
 ISSUE_LABEL = "threads"
