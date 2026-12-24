@@ -4,8 +4,8 @@ name: Threads auto-post
 # GitHub often starts scheduled runs hours late (or skips some), so the schedule fires every 30 minutes and the bot
 # picks what to post from the actual time in Asia/Taipei:
 #   00:00–11:59  nothing (a late run from the night before stays quiet)
-#   12:00–18:59  launch post, dated posts (inauguration day, Monday weekly recap, feedback form), at most one a day
-#   19:00–23:59  next post of the 22-county series, then a progress post on days with stage changes
+#   12:00–16:59  launch post, dated posts (inauguration day, Monday weekly recap, feedback form), at most one a day
+#   17:00–23:59  next post of the 22-county series, then a progress post on days with stage changes
 # Every run first reads back the account's recent posts, so extra runs never post anything twice.
 # Nothing is published unless the repository variable THREADS_MODE is "live" (default: preview only), and never
 # before the optional repository variable THREADS_START (e.g. 2026-12-25) or while the website is not public.
