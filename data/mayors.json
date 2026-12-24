@@ -5,37 +5,40 @@
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
     "lastUpdated": "2026-12-11T19:56:34+08:00",
-    "lastRun": "2026-12-23T11:06:39+08:00",
+    "lastRun": "2026-12-24T11:07:42+08:00",
     "lastRunSummary": {
-      "date": "2026-12-23",
-      "finishedAt": "2026-12-23T11:06:39+08:00",
+      "date": "2026-12-24",
+      "finishedAt": "2026-12-24T11:07:42+08:00",
       "sourcesChecked": 67,
-      "sourceErrors": 8,
-      "itemsRead": 118,
-      "candidates": 7,
+      "sourceErrors": 7,
+      "itemsRead": 129,
+      "candidates": 13,
       "statusChanges": 0,
       "timelineEntries": 0,
       "sentToReview": 0,
-      "rejected": 0,
+      "rejected": 1,
       "pendingForRetry": 0,
       "llm": {
-        "calls": 2,
+        "calls": 12,
         "searchCalls": 0,
         "perModel": {
-          "gemini-3.8-flash": 2
+          "gemini-3.8-flash": 8,
+          "gemini-3.6-flash": 4
         },
         "exhausted": {},
-        "lastOkModel": "gemini-3.8-flash"
+        "lastOkModel": "gemini-3.6-flash"
       },
       "llmEnabled": true,
       "llmHealth": {
         "ok": true,
-        "model": "gemini-3.8-flash",
+        "model": "gemini-3.6-flash",
         "exhaustedModels": []
       },
       "preTerm": true,
       "feedsDown": [
         "hsinchu_county:新竹縣政府衛生局最新消息",
+        "kinmen:金門縣政府縣府新聞",
+        "kinmen:金門縣政府金門新聞(轉載金門日報)",
         "miaoli:苗栗縣政府 縣府新聞",
         "penghu:澎湖縣政府機關消息(RSS)",
         "penghu:澎湖縣政府縣政焦點"
@@ -3811,8 +3814,8 @@
         }
       ],
       "coverage": {
-        "level": "full",
-        "note": "每日讀取縣市政府新聞稿。"
+        "level": "leads",
+        "note": "縣市政府網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只能以媒體報導為線索，且一律經人工確認後才更新；顯示「尚未啟動」不代表沒有進度。"
       }
     },
     {
