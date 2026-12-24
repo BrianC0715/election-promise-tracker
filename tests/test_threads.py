@@ -363,9 +363,11 @@ def tw(h, m, day=25):
 
 
 def test_window_slot_follows_taiwan_time():
-    assert tp.window_slot(tw(0, 0)) is None and tp.window_slot(tw(11, 59)) is None
-    assert tp.window_slot(tw(12, 0)) == "noon" and tp.window_slot(tw(18, 59)) == "noon"
-    assert tp.window_slot(tw(19, 0)) == "evening" and tp.window_slot(tw(23, 59)) == "evening"
+    def at(t, minutes=0):
+        return dt.datetime.combine(D(2026, 12, 25), t, tzinfo=tp.TW_TZ) + dt.timedelta(minutes=minutes)
+    assert tp.window_slot(tw(0, 0)) is None and tp.window_slot(at(tp.NOON_FROM, -1)) is None
+    assert tp.window_slot(at(tp.NOON_FROM)) == "noon" and tp.window_slot(at(tp.EVENING_FROM, -1)) == "noon"
+    assert tp.window_slot(at(tp.EVENING_FROM)) == "evening" and tp.window_slot(tw(23, 59)) == "evening"
     # GitHub runs on UTC: 17:30 UTC on 12/24 is 01:30 on 12/25 in Taiwan → quiet
     assert tp.window_slot(dt.datetime(2026, 12, 24, 17, 30, tzinfo=dt.timezone.utc)) is None
 
