@@ -1,3 +1,36 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "r20261225-01",
+      "createdAt": "2026-12-25T11:02:01+08:00",
+      "county": "taoyuan",
+      "city": "桃園市",
+      "mayor": "張善政",
+      "promiseId": "ty-03",
+      "promiseTitle": "推進市立醫院一總院、三分院體系",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "LEGISLATION_PROCUREMENT",
+      "reasons": [
+        "skips stages (NOT_STARTED -> LEGISLATION_PROCUREMENT)",
+        "media source (tier B) needs official confirmation"
+      ],
+      "item": {
+        "url": "https://news.ltn.com.tw/news/Taoyuan/paper/1783583",
+        "title": "桃園市醫委託經營 傳馬偕將爭取",
+        "date": "2026-12-25",
+        "feed": "自由時報地方新聞（媒體線索，需人工確認）",
+        "tier": "B",
+        "fetched_at": "2026-12-25T06:59:21+08:00"
+      },
+      "evidenceDate": "2026-12-25",
+      "preTerm": false,
+      "quote": "桃園市政府編列一二一億七三〇〇萬餘元新建桃園市立醫院總院，備受關注的市立醫院委託醫學中心經營案也已完成招標前置作業，近期將上網公告，副市長王明鉅昨天透露馬偕醫院、北部某醫學中心都對經營市立醫院頗有興趣，市府另完成一億六〇〇六萬餘元的規劃及專案管理決標",
+      "summary": "桃園市府編列121.7億元新建市立醫院總院，並完成專案管理決標。",
+      "judgeReason": "市府已編列新建總院預算，並完成專案管理決標與建築設計公開閱覽，符合預算／審議推進中階段。",
+      "reviewer": null,
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    }
+  ]
 }

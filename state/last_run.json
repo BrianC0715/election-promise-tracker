@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-24T10:58:47+08:00",
-  "since": "2026-12-21",
+  "startedAt": "2026-12-25T10:52:10+08:00",
+  "since": "2026-12-22",
   "counties": {
     "taipei": {
       "feeds": [
@@ -9,13 +9,13 @@
           "feed": "臺北市政府市府新聞稿",
           "url": "https://www.gov.taipei/News.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&page=1&PageSize=60",
           "listed": 60,
-          "new": 32,
-          "kept": 32,
+          "new": 39,
+          "kept": 39,
           "error": null
         }
       ],
-      "items": 32,
-      "candidates": 0
+      "items": 39,
+      "candidates": 2
     },
     "newtaipei": {
       "feeds": [
@@ -24,13 +24,13 @@
           "feed": "新北市政府市政新聞",
           "url": "https://www.ntpc.gov.tw/LatestNews",
           "listed": 100,
-          "new": 9,
-          "kept": 9,
+          "new": 15,
+          "kept": 15,
           "error": null
         }
       ],
-      "items": 9,
-      "candidates": 0
+      "items": 15,
+      "candidates": 1
     },
     "taoyuan": {
       "feeds": [
@@ -48,8 +48,8 @@
           "feed": "桃園市政府工務局最新消息",
           "url": "https://pwb.tycg.gov.tw/News.aspx?n=5035&sms=10494",
           "listed": 20,
-          "new": 2,
-          "kept": 2,
+          "new": 1,
+          "kept": 1,
           "error": null
         },
         {
@@ -75,8 +75,8 @@
           "feed": "自由時報地方新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/local.xml",
           "listed": 40,
-          "new": 1,
-          "kept": 1,
+          "new": 0,
+          "kept": 0,
           "error": null
         },
         {
@@ -89,7 +89,7 @@
           "error": null
         }
       ],
-      "items": 3,
+      "items": 1,
       "candidates": 2
     },
     "taichung": {
@@ -99,13 +99,13 @@
           "feed": "臺中市政府市政新聞",
           "url": "https://www.taichung.gov.tw/10179/564770/rss?nodeId=9962",
           "listed": 500,
-          "new": 13,
-          "kept": 13,
+          "new": 10,
+          "kept": 10,
           "error": null
         }
       ],
-      "items": 13,
-      "candidates": 2
+      "items": 10,
+      "candidates": 0
     },
     "tainan": {
       "feeds": [
@@ -114,8 +114,8 @@
           "feed": "臺南市政府市府新聞",
           "url": "https://www.tainan.gov.tw/OpenData.aspx?SN=24474215983F6554",
           "listed": 50,
-          "new": 21,
-          "kept": 21,
+          "new": 8,
+          "kept": 8,
           "error": null
         },
         {
@@ -123,13 +123,13 @@
           "feed": "臺南市政府機關新聞",
           "url": "https://www.tainan.gov.tw/OpenData.aspx?SN=9B973A5871579AC7",
           "listed": 50,
-          "new": 18,
-          "kept": 18,
+          "new": 15,
+          "kept": 15,
           "error": null
         }
       ],
-      "items": 31,
-      "candidates": 0
+      "items": 22,
+      "candidates": 1
     },
     "kaohsiung": {
       "feeds": [
@@ -156,8 +156,8 @@
           "feed": "中央社地方新聞（媒體線索，需人工確認）",
           "url": "https://feeds.feedburner.com/rsscna/local",
           "listed": 20,
-          "new": 1,
-          "kept": 1,
+          "new": 0,
+          "kept": 0,
           "error": null
         },
         {
@@ -174,8 +174,8 @@
           "feed": "自由時報地方新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/local.xml",
           "listed": 40,
-          "new": 2,
-          "kept": 2,
+          "new": 1,
+          "kept": 1,
           "error": null
         },
         {
@@ -183,12 +183,12 @@
           "feed": "自由時報政治新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/politics.xml",
           "listed": 40,
-          "new": 2,
-          "kept": 2,
+          "new": 1,
+          "kept": 1,
           "error": null
         }
       ],
-      "items": 3,
+      "items": 1,
       "candidates": 0
     },
     "keelung": {
@@ -198,13 +198,13 @@
           "feed": "基隆市政府市政新聞",
           "url": "https://www.klcg.gov.tw/tw/klcg1/3168.html?nowPage=1&pageSize=40",
           "listed": 40,
-          "new": 3,
-          "kept": 3,
+          "new": 2,
+          "kept": 2,
           "error": null
         }
       ],
-      "items": 3,
-      "candidates": 1
+      "items": 2,
+      "candidates": 2
     },
     "hsinchu_city": {
       "feeds": [
@@ -231,8 +231,8 @@
           "feed": "自由時報地方新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/local.xml",
           "listed": 40,
-          "new": 0,
-          "kept": 0,
+          "new": 2,
+          "kept": 2,
           "error": null
         },
         {
@@ -240,13 +240,13 @@
           "feed": "自由時報政治新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/politics.xml",
           "listed": 40,
-          "new": 0,
-          "kept": 0,
+          "new": 2,
+          "kept": 2,
           "error": null
         }
       ],
-      "items": 0,
-      "candidates": 4
+      "items": 2,
+      "candidates": 0
     },
     "hsinchu_county": {
       "feeds": [
@@ -291,8 +291,8 @@
           "feed": "自由時報地方新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/local.xml",
           "listed": 40,
-          "new": 0,
-          "kept": 0,
+          "new": 1,
+          "kept": 1,
           "error": null
         },
         {
@@ -300,12 +300,12 @@
           "feed": "自由時報政治新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/politics.xml",
           "listed": 40,
-          "new": 0,
-          "kept": 0,
+          "new": 1,
+          "kept": 1,
           "error": null
         }
       ],
-      "items": 0,
+      "items": 1,
       "candidates": 0
     },
     "miaoli": {
@@ -336,7 +336,7 @@
         }
       ],
       "items": 4,
-      "candidates": 0
+      "candidates": 1
     },
     "nantou": {
       "feeds": [
@@ -360,8 +360,8 @@
           "feed": "雲林縣環境保護局環保新聞",
           "url": "https://www.ylepb.gov.tw/latestevent/index.asp?Parser=9,3,16",
           "listed": 10,
-          "new": 2,
-          "kept": 2,
+          "new": 0,
+          "kept": 0,
           "error": null
         },
         {
@@ -401,8 +401,8 @@
           "error": null
         }
       ],
-      "items": 2,
-      "candidates": 0
+      "items": 0,
+      "candidates": 1
     },
     "chiayi_city": {
       "feeds": [
@@ -411,13 +411,13 @@
           "feed": "嘉義市政府 新聞總覽",
           "url": "https://www.chiayi.gov.tw/OpenData.aspx?SN=880E46BF63C27EC0",
           "listed": 50,
-          "new": 9,
-          "kept": 9,
+          "new": 2,
+          "kept": 2,
           "error": null
         }
       ],
-      "items": 9,
-      "candidates": 2
+      "items": 2,
+      "candidates": 0
     },
     "chiayi_county": {
       "feeds": [
@@ -444,8 +444,8 @@
           "feed": "自由時報地方新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/local.xml",
           "listed": 40,
-          "new": 0,
-          "kept": 0,
+          "new": 1,
+          "kept": 1,
           "error": null
         },
         {
@@ -453,13 +453,13 @@
           "feed": "自由時報政治新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/politics.xml",
           "listed": 40,
-          "new": 0,
-          "kept": 0,
+          "new": 1,
+          "kept": 1,
           "error": null
         }
       ],
-      "items": 0,
-      "candidates": 0
+      "items": 1,
+      "candidates": 1
     },
     "pingtung": {
       "feeds": [
@@ -486,8 +486,8 @@
           "feed": "自由時報地方新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/local.xml",
           "listed": 40,
-          "new": 0,
-          "kept": 0,
+          "new": 2,
+          "kept": 2,
           "error": null
         },
         {
@@ -495,12 +495,12 @@
           "feed": "自由時報政治新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/politics.xml",
           "listed": 40,
-          "new": 0,
-          "kept": 0,
+          "new": 1,
+          "kept": 1,
           "error": null
         }
       ],
-      "items": 0,
+      "items": 2,
       "candidates": 0
     },
     "yilan": {
@@ -510,13 +510,13 @@
           "feed": "宜蘭縣政府縣政新聞(RSS)",
           "url": "https://www.e-land.gov.tw/OpenData.aspx?SN=7E7F28876E1CB175",
           "listed": 50,
-          "new": 5,
-          "kept": 5,
+          "new": 1,
+          "kept": 1,
           "error": null
         }
       ],
-      "items": 5,
-      "candidates": 1
+      "items": 1,
+      "candidates": 0
     },
     "hualien": {
       "feeds": [
@@ -525,12 +525,12 @@
           "feed": "花蓮縣政府新聞稿",
           "url": "https://www.hl.gov.tw/News.aspx?n=32725&sms=25832&page=1&PageSize=40",
           "listed": 40,
-          "new": 8,
-          "kept": 8,
+          "new": 7,
+          "kept": 7,
           "error": null
         }
       ],
-      "items": 8,
+      "items": 7,
       "candidates": 0
     },
     "taitung": {
@@ -618,8 +618,8 @@
           "feed": "中央社地方新聞（媒體線索，需人工確認）",
           "url": "https://feeds.feedburner.com/rsscna/local",
           "listed": 20,
-          "new": 0,
-          "kept": 0,
+          "new": 1,
+          "kept": 1,
           "error": null
         },
         {
@@ -636,8 +636,8 @@
           "feed": "自由時報地方新聞（媒體線索，需人工確認）",
           "url": "https://news.ltn.com.tw/rss/local.xml",
           "listed": 40,
-          "new": 2,
-          "kept": 2,
+          "new": 0,
+          "kept": 0,
           "error": null
         },
         {
@@ -659,22 +659,22 @@
           "county": "kinmen",
           "feed": "金門縣政府金門新聞(轉載金門日報)",
           "url": "https://www.kinmen.gov.tw/News.aspx?n=98E3CA7358C89100&sms=BF7D6D478B935644&page=1&PageSize=40",
-          "listed": 0,
-          "new": 0,
-          "kept": 0,
-          "error": "list failed: HTTPSConnectionPool(host='www.kinmen.gov.tw', port=443): Max retries exceeded with url: /News.aspx?n=98E3CA7358C89100&sms=BF7D6D478B935644&page=1&PageSize=40 (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+          "listed": 40,
+          "new": 40,
+          "kept": 40,
+          "error": null
         },
         {
           "county": "kinmen",
           "feed": "金門縣政府縣府新聞",
           "url": "https://www.kinmen.gov.tw/News.aspx?n=0382F300286AD218&sms=A2C62D68901B977C",
-          "listed": 0,
-          "new": 0,
-          "kept": 0,
-          "error": "list failed: HTTPSConnectionPool(host='www.kinmen.gov.tw', port=443): Max retries exceeded with url: /News.aspx?n=0382F300286AD218&sms=A2C62D68901B977C (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+          "listed": 20,
+          "new": 1,
+          "kept": 1,
+          "error": null
         }
       ],
-      "items": 0,
+      "items": 41,
       "candidates": 0
     },
     "lienchiang": {
@@ -684,8 +684,8 @@
           "feed": "馬祖日報(連江縣政府所屬)焦點新聞",
           "url": "https://www.matsu-news.gov.tw/news/1",
           "listed": 25,
-          "new": 4,
-          "kept": 4,
+          "new": 5,
+          "kept": 5,
           "error": null
         },
         {
@@ -693,8 +693,8 @@
           "feed": "馬祖日報(連江縣政府所屬)新聞澄清",
           "url": "https://www.matsu-news.gov.tw/news/21",
           "listed": 25,
-          "new": 1,
-          "kept": 1,
+          "new": 0,
+          "kept": 0,
           "error": null
         },
         {
@@ -735,47 +735,48 @@
         }
       ],
       "items": 5,
-      "candidates": 1
+      "candidates": 0
     }
   },
   "errors": [],
-  "finishedAt": "2026-12-24T11:07:42+08:00",
+  "finishedAt": "2026-12-25T11:14:40+08:00",
   "summary": {
-    "date": "2026-12-24",
-    "finishedAt": "2026-12-24T11:07:42+08:00",
+    "date": "2026-12-25",
+    "finishedAt": "2026-12-25T11:14:40+08:00",
     "sourcesChecked": 67,
-    "sourceErrors": 7,
-    "itemsRead": 129,
-    "candidates": 13,
+    "sourceErrors": 5,
+    "itemsRead": 158,
+    "candidates": 11,
     "statusChanges": 0,
     "timelineEntries": 0,
-    "sentToReview": 0,
+    "sentToReview": 1,
     "rejected": 1,
     "pendingForRetry": 0,
     "llm": {
-      "calls": 12,
+      "calls": 24,
       "searchCalls": 0,
       "perModel": {
-        "gemini-3.8-flash": 8,
-        "gemini-3.6-flash": 4
+        "gemini-3.8-flash": 15,
+        "gemini-3.6-flash": 8,
+        "gemini-3.5-flash-lite": 1
       },
       "exhausted": {},
-      "lastOkModel": "gemini-3.6-flash"
+      "lastOkModel": "gemini-3.8-flash"
     },
     "llmEnabled": true,
     "llmHealth": {
       "ok": true,
-      "model": "gemini-3.6-flash",
+      "model": "gemini-3.8-flash",
       "exhaustedModels": []
     },
-    "preTerm": true,
+    "preTerm": false,
     "feedsDown": [
       "hsinchu_county:新竹縣政府衛生局最新消息",
-      "kinmen:金門縣政府縣府新聞",
-      "kinmen:金門縣政府金門新聞(轉載金門日報)",
       "miaoli:苗栗縣政府 縣府新聞",
+      "nantou:南投縣政府 縣政新聞",
       "penghu:澎湖縣政府機關消息(RSS)",
       "penghu:澎湖縣政府縣政焦點"
     ]
-  }
+  },
+  "reviewIssue": "https://github.com/BrianC0715/election-promise-tracker/issues/2"
 }
