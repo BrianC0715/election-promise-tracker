@@ -3,16 +3,16 @@ name: Threads auto-post
 # Posts to the project's Threads account through the official Threads API.
 # GitHub often starts scheduled runs hours late (or skips some), so the schedule fires every 30 minutes and the bot
 # picks what to post from the actual time in Asia/Taipei:
-#   00:00–11:59  nothing (a late run from the night before stays quiet)
-#   12:00–16:59  launch post, dated posts (inauguration day, Monday weekly recap, feedback form), at most one a day
-#   17:00–23:59  next post of the 22-county series, then a progress post on days with stage changes
+#   00:00–07:59  nothing (a late run from the night before stays quiet)
+#   08:00–23:59  whatever is still due today, each at most once a day: one dated post (launch, inauguration day,
+#                Monday weekly recap, feedback form), the next post of the 22-county series, a progress post
 # Every run first reads back the account's recent posts, so extra runs never post anything twice.
 # Nothing is published unless the repository variable THREADS_MODE is "live" (default: preview only), and never
 # before the optional repository variable THREADS_START (e.g. 2026-12-25) or while the website is not public.
 # Manual "Run workflow" ignores the time window: it defaults to a preview; choose "live" to post right away.
 on:
   schedule:
-    - cron: "7,37 * * * *" # every 30 minutes (UTC); the bot itself only posts 12:00–23:59 Asia/Taipei
+    - cron: "7,37 * * * *" # every 30 minutes (UTC); the bot itself only posts 08:00–23:59 Asia/Taipei
   workflow_dispatch:
     inputs:
       mode:
@@ -21,7 +21,7 @@ on:
         options: [dry-run, live]
         default: dry-run
       slot:
-        description: "時段（auto = 依目前時間，16:00 前算白天）"
+        description: "時段（auto = 立刻發今天該發的；noon／evening 只發白天或晚上的貼文）"
         type: choice
         options: [auto, noon, evening]
         default: auto
