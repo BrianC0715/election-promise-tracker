@@ -15,6 +15,15 @@ SITE_POST = "https://election-promise-tracker.vercel.app/"
 D = dt.date
 
 
+def pre_term_data():
+    """The data as it was before the term started (every promise NOT_STARTED): the live file keeps changing."""
+    data = json.loads(json.dumps(DATA))
+    for m in data["mayors"]:
+        for p in m["promises"]:
+            p["status"] = "NOT_STARTED"
+    return data
+
+
 def ex(text, day):
     return tp.Existing(text, day)
 
@@ -78,7 +87,7 @@ def test_launch_posted_by_hand_is_recognised():
 
 
 def test_simulation_posts_each_county_once_in_site_order_and_dated_posts_on_time():
-    sim = tp.simulate(D(2026, 12, 4), "noon", 28, [], DATA, [], {})
+    sim = tp.simulate(D(2026, 12, 4), "noon", 28, [], pre_term_data(), [], {})
     keys = [p.key for _, _, p in sim]
     assert len(keys) == len(set(keys))
     assert [k for k in keys if k.startswith("county:")] == [f"county:{i}" for i in range(1, 23)]
@@ -91,7 +100,7 @@ def test_simulation_posts_each_county_once_in_site_order_and_dated_posts_on_time
 
 
 def test_late_start_keeps_the_series_going_after_inauguration():
-    sim = tp.simulate(D(2026, 12, 20), "evening", 15, [], DATA, [], {})
+    sim = tp.simulate(D(2026, 12, 20), "evening", 15, [], pre_term_data(), [], {})
     counties = [p.key for _, _, p in sim if p.key.startswith("county:")]
     assert counties[:2] == ["county:1", "county:2"] and len(counties) == 14
     assert "zero" in [p.key for _, _, p in sim]  # still before 12/25 → the "why 0%" post goes out
@@ -293,7 +302,8 @@ def test_image_meta_cannot_fetch_is_retried_as_text_without_double_posting(monke
     assert code == 0
     first, second = published(fake)
     assert first["media_type"] == "IMAGE" and second["media_type"] == "TEXT"
-    assert second["link_attachment"].endswith("#taipei")
+    assert f"{SITE_POST}#taipei" in second["text"]  # the link card comes from the URL in the text
+    assert second.get("link_attachment", SITE_POST).split("#")[0] == SITE_POST
     assert sum(1 for c in fake.calls if c[1].endswith("/threads_publish")) == 1
     assert "改發純文字" in summary
 
@@ -310,11 +320,11 @@ def test_county_post_after_inauguration_shows_current_stage():
 
 
 def test_inauguration_day_launch_replaces_the_separate_inauguration_post():
-    day = D(2026, 12, 25)
-    (launch,) = tp.plan("noon", day, [], DATA, [], {})
+    day, data = D(2026, 12, 25), pre_term_data()
+    (launch,) = tp.plan("noon", day, [], data, [], {})
     assert launch.text.startswith("今天 22 位縣市長宣誓就職") and "尚未啟動" in launch.text
     seen = [ex(launch.text, day)]
-    assert [p.key for p in tp.plan("evening", day, seen, DATA, [], {})] == ["county:1"]
+    assert [p.key for p in tp.plan("evening", day, seen, data, [], {})] == ["county:1"]
 
 
 def test_series_starting_on_inauguration_day():
@@ -433,3 +443,22 @@ def test_one_dated_post_a_day_and_the_weekly_recap_goes_first():
     seen.append(ex(first[0].text, monday))
     assert tp.plan("noon", monday, seen, DATA, log, {}) == []  # a second afternoon run posts nothing more
     assert [p.key for p in tp.plan("noon", monday + dt.timedelta(days=1), seen, DATA, log, {})] == ["feedback"]
+
+
+# ------------------------------------------------------------------ 12/26: Threads rejected link_attachment ".../#newtaipei"
+@pytest.mark.skipif(not hasattr(tp, "link_attachment_for"), reason="agent/threads_post.py not updated yet")
+def test_text_posts_rely_on_the_link_in_their_text(monkeypatch, tmp_path):
+    log = tmp_path / "changelog.json"
+    log.write_text(json.dumps([entry("2026-12-26", county="newtaipei")], ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(tp, "CHANGELOG_PATH", log)
+    posts = [{"id": "m1", "text": launch_text(DATA, D(2026, 12, 25)), "timestamp": "2026-12-25T01:01:00+0000"},
+             {"id": "m2", "text": FEEDBACK_TEXT, "timestamp": "2026-12-26T03:10:00+0000"},
+             {"id": "m3", "text": series_mark(1, 22) + "臺北市", "timestamp": "2026-12-26T03:10:30+0000"}]
+    fake = FakeThreads(posts=posts)
+    code, _ = run_bot(monkeypatch, tmp_path, fake, ["--slot", "auto", "--now", "2026-12-26T11:20"],
+                      env={"THREADS_START": "2026-12-25"})
+    (progress,) = published(fake)  # feedback and the day's county are already up: only the progress post is left
+    assert code == 0 and progress["media_type"] == "TEXT" and "link_attachment" not in progress
+    assert progress["text"].startswith("【今日政見進度】2026/12/26") and f"{SITE_POST}#newtaipei" in progress["text"]
+    no_link_in_text = tp.Post(key="x", text="沒有網址", link=f"{SITE_POST}#taipei")
+    assert tp.link_attachment_for(no_link_in_text) == SITE_POST

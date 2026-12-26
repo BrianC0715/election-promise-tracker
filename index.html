@@ -213,12 +213,12 @@
               <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span>每日自動查核</span>
               </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">每天台灣時間 07:00 讀取各縣市政府官方新聞</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">每天上午讀取各縣市政府官方新聞（實際時間見頁首「最後自動查核」）</p>
             </div>
             <a id="actionsLink" target="_blank" rel="noopener" class="text-[11px] font-medium text-blue-600 dark:text-blue-400 hover:underline">執行紀錄 ↗</a>
           </div>
           <div id="runSummary" class="grid grid-cols-2 gap-2 text-xs"></div>
-          <a id="reviewLink" target="_blank" rel="noopener" class="block text-center text-xs font-semibold px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100">查看待人工審核項目 ↗</a>
+          <a id="reviewLink" target="_blank" rel="noopener" class="block text-center text-xs font-semibold px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100">查看待官方證實與自動判斷紀錄 ↗</a>
         </div>
 
         <!-- 最近變更 -->
@@ -305,15 +305,15 @@
         </div>
         <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-1.5 border border-slate-200 dark:border-slate-700">
           <p class="font-bold text-slate-900 dark:text-slate-100">3. 只採信哪些來源</p>
-          <p><strong>A 級</strong>：政府機關網站（.gov.tw、gov.taipei），可作為調整進度的依據。<strong>B 級</strong>：主流媒體，只當線索，必須人工確認。其他來源（社群、評論、內容農場）一律不採用。</p>
+          <p><strong>A 級</strong>：政府機關網站（.gov.tw、gov.taipei），可作為調整進度的依據。<strong>B 級</strong>：主流媒體，只當線索，須有政府官方文件證實才採用。其他來源（社群、評論、內容農場）一律不採用。</p>
         </div>
         <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-1.5 border border-slate-200 dark:border-slate-700">
           <p class="font-bold text-slate-900 dark:text-slate-100">4. 每天自動化流程</p>
-          <p>每天台灣時間 07:00 由 GitHub Actions 執行：讀取各縣市政府官方新聞稿（媒體報導每 2 小時收集一次，只當線索）→ 以政見關鍵字篩選 → AI（Gemini 免費版）判讀 → <strong>程式驗證</strong>（AI 引用的句子必須逐字出現在官方原文、日期合理、一次最多升一級）→ 第二個 AI 模型獨立覆核 → 全部通過才寫入。跳級、降級、標記「已落實」、媒體來源等有疑慮的變更，一律送管理者人工審核。</p>
+          <p>每天上午由 GitHub Actions 執行（排定台灣時間 07:00，GitHub 常延後數小時，實際時間見頁首「最後自動查核」）：讀取各縣市政府官方新聞稿（媒體報導每 2 小時收集一次，只當線索）→ 以政見關鍵字篩選 → AI（Gemini 免費版）判讀 → <strong>程式驗證</strong>（AI 引用的句子必須逐字出現在官方原文、日期合理、一次最多升一級）→ 第二個 AI 模型獨立覆核 → 全部通過才寫入。全程自動判斷，沒有人工逐筆審核：跳級時只升一級；降級不自動套用；標記「已落實」需兩個模型一致且高信心；媒體報導要在 7 天內有政府官方文件證實才採用，否則不採用。待證實與不採用的進度判斷都公開在<a class="underline" href="https://github.com/BrianC0715/election-promise-tracker/blob/main/state/review_log.md" target="_blank" rel="noopener">自動查證紀錄</a>。</p>
         </div>
         <div class="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-xl space-y-1.5 border border-amber-200 dark:border-amber-900">
           <p class="font-bold text-amber-900 dark:text-amber-200">限制與更正</p>
-          <p>部分縣市政府網站會擋下境外或機房的連線，或設有機器人驗證（本站不會繞過）。這些縣市在首長卡片上標示 ◐（只讀得到部分局處網站）或 ⚠（只能以媒體報導為線索，一律人工確認），其進度可能落後於實際。</p>
+          <p>部分縣市政府網站會擋下境外或機房的連線，或設有機器人驗證（本站不會繞過）。這些縣市在首長卡片上標示 ◐（只讀得到部分局處網站）或 ⚠（只能以媒體報導為線索，須有官方文件證實才更新），其進度可能落後於實際。</p>
           <p>自動化流程無法保證 100% 正確，因此每筆紀錄都附官方原文與連結供查證。發現錯誤請<span data-feedback-wrap class="hidden">用 <a data-feedback-link class="underline font-semibold" href="#" target="_blank" rel="noopener">回報表單</a>（不需註冊帳號），或</span>到 <a class="underline" href="https://github.com/BrianC0715/election-promise-tracker/issues" target="_blank" rel="noopener">GitHub Issues</a> 回報；收到後會查證並公開更正，所有資料異動都保留在 git 歷史中。</p>
         </div>
       </div>
@@ -352,7 +352,7 @@
         badgeClass: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-300 dark:border-indigo-800' },
       PARTIAL_PILOT: { label: '部分落實/試辦中', percent: 75, rule: '開始受理申請、試辦上路、部分完成或工程開工。',
         badgeClass: 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-300 dark:border-amber-800' },
-      COMPLETED: { label: '已落實/達成指標', percent: 100, rule: '官方文件明確顯示承諾目標已全部達成（須人工確認）。',
+      COMPLETED: { label: '已落實/達成指標', percent: 100, rule: '官方文件明確顯示承諾目標已全部達成（須兩個 AI 模型一致認定）。',
         badgeClass: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800' }
     };
     const REGIONS = [['ALL', '全部區域'], ['NORTH', '北部'], ['CENTRAL', '中部'], ['SOUTH', '南部'], ['EAST', '東部'], ['ISLANDS', '離島']];
@@ -426,7 +426,7 @@
       document.getElementById('lastRunText').textContent = meta.lastRun ? fmtTime(meta.lastRun) : '尚未執行';
       document.getElementById('lastUpdatedText').textContent = fmtTime(meta.lastUpdated);
       document.getElementById('actionsLink').href = `${REPO_URL}/actions/workflows/daily-update.yml`;
-      document.getElementById('reviewLink').href = `${REPO_URL}/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-review`;
+      document.getElementById('reviewLink').href = `${REPO_URL}/blob/main/state/review_log.md`;
     }
 
     function updateGlobalMetrics() {
@@ -655,7 +655,7 @@
           cell('讀取文件', `${s.itemsRead} 則`),
           cell('關鍵字命中', `${s.candidates} 則`),
           cell('自動更新進度', `${s.statusChanges} 項`),
-          cell('送人工審核', `${s.sentToReview} 項`),
+          cell('待官方證實', `${DATA.meta.awaitingOfficial ?? s.awaitingOfficial ?? s.sentToReview ?? 0} 項`),
           cell('新增佐證', `${s.timelineEntries} 則`),
           cell('AI 判讀', !s.llmEnabled ? '未啟用' : (s.llmHealth && s.llmHealth.ok) ? '正常' : ((s.llmHealth && s.llmHealth.exhaustedModels && s.llmHealth.exhaustedModels.length) ? '今日免費額度用完' : '異常'))
         ].join('');
@@ -727,13 +727,14 @@
               <span class="flex items-center gap-1.5">
                 ${ev.statusEffect ? `<span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${STATUS_RULES[ev.statusEffect].badgeClass}">→ ${STATUS_RULES[ev.statusEffect].label}</span>` : ''}
                 ${ev.preTerm ? '<span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-[10px]">就職前・不計進度</span>' : ''}
-                <span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-[10px]">${ev.tier === 'A' ? '政府官方' : '媒體（人工確認）'}</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-[10px]">${ev.tier === 'A' ? '政府官方' : (ev.confirmedBy ? '媒體・已查證官方文件' : '媒體')}</span>
               </span>
             </div>
             <p class="text-xs text-slate-800 dark:text-slate-200 font-medium leading-relaxed">${esc(ev.summary)}</p>
             <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed border-l-2 border-slate-300 dark:border-slate-600 pl-2">原文：「${esc(ev.quote)}」</p>
             <a class="inline-block text-[11px] text-blue-600 dark:text-blue-400 hover:underline" href="${esc(safeUrl(ev.url))}" target="_blank" rel="noopener">出處：${esc(ev.source)}${ev.title ? `｜${esc(ev.title)}` : ''} ↗</a>
-            ${ev.approvedBy ? `<p class="text-[10px] text-slate-400">人工審核：${esc(ev.approvedBy)}</p>` : ''}
+            ${ev.confirmedBy ? `<a class="block text-[10px] text-blue-600 dark:text-blue-400 hover:underline" href="${esc(safeUrl(ev.confirmedBy.url))}" target="_blank" rel="noopener">官方證實：${esc(sourceLabel(ev.confirmedBy.url))} ↗</a>` : ''}
+            ${ev.approvedBy ? `<p class="text-[10px] text-slate-400">${ev.reviewedBy === 'ai' ? 'AI 查證（管理者授權）' : `人工審核：${esc(ev.approvedBy)}`}</p>` : ''}
           </div>
         </div>`).join('')
         : `<div class="text-slate-400 text-xs py-2">目前沒有官方佐證紀錄。${beforeTerm() ? '新任期將於 12/25 開始。' : ''}</div>`;

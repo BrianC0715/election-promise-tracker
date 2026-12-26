@@ -1,4 +1,4 @@
-"""Daily run: collect -> match -> judge -> validate -> review -> apply -> save.
+"""Daily run: collect -> match -> judge -> validate -> second-model review -> apply / await official confirmation -> save.
 
   python -m agent.run_daily                 # normal run (needs GEMINI_API_KEY for judging)
   python -m agent.run_daily --dry-run       # do everything but write nothing
@@ -24,6 +24,7 @@ from .common import (
     FEED_HEALTH_PATH,
     MAYORS_PATH,
     PENDING_PATH,
+    REVIEW_LOG_PATH,
     REVIEW_QUEUE_PATH,
     RUN_LOG_PATH,
     SEEN_PATH,
@@ -43,10 +44,13 @@ from .match import candidates_for_county
 from .validate import finalize, precheck
 from .validate_data import validate_data
 
-MAX_REVIEW_ITEMS_PER_RUN = 10
 PENDING_MAX_AGE_DAYS = 14
 COLLECT_WORKERS = 8
 FEED_DOWN_AFTER_FAILURES = 2  # consecutive failed runs before a feed stops counting for the site's coverage notice
+# Rejected status changes worth showing in the public log (state/review_log.md); fabricated quotes,
+# duplicates and similar noise are only counted.
+LOGGED_REJECTIONS = ("downgrade", "publication date unknown", "reviewer disagreed", "reviewer judged stage",
+                     "COMPLETED needs high confidence")
 
 
 def update_feed_health(health: dict, stats: list[dict], today: dt.date) -> dict:
@@ -118,7 +122,6 @@ def main(argv: list[str] | None = None) -> int:
 
     report: dict = {"startedAt": started, "since": since.isoformat(), "counties": {}, "errors": []}
     totals = defaultdict(int)
-    new_review: list[dict] = []
     jcfg = cfg.get("judge", {})
     max_docs, max_chars = int(jcfg.get("maxDocsPerCall", 5)), int(jcfg.get("maxCharsPerDoc", 3500))
 
@@ -208,20 +211,25 @@ def main(argv: list[str] | None = None) -> int:
                                            verdict.pre_term, verdict.evidence_date, ["rule-checks"] + models)
                     ap.apply_change(data, changelog, cid, promise["id"], ev, today)
                     totals["applied" if verdict.kind == "status" else "timeline"] += 1
-                elif verdict.kind == "review" and promise is not None:
-                    if len(new_review) >= MAX_REVIEW_ITEMS_PER_RUN:
-                        # do not drop it: judge it again tomorrow, when the review issue has room
-                        still_pending.append({"pendingSince": pending_since.get(item.url) or today.isoformat(),
-                                              "item": item.to_dict()})
-                        totals["reviewOverflow"] += 1
-                        continue
-                    q = ap.queue_review(queue, today, cid, mayor, promise, item, a, verdict.reasons, rev, models,
-                                        verdict.evidence_date, verdict.pre_term)
+                elif verdict.kind == "confirm" and promise is not None:
+                    q = ap.queue_confirmation(queue, today, cid, mayor, promise, item, a, verdict.reasons,
+                                              verdict.status_effect, models, verdict.evidence_date, verdict.pre_term)
                     if q:
-                        new_review.append(q)
-                        totals["review"] += 1
+                        totals["awaitingOfficial"] += 1
+                elif verdict.kind == "retry":
+                    # the second model could not run (quota, API error): judge it again tomorrow
+                    still_pending.append({"pendingSince": pending_since.get(item.url) or today.isoformat(),
+                                          "item": item.to_dict()})
+                    totals["retry"] += 1
                 else:
                     totals["rejected"] += 1
+                    if (promise is not None and a.get("proposedStatus") != promise["status"]
+                            and any(r.startswith(LOGGED_REJECTIONS) for r in verdict.reasons)):
+                        ap.record_decision(queue, today, ap.decision_info(cid, mayor, promise, item, a), "dropped",
+                                           ap.reason_text(verdict.reasons))
+
+    # ---------------------------------------------------------------- media reports waiting for official confirmation
+    settled = ap.settle_confirmations(queue, data, today, int(cfg.get("officialConfirmationDays", ap.CONFIRM_WAIT_DAYS)))
 
     # ---------------------------------------------------------------- AI health (one tiny call only if nothing else ran)
     llm_health: dict | None = None
@@ -252,7 +260,8 @@ def main(argv: list[str] | None = None) -> int:
         "date": today.isoformat(), "finishedAt": finished, "sourcesChecked": totals["sources"],
         "sourceErrors": totals["sourceErrors"], "itemsRead": totals["items"] + totals["searchItems"],
         "candidates": totals["candidates"], "statusChanges": totals["applied"], "timelineEntries": totals["timeline"],
-        "sentToReview": totals["review"], "rejected": totals["rejected"], "pendingForRetry": len(still_pending),
+        "awaitingOfficial": totals["awaitingOfficial"], "officialConfirmed": settled["confirmed"],
+        "notConfirmedDropped": settled["dropped"], "rejected": totals["rejected"], "pendingForRetry": len(still_pending),
         "llm": llm.stats() if use_llm else None, "llmEnabled": use_llm, "llmHealth": llm_health, "preTerm": pre_term_today,
     }
     changed = bool(totals["applied"] or totals["timeline"])
@@ -264,6 +273,7 @@ def main(argv: list[str] | None = None) -> int:
     summary["feedsDown"] = sorted(f"{h.get('county')}:{h.get('feed')}" for u, h in feed_health.items() if u in down)
     data["meta"]["lastRun"] = finished
     data["meta"]["lastRunSummary"] = summary
+    data["meta"]["awaitingOfficial"] = len(queue.get("items", []))  # media reports still waiting (site panel)
     if changed:
         data["meta"]["lastUpdated"] = finished
 
@@ -282,9 +292,7 @@ def main(argv: list[str] | None = None) -> int:
     save_json(PENDING_PATH, still_pending)
     save_json(REVIEW_QUEUE_PATH, queue)
     save_json(FEED_HEALTH_PATH, feed_health)
-    issue_url = ap.open_review_issue(new_review, today)
-    if issue_url:
-        report["reviewIssue"] = issue_url
+    ap.write_review_log(queue, REVIEW_LOG_PATH, today, int(cfg.get("officialConfirmationDays", ap.CONFIRM_WAIT_DAYS)))
     save_json(RUN_LOG_PATH, report)
     log.info("done: %s", summary)
     return 0

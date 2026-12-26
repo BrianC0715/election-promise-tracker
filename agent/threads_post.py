@@ -144,8 +144,8 @@ class ThreadsClient:
             params["image_url"] = image_url
             if post.alt_text:
                 params["alt_text"] = post.alt_text
-        elif post.link:
-            params["link_attachment"] = post.link
+        elif link_attachment_for(post):
+            params["link_attachment"] = link_attachment_for(post)
         if post.topic:
             params["topic_tag"] = post.topic
         if reply_to:
@@ -170,6 +170,14 @@ class ThreadsClient:
         except ThreadsError:
             link = ""
         return {"id": mid, "permalink": link}
+
+
+def link_attachment_for(post: Post) -> str | None:
+    """Link card for a text post. Threads already previews the first URL in the text, and it rejected our county links
+    (with a #fragment) as link_attachment ("invalid link attachment"), so it is only sent when the text has no link."""
+    if not post.link or post.link in post.text:
+        return None
+    return post.link.split("#", 1)[0]
 
 
 # ------------------------------------------------------------------ what to post
