@@ -4,7 +4,7 @@
     "termStart": "2026-12-25",
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
-    "lastUpdated": "2026-12-26T11:07:21+08:00",
+    "lastUpdated": "2026-12-26T13:03:50+08:00",
     "lastRun": "2026-12-26T11:07:21+08:00",
     "lastRunSummary": {
       "date": "2026-12-26",
@@ -45,7 +45,8 @@
       ]
     },
     "resultsNote": "當選人名單以中選會公告為準",
-    "methodologyNote": "政見摘自中選會選舉公報；進度只採計新任期政府官方文件，每筆附原文與連結。"
+    "methodologyNote": "政見摘自中選會選舉公報；進度只採計新任期政府官方文件，每筆附原文與連結。",
+    "awaitingOfficial": 0
   },
   "mayors": [
     {
@@ -2346,10 +2347,34 @@
             ]
           ],
           "trackability": "high",
-          "status": "NOT_STARTED",
-          "progress": 0,
-          "lastChanged": null,
-          "evidence": []
+          "status": "PLANNING",
+          "progress": 25,
+          "lastChanged": "2026-12-26",
+          "evidence": [
+            {
+              "date": "2026-12-26",
+              "source": "自由時報地方新聞",
+              "title": "雲林三大產業園區規劃 劉建國批示啟動",
+              "url": "https://news.ltn.com.tw/news/Yunlin/paper/1783707",
+              "quote": "典禮結束劉建國隨即回到縣府批示上任第一份公文，宣布啟動「醫療照護產業園區」、「AI農業雙技園區」及「AI無人機新創產業園區」整體規劃，與土地選址、交通、水電、環評及財務等評估，由他親自督導。",
+              "summary": "縣長劉建國就職後簽署公文，宣布啟動AI農業雙技園區整體規劃評估。",
+              "tier": "B",
+              "statusEffect": "PLANNING",
+              "preTerm": false,
+              "retrievedAt": "2026-12-26T08:05:40+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.6-flash",
+                "official-confirmation",
+                "ai-review"
+              ],
+              "approvedBy": "BrianC0715",
+              "reviewedBy": "ai",
+              "confirmedBy": {
+                "url": "https://www.yunlin.gov.tw/News_Content.aspx?n=1244&s=618200"
+              }
+            }
+          ]
         },
         {
           "id": "yl-05",
@@ -2396,10 +2421,34 @@
             ]
           ],
           "trackability": "high",
-          "status": "NOT_STARTED",
-          "progress": 0,
-          "lastChanged": null,
-          "evidence": []
+          "status": "PLANNING",
+          "progress": 25,
+          "lastChanged": "2026-12-26",
+          "evidence": [
+            {
+              "date": "2026-12-26",
+              "source": "自由時報地方新聞",
+              "title": "雲林三大產業園區規劃 劉建國批示啟動",
+              "url": "https://news.ltn.com.tw/news/Yunlin/paper/1783707",
+              "quote": "典禮結束劉建國隨即回到縣府批示上任第一份公文，宣布啟動「醫療照護產業園區」、「AI農業雙技園區」及「AI無人機新創產業園區」整體規劃，與土地選址、交通、水電、環評及財務等評估，由他親自督導。",
+              "summary": "縣長劉建國簽署公文宣布啟動醫療照護及AI無人機新創園區整體規劃。",
+              "tier": "B",
+              "statusEffect": "PLANNING",
+              "preTerm": false,
+              "retrievedAt": "2026-12-26T08:05:40+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.6-flash",
+                "official-confirmation",
+                "ai-review"
+              ],
+              "approvedBy": "BrianC0715",
+              "reviewedBy": "ai",
+              "confirmedBy": {
+                "url": "https://www.yunlin.gov.tw/News_Content.aspx?n=1244&s=618200"
+              }
+            }
+          ]
         }
       ],
       "coverage": {
@@ -2721,10 +2770,34 @@
             ]
           ],
           "trackability": "high",
-          "status": "NOT_STARTED",
-          "progress": 0,
-          "lastChanged": null,
-          "evidence": []
+          "status": "PLANNING",
+          "progress": 25,
+          "lastChanged": "2026-12-26",
+          "evidence": [
+            {
+              "date": "2026-12-25",
+              "source": "中央社地方新聞",
+              "title": "蔡易餘就任嘉義縣長 落實社福新政、力拚黃金十年",
+              "url": "https://www.cna.com.tw/news/aloc/202612250093.aspx",
+              "quote": "蔡易餘就任後，隨即實現選舉時全齡守護的承諾，簽署三份公文。他表示，明年迎接第一個寶寶的家庭，符合請領資格就能領取新台幣3萬元生育津貼，比現行多1萬8000元；80至89歲長輩的重陽敬老禮金，將從3000元加倍至6000元",
+              "summary": "縣長蔡易餘就任簽署公文，宣布啟動生育津貼加碼與重陽敬老禮金加碼方案。",
+              "tier": "B",
+              "statusEffect": "PLANNING",
+              "preTerm": false,
+              "retrievedAt": "2026-12-25T14:09:48+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.6-flash",
+                "official-confirmation",
+                "ai-review"
+              ],
+              "approvedBy": "BrianC0715",
+              "reviewedBy": "ai",
+              "confirmedBy": {
+                "url": "https://www.cyhg.gov.tw/News_Content.aspx?n=16&s=259371"
+              }
+            }
+          ]
         },
         {
           "id": "cy-05",
