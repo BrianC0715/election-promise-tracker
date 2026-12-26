@@ -264,6 +264,7 @@ def main(argv: list[str] | None = None) -> int:
     summary["feedsDown"] = sorted(f"{h.get('county')}:{h.get('feed')}" for u, h in feed_health.items() if u in down)
     data["meta"]["lastRun"] = finished
     data["meta"]["lastRunSummary"] = summary
+    data["meta"]["pendingReview"] = len(queue.get("items", []))  # still waiting for /approve or /reject (site panel)
     if changed:
         data["meta"]["lastUpdated"] = finished
 

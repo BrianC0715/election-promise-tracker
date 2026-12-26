@@ -125,6 +125,18 @@ def test_full_run(tmp_path, monkeypatch):
     assert rd.main(["--counties", "taipei", "--no-search"]) == 0
     data2 = json.loads(paths["mayors.json"].read_text(encoding="utf-8"))
     assert data2["mayors"][0]["promises"][0]["evidence"] == p1["evidence"]
+    assert data["meta"]["pendingReview"] == 1 and data2["meta"]["pendingReview"] == 1  # the site's "待人工審核"
+
+    # The owner rejects it on the review issue: the count the site shows drops to 0 right away.
+    import agent.review_cmd as rc
+    for name, attr in (("mayors.json", "MAYORS_PATH"), ("changelog.json", "CHANGELOG_PATH"), ("queue.json", "REVIEW_QUEUE_PATH")):
+        monkeypatch.setattr(rc, attr, paths[name])
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    rid = queue["items"][0]["id"]
+    assert rc.main(["--body", f"/reject {rid}", "--actor", "owner"]) == 0
+    data3 = json.loads(paths["mayors.json"].read_text(encoding="utf-8"))
+    queue3 = json.loads(paths["queue.json"].read_text(encoding="utf-8"))
+    assert data3["meta"]["pendingReview"] == 0 and queue3["items"] == [] and queue3["rejected"][0]["id"] == rid
 
 
 def test_review_overflow_is_retried_not_dropped(tmp_path, monkeypatch):

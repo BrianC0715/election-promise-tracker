@@ -213,7 +213,7 @@
               <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span>每日自動查核</span>
               </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">每天台灣時間 07:00 讀取各縣市政府官方新聞</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">每天上午讀取各縣市政府官方新聞（實際時間見頁首「最後自動查核」）</p>
             </div>
             <a id="actionsLink" target="_blank" rel="noopener" class="text-[11px] font-medium text-blue-600 dark:text-blue-400 hover:underline">執行紀錄 ↗</a>
           </div>
@@ -309,7 +309,7 @@
         </div>
         <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-1.5 border border-slate-200 dark:border-slate-700">
           <p class="font-bold text-slate-900 dark:text-slate-100">4. 每天自動化流程</p>
-          <p>每天台灣時間 07:00 由 GitHub Actions 執行：讀取各縣市政府官方新聞稿（媒體報導每 2 小時收集一次，只當線索）→ 以政見關鍵字篩選 → AI（Gemini 免費版）判讀 → <strong>程式驗證</strong>（AI 引用的句子必須逐字出現在官方原文、日期合理、一次最多升一級）→ 第二個 AI 模型獨立覆核 → 全部通過才寫入。跳級、降級、標記「已落實」、媒體來源等有疑慮的變更，一律送管理者人工審核。</p>
+          <p>每天上午由 GitHub Actions 執行（排定台灣時間 07:00，GitHub 常延後數小時，實際時間見頁首「最後自動查核」）：讀取各縣市政府官方新聞稿（媒體報導每 2 小時收集一次，只當線索）→ 以政見關鍵字篩選 → AI（Gemini 免費版）判讀 → <strong>程式驗證</strong>（AI 引用的句子必須逐字出現在官方原文、日期合理、一次最多升一級）→ 第二個 AI 模型獨立覆核 → 全部通過才寫入。跳級、降級、標記「已落實」、媒體來源等有疑慮的變更，一律送管理者人工審核。</p>
         </div>
         <div class="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-xl space-y-1.5 border border-amber-200 dark:border-amber-900">
           <p class="font-bold text-amber-900 dark:text-amber-200">限制與更正</p>
@@ -655,7 +655,7 @@
           cell('讀取文件', `${s.itemsRead} 則`),
           cell('關鍵字命中', `${s.candidates} 則`),
           cell('自動更新進度', `${s.statusChanges} 項`),
-          cell('送人工審核', `${s.sentToReview} 項`),
+          cell('待人工審核', `${DATA.meta.pendingReview ?? s.sentToReview} 項`),
           cell('新增佐證', `${s.timelineEntries} 則`),
           cell('AI 判讀', !s.llmEnabled ? '未啟用' : (s.llmHealth && s.llmHealth.ok) ? '正常' : ((s.llmHealth && s.llmHealth.exhaustedModels && s.llmHealth.exhaustedModels.length) ? '今日免費額度用完' : '異常'))
         ].join('');

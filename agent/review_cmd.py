@@ -81,6 +81,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if approve:
         data["meta"]["lastUpdated"] = iso_now()
+    data["meta"]["pendingReview"] = len(queue.get("items", []))  # the site's "待人工審核" count; also triggers a redeploy
     save_json(MAYORS_PATH, data)
     save_json(CHANGELOG_PATH, changelog)
     save_json(REVIEW_QUEUE_PATH, queue)
