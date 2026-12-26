@@ -29,6 +29,7 @@ SEEN_PATH = STATE_DIR / "seen.json"
 PENDING_PATH = STATE_DIR / "pending.json"
 FEED_HEALTH_PATH = STATE_DIR / "feed_health.json"
 REVIEW_QUEUE_PATH = STATE_DIR / "review_queue.json"
+REVIEW_LOG_PATH = STATE_DIR / "review_log.md"  # human-readable: media reports awaiting confirmation + recent decisions
 RUN_LOG_PATH = STATE_DIR / "last_run.json"
 
 TW_TZ = dt.timezone(dt.timedelta(hours=8))
@@ -234,7 +235,7 @@ COVERAGE_NOTES = {
     "partial": ("縣市政府主網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只讀得到部分局處網站"
                 "（{names}）與媒體線索，其他局處的施政可能漏記。"),
     "leads": ("縣市政府網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只能以媒體報導為線索，"
-              "且一律經人工確認後才更新；顯示「尚未啟動」不代表沒有進度。"),
+              "且媒體報導須有政府官方文件證實才會更新；顯示「尚未啟動」不代表沒有進度。"),
 }
 
 
@@ -243,7 +244,7 @@ def coverage_for(county: str, sources_cfg: dict, down_urls: set[str] | frozenset
 
     full    = the government-wide press-release list is configured and enabled
     partial = only bureau-level official sites (the county has a coverage note in sources.json)
-    leads   = no tier-A feed at all: media / government-run newspapers, human review only
+    leads   = no tier-A feed at all: media / government-run newspapers, which need official confirmation
     Probe feeds (not yet verified from GitHub's network) do not count until confirmed, and neither do
     feeds that failed in consecutive daily runs (``down_urls``, see run_daily.update_feed_health).
     """

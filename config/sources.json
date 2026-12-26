@@ -1,5 +1,5 @@
 {
-  "_comment": "Official sources the daily agent reads. Tier A (government domains) may change a promise status automatically after all checks; tier B (media, government-run newspapers) can only reach the human review queue; anything else is ignored. Feeds marked leads=true are also polled every 2 hours. probe=true marks portals unreachable from our test machine that are retried from GitHub's network. Hosts protected by bot challenges are disabled and never retried.",
+  "_comment": "Official sources the daily agent reads. Tier A (government domains) may change a promise status automatically after all checks; tier B (media, government-run newspapers) never changes a status by itself and only counts once an official document confirms it; anything else is ignored. Feeds marked leads=true are also polled every 2 hours. probe=true marks portals unreachable from our test machine that are retried from GitHub's network. Hosts protected by bot challenges are disabled and never retried.",
   "tiers": {
     "A": {
       "description": "政府機關網域（.gov.tw 僅限政府機關註冊）",
@@ -74,7 +74,7 @@
         "maxItems": 20
       },
       {
-        "name": "中央社地方新聞（媒體線索，需人工確認）",
+        "name": "中央社地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/local",
         "filterKeywords": [
@@ -87,7 +87,7 @@
         "leads": true
       },
       {
-        "name": "中央社政治新聞（媒體線索，需人工確認）",
+        "name": "中央社政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/politics",
         "filterKeywords": [
@@ -100,7 +100,7 @@
         "leads": true
       },
       {
-        "name": "自由時報地方新聞（媒體線索，需人工確認）",
+        "name": "自由時報地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/local.xml",
         "filterKeywords": [
@@ -113,7 +113,7 @@
         "leads": true
       },
       {
-        "name": "自由時報政治新聞（媒體線索，需人工確認）",
+        "name": "自由時報政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/politics.xml",
         "filterKeywords": [
@@ -172,7 +172,7 @@
         "maxItems": 20
       },
       {
-        "name": "中央社地方新聞（媒體線索，需人工確認）",
+        "name": "中央社地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/local",
         "filterKeywords": [
@@ -185,7 +185,7 @@
         "leads": true
       },
       {
-        "name": "中央社政治新聞（媒體線索，需人工確認）",
+        "name": "中央社政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/politics",
         "filterKeywords": [
@@ -198,7 +198,7 @@
         "leads": true
       },
       {
-        "name": "自由時報地方新聞（媒體線索，需人工確認）",
+        "name": "自由時報地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/local.xml",
         "filterKeywords": [
@@ -211,7 +211,7 @@
         "leads": true
       },
       {
-        "name": "自由時報政治新聞（媒體線索，需人工確認）",
+        "name": "自由時報政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/politics.xml",
         "filterKeywords": [
@@ -235,7 +235,7 @@
     ],
     "hsinchu_city": [
       {
-        "name": "中央社地方新聞（媒體線索，需人工確認）",
+        "name": "中央社地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/local",
         "filterKeywords": [
@@ -248,7 +248,7 @@
         "leads": true
       },
       {
-        "name": "中央社政治新聞（媒體線索，需人工確認）",
+        "name": "中央社政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/politics",
         "filterKeywords": [
@@ -261,7 +261,7 @@
         "leads": true
       },
       {
-        "name": "自由時報地方新聞（媒體線索，需人工確認）",
+        "name": "自由時報地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/local.xml",
         "filterKeywords": [
@@ -274,7 +274,7 @@
         "leads": true
       },
       {
-        "name": "自由時報政治新聞（媒體線索，需人工確認）",
+        "name": "自由時報政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/politics.xml",
         "filterKeywords": [
@@ -303,7 +303,7 @@
         "maxItems": 20
       },
       {
-        "name": "中央社地方新聞（媒體線索，需人工確認）",
+        "name": "中央社地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/local",
         "filterKeywords": [
@@ -316,7 +316,7 @@
         "leads": true
       },
       {
-        "name": "中央社政治新聞（媒體線索，需人工確認）",
+        "name": "中央社政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/politics",
         "filterKeywords": [
@@ -329,7 +329,7 @@
         "leads": true
       },
       {
-        "name": "自由時報地方新聞（媒體線索，需人工確認）",
+        "name": "自由時報地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/local.xml",
         "filterKeywords": [
@@ -342,7 +342,7 @@
         "leads": true
       },
       {
-        "name": "自由時報政治新聞（媒體線索，需人工確認）",
+        "name": "自由時報政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/politics.xml",
         "filterKeywords": [
@@ -390,7 +390,7 @@
         "maxItems": 20
       },
       {
-        "name": "中央社地方新聞（媒體線索，需人工確認）",
+        "name": "中央社地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/local",
         "filterKeywords": [
@@ -403,7 +403,7 @@
         "leads": true
       },
       {
-        "name": "中央社政治新聞（媒體線索，需人工確認）",
+        "name": "中央社政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/politics",
         "filterKeywords": [
@@ -416,7 +416,7 @@
         "leads": true
       },
       {
-        "name": "自由時報地方新聞（媒體線索，需人工確認）",
+        "name": "自由時報地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/local.xml",
         "filterKeywords": [
@@ -429,7 +429,7 @@
         "leads": true
       },
       {
-        "name": "自由時報政治新聞（媒體線索，需人工確認）",
+        "name": "自由時報政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/politics.xml",
         "filterKeywords": [
@@ -460,7 +460,7 @@
         "note": "Unreachable from GitHub-hosted runners (connect timeout in 3 runs on 2026-12-03); retry from a Taiwan-based runner."
       },
       {
-        "name": "中央社地方新聞（媒體線索，需人工確認）",
+        "name": "中央社地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/local",
         "filterKeywords": [
@@ -473,7 +473,7 @@
         "leads": true
       },
       {
-        "name": "中央社政治新聞（媒體線索，需人工確認）",
+        "name": "中央社政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/politics",
         "filterKeywords": [
@@ -486,7 +486,7 @@
         "leads": true
       },
       {
-        "name": "自由時報地方新聞（媒體線索，需人工確認）",
+        "name": "自由時報地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/local.xml",
         "filterKeywords": [
@@ -499,7 +499,7 @@
         "leads": true
       },
       {
-        "name": "自由時報政治新聞（媒體線索，需人工確認）",
+        "name": "自由時報政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/politics.xml",
         "filterKeywords": [
@@ -514,7 +514,7 @@
     ],
     "pingtung": [
       {
-        "name": "中央社地方新聞（媒體線索，需人工確認）",
+        "name": "中央社地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/local",
         "filterKeywords": [
@@ -527,7 +527,7 @@
         "leads": true
       },
       {
-        "name": "中央社政治新聞（媒體線索，需人工確認）",
+        "name": "中央社政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/politics",
         "filterKeywords": [
@@ -540,7 +540,7 @@
         "leads": true
       },
       {
-        "name": "自由時報地方新聞（媒體線索，需人工確認）",
+        "name": "自由時報地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/local.xml",
         "filterKeywords": [
@@ -553,7 +553,7 @@
         "leads": true
       },
       {
-        "name": "自由時報政治新聞（媒體線索，需人工確認）",
+        "name": "自由時報政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/politics.xml",
         "filterKeywords": [
@@ -599,7 +599,7 @@
         "maxItems": 40
       },
       {
-        "name": "中央社地方新聞（媒體線索，需人工確認）",
+        "name": "中央社地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/local",
         "filterKeywords": [
@@ -613,7 +613,7 @@
         "leads": true
       },
       {
-        "name": "中央社政治新聞（媒體線索，需人工確認）",
+        "name": "中央社政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/politics",
         "filterKeywords": [
@@ -627,7 +627,7 @@
         "leads": true
       },
       {
-        "name": "自由時報地方新聞（媒體線索，需人工確認）",
+        "name": "自由時報地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/local.xml",
         "filterKeywords": [
@@ -641,7 +641,7 @@
         "leads": true
       },
       {
-        "name": "自由時報政治新聞（媒體線索，需人工確認）",
+        "name": "自由時報政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/politics.xml",
         "filterKeywords": [
@@ -671,7 +671,7 @@
         "maxItems": 40
       },
       {
-        "name": "中央社地方新聞（媒體線索，需人工確認）",
+        "name": "中央社地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/local",
         "filterKeywords": [
@@ -684,7 +684,7 @@
         "leads": true
       },
       {
-        "name": "中央社政治新聞（媒體線索，需人工確認）",
+        "name": "中央社政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/politics",
         "filterKeywords": [
@@ -697,7 +697,7 @@
         "leads": true
       },
       {
-        "name": "自由時報地方新聞（媒體線索，需人工確認）",
+        "name": "自由時報地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/local.xml",
         "filterKeywords": [
@@ -710,7 +710,7 @@
         "leads": true
       },
       {
-        "name": "自由時報政治新聞（媒體線索，需人工確認）",
+        "name": "自由時報政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/politics.xml",
         "filterKeywords": [
@@ -760,7 +760,7 @@
         "tier": "B"
       },
       {
-        "name": "中央社地方新聞（媒體線索，需人工確認）",
+        "name": "中央社地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/local",
         "filterKeywords": [
@@ -773,7 +773,7 @@
         "leads": true
       },
       {
-        "name": "中央社政治新聞（媒體線索，需人工確認）",
+        "name": "中央社政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://feeds.feedburner.com/rsscna/politics",
         "filterKeywords": [
@@ -786,7 +786,7 @@
         "leads": true
       },
       {
-        "name": "自由時報地方新聞（媒體線索，需人工確認）",
+        "name": "自由時報地方新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/local.xml",
         "filterKeywords": [
@@ -799,7 +799,7 @@
         "leads": true
       },
       {
-        "name": "自由時報政治新聞（媒體線索，需人工確認）",
+        "name": "自由時報政治新聞（媒體線索，須官方證實）",
         "type": "rss",
         "url": "https://news.ltn.com.tw/rss/politics.xml",
         "filterKeywords": [
@@ -814,14 +814,14 @@
     ]
   },
   "notes": {
-    "taoyuan": "HiNet Anti-DDoS challenge (HTTP 428) on www.tycg.gov.tw; bureau-level official feeds: 桃園市政府社會局新聞稿、桃園市政府工務局最新消息; media leads go to human review only",
-    "kaohsiung": "government-wide site unreachable from datacenter IPs; bureau-level official feeds: 高雄市政府交通局最新消息、高雄市政府經濟發展局新聞稿; media leads go to human review only",
-    "hsinchu_city": "Cloudflare challenge on www.hccg.gov.tw; no official feed reachable; media leads go to human review only",
-    "hsinchu_county": "government-wide site unreachable from datacenter IPs; bureau-level official feeds: 新竹縣政府衛生局最新消息、新竹縣政府文化局文化新聞; media leads go to human review only",
-    "yunlin": "Cloudflare block on www.yunlin.gov.tw; bureau-level official feeds: 雲林縣環境保護局環保新聞; media leads go to human review only",
-    "chiayi_county": "government-wide site unreachable from datacenter IPs; no official feed reachable; media leads go to human review only",
-    "pingtung": "government-wide site unreachable from datacenter IPs; no official feed reachable; media leads go to human review only",
-    "taitung": "government-wide site unreachable from datacenter IPs; bureau-level official feeds: 臺東縣衛生局衛生新聞、臺東縣稅務局最新消息; media leads go to human review only",
-    "lienchiang": "government-wide site unreachable from datacenter IPs; no official feed reachable; media leads go to human review only"
+    "taoyuan": "HiNet Anti-DDoS challenge (HTTP 428) on www.tycg.gov.tw; bureau-level official feeds: 桃園市政府社會局新聞稿、桃園市政府工務局最新消息; media leads need official confirmation",
+    "kaohsiung": "government-wide site unreachable from datacenter IPs; bureau-level official feeds: 高雄市政府交通局最新消息、高雄市政府經濟發展局新聞稿; media leads need official confirmation",
+    "hsinchu_city": "Cloudflare challenge on www.hccg.gov.tw; no official feed reachable; media leads need official confirmation",
+    "hsinchu_county": "government-wide site unreachable from datacenter IPs; bureau-level official feeds: 新竹縣政府衛生局最新消息、新竹縣政府文化局文化新聞; media leads need official confirmation",
+    "yunlin": "Cloudflare block on www.yunlin.gov.tw; bureau-level official feeds: 雲林縣環境保護局環保新聞; media leads need official confirmation",
+    "chiayi_county": "government-wide site unreachable from datacenter IPs; no official feed reachable; media leads need official confirmation",
+    "pingtung": "government-wide site unreachable from datacenter IPs; no official feed reachable; media leads need official confirmation",
+    "taitung": "government-wide site unreachable from datacenter IPs; bureau-level official feeds: 臺東縣衛生局衛生新聞、臺東縣稅務局最新消息; media leads need official confirmation",
+    "lienchiang": "government-wide site unreachable from datacenter IPs; no official feed reachable; media leads need official confirmation"
   }
 }

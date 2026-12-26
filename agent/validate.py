@@ -1,11 +1,19 @@
 """Deterministic validation of LLM proposals. No AI judgement happens here.
 
+There is no human review step: every proposal ends in one of these outcomes.
+
 Outcomes
   reject    hard failure (fabricated/missing quote, unknown promise, bad date,
-            duplicate, untrusted source, low confidence) -> logged, discarded
-  review    plausible but needs a human (media source, skipped stage, downgrade,
-            COMPLETED, unknown publication date, reviewer disagreement)
-  status    eligible to change the promise status by exactly one stage
+            duplicate, untrusted source, low confidence) or a change these rules never
+            apply automatically (downgrade, unknown publication date, reviewer
+            disagreement) -> discarded; attempted status changes are logged
+  confirm   a media (tier B) report of a status change: it never changes the data by
+            itself and waits until official documents confirm it (see
+            apply.settle_confirmations), otherwise it is dropped and logged
+  retry     the independent review could not run (quota, API error) -> judged again
+            in the next daily run
+  status    eligible to change the promise status by exactly one stage; a document
+            that suggests a bigger jump only moves the promise one stage
   timeline  eligible to be added as evidence without changing the status
 """
 from __future__ import annotations
@@ -22,7 +30,7 @@ MAX_QUOTE = 400
 
 @dataclass
 class Verdict:
-    kind: str  # reject | review | status | timeline
+    kind: str  # reject | confirm | retry | status | timeline
     reasons: list[str] = field(default_factory=list)
     status_effect: str | None = None
     pre_term: bool = False
@@ -31,6 +39,10 @@ class Verdict:
 
 def rank(status: str) -> int:
     return STATUS_ORDER.index(status)
+
+
+def next_stage(status: str) -> str:
+    return STATUS_ORDER[min(rank(status) + 1, len(STATUS_ORDER) - 1)]
 
 
 def precheck(proposal: dict, mayor: dict, item: Item, today: dt.date, term_start: dt.date) -> Verdict:
@@ -63,7 +75,7 @@ def precheck(proposal: dict, mayor: dict, item: Item, today: dt.date, term_start
     date = pub or (ev if ev and ev <= today else None)
     if date is None:
         if new != cur:
-            return Verdict("review", ["publication date unknown"], proposed)
+            return Verdict("reject", ["publication date unknown"])
         return Verdict("reject", ["publication date unknown (no status change)"])
     if date > today:
         return Verdict("reject", ["evidence date in the future"])
@@ -77,23 +89,21 @@ def precheck(proposal: dict, mayor: dict, item: Item, today: dt.date, term_start
     reasons: list[str] = []
     if pre_term or new == cur:
         kind, effect = "timeline", None
-    elif proposed == "COMPLETED":
-        kind, effect = "review", proposed
-        reasons.append("COMPLETED requires human confirmation")
-    elif new == cur + 1:
-        kind, effect = "status", proposed
-    elif new > cur + 1:
-        kind, effect = "review", proposed
-        reasons.append(f"skips stages ({promise['status']} -> {proposed})")
+    elif new < cur:
+        return Verdict("reject", [f"downgrade ({promise['status']} -> {proposed}) is never applied automatically"],
+                       pre_term=pre_term)
     else:
-        kind, effect = "review", proposed
-        reasons.append(f"downgrade ({promise['status']} -> {proposed})")
+        kind, effect = "status", next_stage(promise["status"])  # one stage per document, never more
+        if new > cur + 1:
+            reasons.append(f"capped at one stage ({promise['status']} -> {effect}, document suggests {proposed})")
+        if effect == "COMPLETED" and proposal.get("confidence") != "high":
+            return Verdict("reject", reasons + ["COMPLETED needs high confidence"], pre_term=pre_term)
 
     if item.tier == "B":
         if kind == "timeline":
             return Verdict("reject", ["media-only evidence is not published"], pre_term=pre_term)
-        kind = "review"
-        reasons.append("media source (tier B) needs official confirmation")
+        return Verdict("confirm", reasons + ["media report: waits for an official document"], effect, pre_term,
+                       date.isoformat())
     return Verdict(kind, reasons, effect, pre_term, date.isoformat())
 
 
@@ -103,16 +113,19 @@ def finalize(verdict: Verdict, proposal: dict, review: dict | None) -> Verdict:
         return verdict
     if review is None:
         if verdict.kind == "status":
-            return Verdict("review", verdict.reasons + ["no independent review available"],
+            return Verdict("retry", verdict.reasons + ["no independent review available"],
                            verdict.status_effect, verdict.pre_term, verdict.evidence_date)
         return Verdict("reject", ["timeline entry not reviewed"])
     supports = bool(review.get("supports"))
     agreed = review.get("agreedStatus")
     if verdict.kind == "status":
-        if supports and agreed == proposal["proposedStatus"]:
+        effect = verdict.status_effect
+        # Both models must agree the document proves at least the stage we apply; "已落實" needs exact agreement.
+        if supports and agreed in STATUS_ORDER and (
+                agreed == effect if effect == "COMPLETED" else rank(agreed) >= rank(effect)):
             return verdict
         why = "reviewer disagreed" if not supports else f"reviewer judged stage {agreed}"
-        return Verdict("review", verdict.reasons + [why], verdict.status_effect, verdict.pre_term,
+        return Verdict("reject", verdict.reasons + [why], verdict.status_effect, verdict.pre_term,
                        verdict.evidence_date)
     # timeline
     if supports:

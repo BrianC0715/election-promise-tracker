@@ -3,7 +3,8 @@
 Mainstream-media RSS feeds only hold the last ~3 hours of stories, so this runs every
 two hours (see .github/workflows/collect-leads.yml). Matching stories are added to
 state/pending.json; the next daily run judges them like any other item. Media items are
-tier B, so they can only ever reach the human review queue, never auto-publish.
+tier B: they never change a promise by themselves and only count once an official document
+confirms them (see apply.settle_confirmations).
 
   python -m agent.collect_leads
 """

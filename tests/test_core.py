@@ -86,10 +86,23 @@ def test_unknown_promise_low_confidence_and_duplicates_rejected():
     assert precheck(proposal(), dup, item(), TODAY, TERM).kind == "reject"
 
 
-def test_skipping_stages_completed_and_downgrade_go_to_review():
-    assert precheck(proposal(proposedStatus="PARTIAL_PILOT"), mayor(), item(), TODAY, TERM).kind == "review"
-    assert precheck(proposal(proposedStatus="COMPLETED"), mayor("PARTIAL_PILOT"), item(), TODAY, TERM).kind == "review"
-    assert precheck(proposal(proposedStatus="NOT_STARTED"), mayor("PLANNING"), item(), TODAY, TERM).kind == "review"
+def test_skipped_stages_are_capped_at_one_stage():
+    v = precheck(proposal(proposedStatus="PARTIAL_PILOT"), mayor(), item(), TODAY, TERM)
+    assert v.kind == "status" and v.status_effect == "PLANNING" and "capped at one stage" in v.reasons[0]
+
+
+def test_completed_needs_high_confidence_and_exact_agreement():
+    v = precheck(proposal(proposedStatus="COMPLETED"), mayor("PARTIAL_PILOT"), item(), TODAY, TERM)
+    assert v.kind == "status" and v.status_effect == "COMPLETED"
+    assert finalize(v, proposal(proposedStatus="COMPLETED"), {"supports": True, "agreedStatus": "COMPLETED"}).kind == "status"
+    assert finalize(v, proposal(proposedStatus="COMPLETED"), {"supports": True, "agreedStatus": "PARTIAL_PILOT"}).kind == "reject"
+    medium = proposal(proposedStatus="COMPLETED", confidence="medium")
+    assert precheck(medium, mayor("PARTIAL_PILOT"), item(), TODAY, TERM).kind == "reject"
+
+
+def test_downgrade_is_never_applied_automatically():
+    v = precheck(proposal(proposedStatus="NOT_STARTED"), mayor("PLANNING"), item(), TODAY, TERM)
+    assert v.kind == "reject" and v.reasons[0].startswith("downgrade")
 
 
 def test_pre_term_evidence_never_changes_status():
@@ -107,22 +120,31 @@ def test_undated_item_without_status_change_is_rejected():
     assert v.kind == "reject"
 
 
-def test_media_source_needs_review_and_untrusted_rejected():
-    assert precheck(proposal(), mayor(), item(url="https://www.cna.com.tw/n/1", tier="B"), TODAY, TERM).kind == "review"
+def test_media_report_waits_for_official_confirmation_and_untrusted_rejected():
+    v = precheck(proposal(), mayor(), item(url="https://www.cna.com.tw/n/1", tier="B"), TODAY, TERM)
+    assert v.kind == "confirm" and v.status_effect == "PLANNING"
+    skip = precheck(proposal(proposedStatus="PARTIAL_PILOT"), mayor(), item(url="https://www.cna.com.tw/n/1", tier="B"), TODAY, TERM)
+    assert skip.kind == "confirm" and skip.status_effect == "PLANNING"  # would only ever move one stage
+    same = precheck(proposal(proposedStatus="PLANNING"), mayor("PLANNING"), item(url="https://www.cna.com.tw/n/1", tier="B"), TODAY, TERM)
+    assert same.kind == "reject"  # media-only timeline entries are not published
     assert precheck(proposal(), mayor(), item(url="https://blog.example.com/1", tier="C"), TODAY, TERM).kind == "reject"
 
 
 def test_dates_validated():
     assert precheck(proposal(), mayor(), item(date="2027-02-01"), TODAY, TERM).kind == "reject"  # future
-    assert precheck(proposal(eventDate=""), mayor(), item(date=None), TODAY, TERM).kind == "review"
+    v = precheck(proposal(eventDate=""), mayor(), item(date=None), TODAY, TERM)
+    assert v.kind == "reject" and v.reasons == ["publication date unknown"]
 
 
 def test_finalize_requires_reviewer_agreement():
     v = precheck(proposal(), mayor(), item(), TODAY, TERM)
     assert finalize(v, proposal(), {"supports": True, "agreedStatus": "PLANNING"}).kind == "status"
-    assert finalize(v, proposal(), {"supports": False, "agreedStatus": "NOT_STARTED"}).kind == "review"
-    assert finalize(v, proposal(), {"supports": True, "agreedStatus": "LEGISLATION_PROCUREMENT"}).kind == "review"
-    assert finalize(v, proposal(), None).kind == "review"
+    assert finalize(v, proposal(), {"supports": False, "agreedStatus": "NOT_STARTED"}).kind == "reject"
+    assert finalize(v, proposal(), {"supports": True, "agreedStatus": "NOT_STARTED"}).kind == "reject"
+    # the reviewer sees even more progress: the document proves at least the one stage we apply
+    assert finalize(v, proposal(), {"supports": True, "agreedStatus": "LEGISLATION_PROCUREMENT"}).kind == "status"
+    assert finalize(v, proposal(), {"supports": True, "agreedStatus": "???"}).kind == "reject"
+    assert finalize(v, proposal(), None).kind == "retry"  # second model unavailable: judged again tomorrow
     t = precheck(proposal(), mayor(), item(date="2026-12-10"), TODAY, TERM)
     assert finalize(t, proposal(), {"supports": False, "agreedStatus": "NOT_STARTED"}).kind == "reject"
 
@@ -145,6 +167,17 @@ def test_parse_review_command():
     a, r = parse_command("/approve r20270110-01 r20270110-02\n/reject r20270110-03")
     assert a == ["r20270110-01", "r20270110-02"] and r == ["r20270110-03"]
     assert parse_command("thanks!") == ([], [])
+
+
+def test_parse_official_urls_and_ai_marker():
+    from agent.review_cmd import is_ai_review, parse_official_urls
+    body = ("/approve r20270110-01 https://www.yunlin.gov.tw/News_Content.aspx?n=1244&s=618200 "
+            "r20270110-02 https://www.yunlin.gov.tw/News_Content.aspx?n=1244&s=618200， r20270110-03 AI查證\n"
+            "/reject r20270110-04 https://www.gov.taipei/x")
+    urls = parse_official_urls(body)
+    assert urls == {"r20270110-01": "https://www.yunlin.gov.tw/News_Content.aspx?n=1244&s=618200",
+                    "r20270110-02": "https://www.yunlin.gov.tw/News_Content.aspx?n=1244&s=618200"}
+    assert is_ai_review(body) and is_ai_review("/reject r20270110-04 ai 查證") and not is_ai_review("/approve r20270110-01")
 
 
 def test_daily_quota_detection():

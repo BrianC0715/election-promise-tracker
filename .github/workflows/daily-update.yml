@@ -15,8 +15,7 @@ on:
         default: ""
 
 permissions:
-  contents: write
-  issues: write
+  contents: write # commits data/ and state/ (nothing opens issues any more: no human review step)
 
 concurrency:
   group: data-writer

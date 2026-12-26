@@ -1,10 +1,18 @@
 name: Review command
 
-# Owner/collaborators reply "/approve r20261226-01" or "/reject r20261226-02"
-# on a "needs-review" issue opened by the daily agent.
+# The daily agent decides on its own; nothing waits for a person. This is the manual override for
+# media reports waiting for official confirmation (state/review_log.md lists them):
+#   /approve r20261226-01 https://<official press release on a .gov.tw site> AI查證
+#   /reject r20261226-02 AI查證
+# either as a comment on a "needs-review" issue (owner/collaborators) or via Run workflow.
 on:
   issue_comment:
     types: [created]
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "/approve <編號> [官方新聞稿網址] … 或 /reject <編號> …（加上 AI查證 表示由 AI 查證決定）"
+        required: true
 
 permissions:
   contents: write
@@ -17,10 +25,11 @@ concurrency:
 jobs:
   apply:
     if: >-
+      github.event_name == 'workflow_dispatch' || (
       github.event.issue.pull_request == null &&
       contains(github.event.issue.labels.*.name, 'needs-review') &&
       (startsWith(github.event.comment.body, '/approve') || startsWith(github.event.comment.body, '/reject')) &&
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,8 +48,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-          COMMENT_BODY: ${{ github.event.comment.body }}
-          ACTOR: ${{ github.event.comment.user.login }}
+          COMMENT_BODY: ${{ github.event_name == 'workflow_dispatch' && inputs.command || github.event.comment.body }}
+          ACTOR: ${{ github.event.comment.user.login || github.actor }}
         run: python -m agent.review_cmd --body "$COMMENT_BODY" --actor "$ACTOR"
 
       - name: Validate data before publishing
@@ -48,7 +57,7 @@ jobs:
 
       - name: Commit and push
         env:
-          ACTOR: ${{ github.event.comment.user.login }}
+          ACTOR: ${{ github.event.comment.user.login || github.actor }}
         run: |
           git config user.name "promise-tracker-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
