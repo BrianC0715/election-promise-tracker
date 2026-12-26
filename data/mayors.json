@@ -4,35 +4,35 @@
     "termStart": "2026-12-25",
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
-    "lastUpdated": "2026-12-11T19:56:34+08:00",
-    "lastRun": "2026-12-25T11:14:40+08:00",
+    "lastUpdated": "2026-12-26T11:07:21+08:00",
+    "lastRun": "2026-12-26T11:07:21+08:00",
     "lastRunSummary": {
-      "date": "2026-12-25",
-      "finishedAt": "2026-12-25T11:14:40+08:00",
+      "date": "2026-12-26",
+      "finishedAt": "2026-12-26T11:07:21+08:00",
       "sourcesChecked": 67,
-      "sourceErrors": 5,
-      "itemsRead": 158,
-      "candidates": 11,
-      "statusChanges": 0,
+      "sourceErrors": 6,
+      "itemsRead": 54,
+      "candidates": 9,
+      "statusChanges": 1,
       "timelineEntries": 0,
-      "sentToReview": 1,
-      "rejected": 1,
+      "sentToReview": 3,
+      "rejected": 0,
       "pendingForRetry": 0,
       "llm": {
-        "calls": 24,
+        "calls": 26,
         "searchCalls": 0,
         "perModel": {
-          "gemini-3.8-flash": 15,
-          "gemini-3.6-flash": 8,
-          "gemini-3.5-flash-lite": 1
+          "gemini-3.8-flash": 14,
+          "gemini-3.6-flash": 10,
+          "gemini-3.5-flash-lite": 2
         },
         "exhausted": {},
-        "lastOkModel": "gemini-3.8-flash"
+        "lastOkModel": "gemini-3.6-flash"
       },
       "llmEnabled": true,
       "llmHealth": {
         "ok": true,
-        "model": "gemini-3.8-flash",
+        "model": "gemini-3.6-flash",
         "exhaustedModels": []
       },
       "preTerm": false,
@@ -272,10 +272,28 @@
             ]
           ],
           "trackability": "high",
-          "status": "NOT_STARTED",
-          "progress": 0,
-          "lastChanged": null,
-          "evidence": []
+          "status": "PLANNING",
+          "progress": 25,
+          "lastChanged": "2026-12-26",
+          "evidence": [
+            {
+              "date": "2026-12-25",
+              "source": "新北市政府市政新聞",
+              "title": "李四川就職新北市長 宣示啟動AI科技廊帶、加速軌道建設",
+              "url": "https://www.ntpc.gov.tw/ch/home.jsp?id=e8ca970cde5c00e1&dataserno=e387927890aa15a92b857350b5d8e343",
+              "quote": "在產業與空間發展上，李四川宣布將打造串聯跨區資源的「AI高科技廊帶」。隨著輝達進駐北投士林科技園區，未來將從汐止科學園區出發，串聯南港軟體園區、內湖科學園區及北士科，跨過規劃中的蘆社大橋進入五股，接續侯友宜已完成的五股夏綠地進行重劃、導入科學園區。",
+              "summary": "新北市長李四川就職宣示打造AI高科技廊帶，預計經由規劃中的蘆社大橋串聯區域產業。",
+              "tier": "A",
+              "statusEffect": "PLANNING",
+              "preTerm": false,
+              "retrievedAt": "2026-12-26T10:42:36+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.6-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            }
+          ]
         },
         {
           "id": "ntpc-02",

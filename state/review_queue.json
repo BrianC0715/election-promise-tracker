@@ -1,5 +1,99 @@
 {
-  "items": [],
+  "items": [
+    {
+      "id": "r20261226-01",
+      "createdAt": "2026-12-26T10:54:44+08:00",
+      "county": "yunlin",
+      "city": "雲林縣",
+      "mayor": "劉建國",
+      "promiseId": "yl-04",
+      "promiseTitle": "打造AI農業雙技（科技+生技）園區，升級AI智慧農業",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PLANNING",
+      "reasons": [
+        "media source (tier B) needs official confirmation"
+      ],
+      "item": {
+        "url": "https://news.ltn.com.tw/news/Yunlin/paper/1783707",
+        "title": "雲林三大產業園區規劃 劉建國批示啟動",
+        "date": "2026-12-26",
+        "feed": "自由時報地方新聞（媒體線索，需人工確認）",
+        "tier": "B",
+        "fetched_at": "2026-12-26T08:05:40+08:00"
+      },
+      "evidenceDate": "2026-12-26",
+      "preTerm": false,
+      "quote": "典禮結束劉建國隨即回到縣府批示上任第一份公文，宣布啟動「醫療照護產業園區」、「AI農業雙技園區」及「AI無人機新創產業園區」整體規劃，與土地選址、交通、水電、環評及財務等評估，由他親自督導。",
+      "summary": "縣長劉建國就職後簽署公文，宣布啟動AI農業雙技園區整體規劃評估。",
+      "judgeReason": "縣長就職後簽署第一份公文正式宣布啟動該園區前期整體規劃，符合規劃研議中階段。",
+      "reviewer": null,
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    },
+    {
+      "id": "r20261226-02",
+      "createdAt": "2026-12-26T10:54:44+08:00",
+      "county": "yunlin",
+      "city": "雲林縣",
+      "mayor": "劉建國",
+      "promiseId": "yl-06",
+      "promiseTitle": "打造AI無人機新創園區、醫療照護產業園區",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PLANNING",
+      "reasons": [
+        "media source (tier B) needs official confirmation"
+      ],
+      "item": {
+        "url": "https://news.ltn.com.tw/news/Yunlin/paper/1783707",
+        "title": "雲林三大產業園區規劃 劉建國批示啟動",
+        "date": "2026-12-26",
+        "feed": "自由時報地方新聞（媒體線索，需人工確認）",
+        "tier": "B",
+        "fetched_at": "2026-12-26T08:05:40+08:00"
+      },
+      "evidenceDate": "2026-12-26",
+      "preTerm": false,
+      "quote": "典禮結束劉建國隨即回到縣府批示上任第一份公文，宣布啟動「醫療照護產業園區」、「AI農業雙技園區」及「AI無人機新創產業園區」整體規劃，與土地選址、交通、水電、環評及財務等評估，由他親自督導。",
+      "summary": "縣長劉建國簽署公文宣布啟動醫療照護及AI無人機新創園區整體規劃。",
+      "judgeReason": "縣長就職後簽署第一份公文正式宣布啟動相關園區前期整體規劃，符合規劃研議中階段。",
+      "reviewer": null,
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    },
+    {
+      "id": "r20261226-03",
+      "createdAt": "2026-12-26T11:01:37+08:00",
+      "county": "chiayi_county",
+      "city": "嘉義縣",
+      "mayor": "蔡易餘",
+      "promiseId": "cy-04",
+      "promiseTitle": "一鄉鎮一公托、生育津貼好孕369、敬老卡可搭計程車",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PLANNING",
+      "reasons": [
+        "media source (tier B) needs official confirmation"
+      ],
+      "item": {
+        "url": "https://www.cna.com.tw/news/aloc/202612250093.aspx",
+        "title": "蔡易餘就任嘉義縣長 落實社福新政、力拚黃金十年",
+        "date": "2026-12-25",
+        "feed": "中央社地方新聞（媒體線索，需人工確認）",
+        "tier": "B",
+        "fetched_at": "2026-12-25T14:09:48+08:00"
+      },
+      "evidenceDate": "2026-12-25",
+      "preTerm": false,
+      "quote": "蔡易餘就任後，隨即實現選舉時全齡守護的承諾，簽署三份公文。他表示，明年迎接第一個寶寶的家庭，符合請領資格就能領取新台幣3萬元生育津貼，比現行多1萬8000元；80至89歲長輩的重陽敬老禮金，將從3000元加倍至6000元",
+      "summary": "縣長蔡易餘就任簽署公文，宣布啟動生育津貼加碼與重陽敬老禮金加碼方案。",
+      "judgeReason": "縣長就職後簽署公文並公布好孕369與敬老金加碼計畫內容，屬於正式宣布啟動規劃階段。",
+      "reviewer": null,
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    }
+  ],
   "rejected": [
     {
       "id": "r20261225-01",

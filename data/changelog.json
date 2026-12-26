@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-26",
+    "time": "2026-12-26T10:46:33+08:00",
+    "county": "newtaipei",
+    "city": "新北市",
+    "mayor": "李四川",
+    "promiseId": "ntpc-01",
+    "promiseTitle": "興建蘆社大橋並打造AI科技產業廊帶",
+    "type": "status",
+    "from": "NOT_STARTED",
+    "to": "PLANNING",
+    "url": "https://www.ntpc.gov.tw/ch/home.jsp?id=e8ca970cde5c00e1&dataserno=e387927890aa15a92b857350b5d8e343",
+    "source": "新北市政府市政新聞",
+    "summary": "新北市長李四川就職宣示打造AI高科技廊帶，預計經由規劃中的蘆社大橋串聯區域產業。"
+  },
+  {
     "date": "2026-12-11",
     "time": "2026-12-11T19:56:34+08:00",
     "county": "nantou",
