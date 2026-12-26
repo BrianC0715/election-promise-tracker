@@ -2,6 +2,8 @@ import datetime as dt
 import json
 from pathlib import Path
 
+import pytest
+
 from agent import threads_post as tp
 from agent.threads_content import (COUNTY_TAGS, FEEDBACK_TEXT, MAX_LEN, METHOD_TEXT, ZERO_TEXT, card_fingerprint,
                                    county_post, county_text, daily_progress_post, inauguration_text, launch_text,
@@ -358,18 +360,25 @@ def test_reminder_the_day_before_if_the_site_is_still_locked(monkeypatch, tmp_pa
 
 
 # ------------------------------------------------------------------ scheduled runs go by the actual Taiwan time
+# These describe the single daily window. They are skipped until agent/threads_post.py has it, so this file can be
+# updated on GitHub before the program without a failing CI run in between.
+daily_window = pytest.mark.skipif(not hasattr(tp, "POST_FROM"), reason="agent/threads_post.py not updated yet")
+
+
 def tw(h, m, day=25):
     return dt.datetime(2026, 12, day, h, m, tzinfo=tp.TW_TZ)
 
 
+@daily_window
 def test_window_slot_follows_taiwan_time():
     def at(t, minutes=0):
-        return dt.datetime.combine(D(2026, 12, 25), t, tzinfo=tp.TW_TZ) + dt.timedelta(minutes=minutes)
-    assert tp.window_slot(tw(0, 0)) is None and tp.window_slot(at(tp.NOON_FROM, -1)) is None
-    assert tp.window_slot(at(tp.NOON_FROM)) == "noon" and tp.window_slot(at(tp.EVENING_FROM, -1)) == "noon"
-    assert tp.window_slot(at(tp.EVENING_FROM)) == "evening" and tp.window_slot(tw(23, 59)) == "evening"
-    # GitHub runs on UTC: 17:30 UTC on 12/24 is 01:30 on 12/25 in Taiwan → quiet
-    assert tp.window_slot(dt.datetime(2026, 12, 24, 17, 30, tzinfo=dt.timezone.utc)) is None
+        return dt.datetime.combine(D(2026, 12, 26), t, tzinfo=tp.TW_TZ) + dt.timedelta(minutes=minutes)
+    assert tp.window_slot(tw(0, 28)) is None and tp.window_slot(tw(5, 30)) is None
+    assert tp.window_slot(at(tp.POST_FROM, -1)) is None and tp.window_slot(at(tp.POST_FROM)) == "day"
+    for h, m in ((9, 38), (16, 53), (23, 59)):  # hours GitHub has been starting the workflow, and the last minute
+        assert tp.window_slot(tw(h, m)) == "day"
+    # GitHub runs on UTC: 16:28 UTC on 12/25 is 00:28 on 12/26 in Taiwan → quiet
+    assert tp.window_slot(dt.datetime(2026, 12, 25, 16, 28, tzinfo=dt.timezone.utc)) is None
 
 
 def test_late_run_after_midnight_stays_quiet(monkeypatch, tmp_path):
@@ -381,20 +390,31 @@ def test_late_run_after_midnight_stays_quiet(monkeypatch, tmp_path):
     assert "不在發文時段" in summary
 
 
+@daily_window
 def test_go_live_day_by_the_clock(monkeypatch, tmp_path):
+    monkeypatch.setattr(tp, "CHANGELOG_PATH", tmp_path / "no-changelog.json")
     env = {"THREADS_START": "2026-12-25"}
     fake = FakeThreads()
-    code, _ = run_bot(monkeypatch, tmp_path, fake, ["--slot", "window", "--now", "2026-12-25T13:20"], env=env)
-    launch, reply = published(fake)
+    code, _ = run_bot(monkeypatch, tmp_path, fake, ["--slot", "window", "--now", "2026-12-25T09:38"], env=env)
+    launch, reply = published(fake)  # a run that posts the launch posts nothing else
     assert code == 0 and launch["text"].startswith("今天 22 位縣市長宣誓就職") and reply["reply_to_id"] == "m1"
-    # another afternoon run that day: the launch was the day's dated post → nothing more
-    fake = FakeThreads(posts=[{"id": "m1", "text": launch["text"], "timestamp": "2026-12-25T05:20:00+0000"}])
-    code, _ = run_bot(monkeypatch, tmp_path, fake, ["--slot", "window", "--now", "2026-12-25T15:40"], env=env)
-    assert code == 0 and published(fake) == []
-    # evening run: the first county
-    code, _ = run_bot(monkeypatch, tmp_path, fake, ["--slot", "window", "--now", "2026-12-25T20:10"], env=env)
+    # the next run that day (GitHub's ~16:50 one): the first county; the launch already was the day's dated post
+    fake = FakeThreads(posts=[{"id": "m1", "text": launch["text"], "timestamp": "2026-12-25T01:38:00+0000"}])
+    code, _ = run_bot(monkeypatch, tmp_path, fake, ["--slot", "window", "--now", "2026-12-25T16:53"], env=env)
     (county,) = published(fake)
     assert code == 0 and county["text"].startswith("【22 縣市政見追蹤 1/22】")
+
+
+@daily_window
+def test_one_run_a_day_posts_everything_due_once():
+    day = D(2026, 12, 26)
+    seen = [ex(launch_text(DATA, D(2026, 12, 25)), D(2026, 12, 25))]
+    log = [entry("2026-12-26")]
+    first = tp.plan("day", day, seen, DATA, log, {})
+    assert [p.key for p in first] == ["feedback", "county:1", "progress:2026-12-26"]
+    seen += [ex(p.text, day) for p in first]
+    assert tp.plan("day", day, seen, DATA, log, {}) == []  # later runs that day: nothing left
+    assert [p.key for p in tp.plan("day", day + dt.timedelta(days=1), seen, DATA, log, {})] == ["county:2"]
 
 
 def test_manual_run_has_no_quiet_hours(monkeypatch, tmp_path):
