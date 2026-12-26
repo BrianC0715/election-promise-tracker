@@ -2,12 +2,13 @@
 
 What gets posted and when (Asia/Taipei):
   * first run          : launch post (+ the method post as a reply)
-  * 12:00–16:59        : dated posts (inauguration on 12/25, Monday weekly recap, feedback form from 12/6, "why 0%"
-                         12/10–12/24), at most one a day
-  * 17:00–23:59        : next post of the 22-county series, then a progress post on days the site recorded stage changes
-  * 00:00–11:59        : nothing
-GitHub often starts scheduled runs hours late or skips some, so the workflow fires every 30 minutes with --slot window
-and the actual Taiwan time picks the slot: a late run after midnight stays quiet instead of posting at 1 a.m.
+  * any run 08:00–23:59: whatever is still due today, each at most once a day — one dated post (inauguration on 12/25,
+                         Monday weekly recap, feedback form from 12/6, "why 0%" 12/10–12/24), the next post of the
+                         22-county series, and a progress post on days the site recorded stage changes
+  * 00:00–07:59        : nothing
+GitHub starts this workflow only about four times a day, at hours it picks itself (lately ~00:30, ~05:30, ~09:40 and
+~16:50), so fixed noon/evening slots kept missing. The workflow fires every 30 minutes with --slot window and every run
+inside the window posts what is due; a late run after midnight stays quiet instead of posting at 1 a.m.
 The account itself is the record of what has been posted: before posting, recent posts are read back and anything
 already there (posted by this bot or by hand) is skipped, so re-runs never double-post.
 
@@ -47,11 +48,10 @@ WEEKLY_FROM = dt.date(2026, 12, 28)
 # County series and the feedback call belong to the launch; after this date they never start (again), even if the
 # old posts have scrolled out of the 500 recent posts read back from the account.
 LAUNCH_PERIOD_END = dt.date(2027, 1, 31)
-# Scheduled runs (--slot window) go by the actual Taiwan time, because GitHub often starts them hours late.
-NOON_FROM = dt.time(12, 0)     # nothing is posted before this
-# from here on: county series and progress posts. GitHub actually starts this workflow only ~4 times a day, 6–7 hours
-# apart, so the evening window must be at least that long to catch a run every day.
-EVENING_FROM = dt.time(17, 0)
+# Scheduled runs (--slot window): nothing before POST_FROM (Asia/Taipei); every run from then until midnight posts
+# whatever is still due today. GitHub starts this workflow only ~4 times a day at hours of its own choosing (lately
+# ~00:30, ~05:30, ~09:40, ~16:50): separate noon/evening slots kept missing, one long window always gets a run.
+POST_FROM = dt.time(8, 0)
 REFRESH_WITHIN_DAYS = 30   # refresh the 60-day token when fewer days are left (needs THREADS_SECRET_WRITER)
 REMIND_WITHIN_DAYS = 14    # without THREADS_SECRET_WRITER: open a reminder issue
 ISSUE_LABEL = "threads"
@@ -204,7 +204,7 @@ def plan(slot: str, today: dt.date, existing: list[Existing], data: dict, change
                      reply=Post(key="method", text=METHOD_TEXT))]
 
     posts: list[Post] = []
-    # dated posts: at most one a day (scheduled runs may hit the noon window several times), from the noon slot; the
+    # dated posts: at most one a day (scheduled runs may hit the window several times), from the noon or day slot; the
     # evening only catches up on posts whose window ends today. Time-bound posts come first, so the flexible feedback
     # call can never push the inauguration post or a weekly recap out of its day.
     dated: list[Post] = []
@@ -225,10 +225,10 @@ def plan(slot: str, today: dt.date, existing: list[Existing], data: dict, change
         last_chance = first.key in ("inauguration",) or first.key.startswith("weekly:") or \
             (first.key == "zero" and today == ZERO_UNTIL)
         dated_today = any(e.day == today and _is_dated(e.text) for e in existing)
-        if not dated_today and (slot == "noon" or last_chance):
+        if not dated_today and (slot in ("noon", "day") or last_chance):
             posts.append(first)
 
-    if slot == "evening":
+    if slot in ("evening", "day"):  # "day" = everything still due today, in one run
         series_today = any(e.day == today and f"{total} 縣市政見追蹤 " in e.text for e in existing)
         if not series_today and today <= LAUNCH_PERIOD_END:
             nxt = next((i for i in range(1, total + 1) if not has(series_mark(i, total))), None)
@@ -260,13 +260,14 @@ def check(post: Post) -> list[str]:
 
 
 def simulate(start: dt.date, first_slot: str, days: int, existing: list[Existing], data: dict,
-             changelog: list[dict], manifest: dict) -> list[tuple[dt.date, str, Post]]:
+             changelog: list[dict], manifest: dict,
+             slots: tuple[str, ...] = ("noon", "evening")) -> list[tuple[dt.date, str, Post]]:
     """Preview of the coming days, assuming every planned post goes out."""
     seen = list(existing)
     out = []
     for d in range(days):
         day = start + dt.timedelta(days=d)
-        for slot in ("noon", "evening"):
+        for slot in slots:
             if d == 0 and first_slot == "evening" and slot == "noon":
                 continue
             for p in plan(slot, day, seen, data, changelog, manifest):
@@ -396,8 +397,8 @@ def _fmt(p: Post) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--slot", default="auto", choices=["auto", "window", "noon", "evening"],
-                    help="window (scheduled runs): Taiwan time decides, nothing before 12:00; "
-                         "auto (manual runs): noon before 16:00, evening after")
+                    help="window (scheduled runs): nothing before 08:00 Taiwan time, then everything still due today; "
+                         "auto (manual runs): everything still due today, right away")
     ap.add_argument("--mode", default="", help="off | dry-run | live (default: $THREADS_MODE or dry-run)")
     ap.add_argument("--today", default="", help="YYYY-MM-DD (testing)")
     ap.add_argument("--now", default=None, type=_parse_now, help="YYYY-MM-DDTHH:MM, Taiwan time (testing)")
@@ -413,7 +414,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.slot == "window":
         slot = window_slot(now)
     elif args.slot == "auto":
-        slot = "noon" if now.hour < 16 else "evening"
+        slot = "day"
     else:
         slot = args.slot
     start = _parse_date(os.environ.get("THREADS_START", ""))  # scheduled go-live (repository variable)
@@ -425,10 +426,10 @@ def main(argv: list[str] | None = None) -> int:
         mode_label = {"off": "關閉", "dry-run": "預覽（不會發文）", "live": "實際發文"}[mode]
     if slot is None:  # quiet hours: no API calls, no site check, no issues
         _write_summary([f"## Threads 自動發文｜{today} {now:%H:%M}", f"模式：**{mode_label}**", "",
-                        f"現在不在發文時段（每天 {NOON_FROM:%H:%M}–23:59），本次不發文。"])
+                        f"現在不在發文時段（每天 {POST_FROM:%H:%M}–23:59），本次不發文。"])
         return 0
-    lines = [f"## Threads 自動發文｜{today} {now:%H:%M}（{'白天' if slot == 'noon' else '晚上'}時段）",
-             f"模式：**{mode_label}**", ""]
+    slot_label = {"day": "發今天該發的", "noon": "只發白天的貼文", "evening": "只發晚上的貼文"}[slot]
+    lines = [f"## Threads 自動發文｜{today} {now:%H:%M}（{slot_label}）", f"模式：**{mode_label}**", ""]
     if mode == "off":
         _write_summary(lines + ["THREADS_MODE=off，本次不發文。"])
         return 0
@@ -462,7 +463,7 @@ def main(argv: list[str] | None = None) -> int:
         problems.append(f"無法連上 Threads，請在 {start} 開始自動發文前處理。" if before_start else "無法連上 Threads，本次沒有發文。")
     site_reminder = None
     if mode == "live" and start and (start - today).days == 1 and not site_public():
-        site_reminder = (f"明天（{start}）開始自動發文，但網站目前還不是公開狀態。請在明天 {NOON_FROM:%H:%M} 前到 Vercel 關閉部署保護"
+        site_reminder = (f"明天（{start}）開始自動發文，但網站目前還不是公開狀態。請在明天 {POST_FROM:%H:%M} 前到 Vercel 關閉部署保護"
                          "（專案 Settings → Deployment Protection → 範圍改回 Standard Protection），否則系統會先暫停發文。")
 
     posts = [] if before_start else plan(slot, today, existing, data, changelog, manifest)
@@ -516,13 +517,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if not publish:
         first_day = max(today, start) if start else today
-        first_slot = slot if first_day == today else "noon"
         lines += ["", f"### 預覽：從 {first_day} 起 {args.preview_days} 天（假設每篇都順利發出）", "",
                   "| 日期 | 時段 | 貼文 | 字數 |", "|---|---|---|---|"]
-        when = {"noon": f"{NOON_FROM:%H:%M} 後", "evening": f"{EVENING_FROM:%H:%M} 後"}
-        for day, s, p in simulate(first_day, first_slot, args.preview_days, existing, data, changelog, manifest):
+        for day, _, p in simulate(first_day, "day", args.preview_days, existing, data, changelog, manifest,
+                                  slots=("day",)):
             first = html.escape(p.text.split("\n", 1)[0][:40]).replace("|", "｜")
-            lines.append(f"| {day:%m/%d} | {when[s]} | {p.key}：{first} | {threads_length(p.text)} |")
+            lines.append(f"| {day:%m/%d} | {POST_FROM:%H:%M} 後 | {p.key}：{first} | {threads_length(p.text)} |")
     if notes:
         lines += ["", "### 備註"] + [f"- {n}" for n in notes]
     if problems or reminders or site_reminder:
@@ -553,11 +553,9 @@ def _parse_now(value: str) -> dt.datetime:
 
 
 def window_slot(now: dt.datetime) -> str | None:
-    """Slot of a scheduled run from the actual Taiwan time; None = quiet hours (nothing is posted)."""
+    """Slot of a scheduled run from the actual Taiwan time: "day" (post whatever is still due today) or None (quiet)."""
     t = (now.astimezone(TW_TZ) if now.tzinfo else now).time()
-    if t < NOON_FROM:
-        return None
-    return "evening" if t >= EVENING_FROM else "noon"
+    return "day" if t >= POST_FROM else None
 
 
 def site_public() -> bool:
