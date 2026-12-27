@@ -1,5 +1,264 @@
 {
-  "items": [],
+  "items": [
+    {
+      "id": "r20261227-01",
+      "createdAt": "2026-12-27T10:15:28+08:00",
+      "queuedOn": "2026-12-27",
+      "county": "kaohsiung",
+      "city": "高雄市",
+      "mayor": "賴瑞隆",
+      "promiseId": "kh-05",
+      "promiseTitle": "每年60小時延托券、一學區一公托、0至6歲每月1千元津貼",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PLANNING",
+      "targetStatus": "PLANNING",
+      "reasons": [
+        "media report: waits for an official document"
+      ],
+      "item": {
+        "url": "https://www.cna.com.tw/news/aloc/202612260053.aspx",
+        "title": "賴瑞隆簽首份公文 6大津貼調增約10萬人受惠",
+        "date": "2026-12-26",
+        "feed": "中央社地方新聞（媒體線索，須官方證實）",
+        "tier": "B",
+        "fetched_at": "2026-12-26T13:58:58+08:00"
+      },
+      "evidenceDate": "2026-12-26",
+      "preTerm": false,
+      "quote": "同時也簽署未來要追加預算的項目，包含敬老卡更名為「至尊卡」、點數增加至1萬5000點等。賴瑞隆說，將盡速把相關社福追加預算提送議會審議，希望明年2、3月能審查通過，至於提高生育津貼、成長津貼及延托券等涉及照顧年輕世代部分，也將一併在追加預算時提出",
+      "summary": "賴瑞隆簽署公文規劃提出追加預算，包含提高成長津貼與延托券補助。",
+      "judgeReason": "市府宣布規劃將兒童成長津貼加碼及延托券補助納入追加預算提出，屬規劃研議階段。",
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    },
+    {
+      "id": "r20261227-02",
+      "createdAt": "2026-12-27T10:15:28+08:00",
+      "queuedOn": "2026-12-27",
+      "county": "kaohsiung",
+      "city": "高雄市",
+      "mayor": "賴瑞隆",
+      "promiseId": "kh-06",
+      "promiseTitle": "敬老卡每年1萬5千點並擴大用途",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PLANNING",
+      "targetStatus": "PLANNING",
+      "reasons": [
+        "media report: waits for an official document"
+      ],
+      "item": {
+        "url": "https://www.cna.com.tw/news/aloc/202612260053.aspx",
+        "title": "賴瑞隆簽首份公文 6大津貼調增約10萬人受惠",
+        "date": "2026-12-26",
+        "feed": "中央社地方新聞（媒體線索，須官方證實）",
+        "tier": "B",
+        "fetched_at": "2026-12-26T13:58:58+08:00"
+      },
+      "evidenceDate": "2026-12-26",
+      "preTerm": false,
+      "quote": "同時也簽署未來要追加預算的項目，包含敬老卡更名為「至尊卡」、點數增加至1萬5000點等。賴瑞隆說，將盡速把相關社福追加預算提送議會審議，希望明年2、3月能審查通過，至於提高生育津貼、成長津貼及延托券等涉及照顧年輕世代部分，也將一併在追加預算時提出",
+      "summary": "賴瑞隆簽署公文規劃提出追加預算，擬將敬老卡點數增加至1萬5000點。",
+      "judgeReason": "市府宣布規劃將敬老卡點數提高至1萬5000點並擬提追加預算，屬規劃研議階段。",
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    },
+    {
+      "id": "r20261227-03",
+      "createdAt": "2026-12-27T10:15:28+08:00",
+      "queuedOn": "2026-12-27",
+      "county": "kaohsiung",
+      "city": "高雄市",
+      "mayor": "賴瑞隆",
+      "promiseId": "kh-05",
+      "promiseTitle": "每年60小時延托券、一學區一公托、0至6歲每月1千元津貼",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PLANNING",
+      "targetStatus": "PLANNING",
+      "reasons": [
+        "media report: waits for an official document"
+      ],
+      "item": {
+        "url": "https://news.ltn.com.tw/news/politics/breakingnews/5684231",
+        "title": "賴瑞隆首簽公文拍板六大津貼加碼 敬老卡改名為至尊卡",
+        "date": "2026-12-26",
+        "feed": "自由時報政治新聞（媒體線索，須官方證實）",
+        "tier": "B",
+        "fetched_at": "2026-12-26T13:59:00+08:00"
+      },
+      "evidenceDate": "2026-12-26",
+      "preTerm": false,
+      "quote": "對於年輕世代的照顧，賴瑞隆表示，包括生育津貼從3萬元增加到5萬元，兒童成長津貼每月加碼1000元，延托券每年補助60小時，孕婦產檢乘車券加碼至50趟，都將在追加預算的時候一併提出。",
+      "summary": "賴瑞隆表示兒童成長津貼加碼1000元及每年60小時延托券將於追加預算提出。",
+      "judgeReason": "市府宣布規劃於追加預算中提出成長津貼加碼與延托券補助，屬規劃研議階段。",
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    },
+    {
+      "id": "r20261227-04",
+      "createdAt": "2026-12-27T10:15:28+08:00",
+      "queuedOn": "2026-12-27",
+      "county": "kaohsiung",
+      "city": "高雄市",
+      "mayor": "賴瑞隆",
+      "promiseId": "kh-06",
+      "promiseTitle": "敬老卡每年1萬5千點並擴大用途",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PLANNING",
+      "targetStatus": "PLANNING",
+      "reasons": [
+        "media report: waits for an official document"
+      ],
+      "item": {
+        "url": "https://news.ltn.com.tw/news/politics/breakingnews/5684231",
+        "title": "賴瑞隆首簽公文拍板六大津貼加碼 敬老卡改名為至尊卡",
+        "date": "2026-12-26",
+        "feed": "自由時報政治新聞（媒體線索，須官方證實）",
+        "tier": "B",
+        "fetched_at": "2026-12-26T13:59:00+08:00"
+      },
+      "evidenceDate": "2026-12-26",
+      "preTerm": false,
+      "quote": "敬老卡改名「至尊卡」，且提高到1萬5千點，全國最高；對年輕世代照顧方面，生育、兒童成長津貼及延托券等，都將在追加預算提出，希望能在明年2、3月審查通過。",
+      "summary": "賴瑞隆宣布敬老卡提高至1萬5千點，將在追加預算提出。",
+      "judgeReason": "市府宣布將敬老卡提高至1萬5千點納入追加預算規劃，屬規劃研議階段。",
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    },
+    {
+      "id": "r20261227-05",
+      "createdAt": "2026-12-27T10:15:28+08:00",
+      "queuedOn": "2026-12-27",
+      "county": "kaohsiung",
+      "city": "高雄市",
+      "mayor": "賴瑞隆",
+      "promiseId": "kh-03",
+      "promiseTitle": "加速捷運黃紅紫線，推進國七、高屏二快並升級小港機場",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PARTIAL_PILOT",
+      "targetStatus": "PLANNING",
+      "reasons": [
+        "capped at one stage (NOT_STARTED -> PLANNING, document suggests PARTIAL_PILOT)",
+        "media report: waits for an official document"
+      ],
+      "item": {
+        "url": "https://www.cna.com.tw/news/aloc/202612260150.aspx",
+        "title": "賴瑞隆視察捷運黃線Y8站 要求兼顧工安與公共安全",
+        "date": "2026-12-26",
+        "feed": "中央社地方新聞（媒體線索，須官方證實）",
+        "tier": "B",
+        "fetched_at": "2026-12-26T21:13:28+08:00"
+      },
+      "evidenceDate": "2026-12-26",
+      "preTerm": false,
+      "quote": "高雄市長賴瑞隆今天視察捷運黃線Y8站工程，他表示，工安首要原則，不僅要確保施工人員安全，也要維護周邊居民及公共安全，嚴防施工意外。",
+      "summary": "市長賴瑞隆視察捷運黃線Y8站工程，要求維護施工與公共安全。",
+      "judgeReason": "政見包含加速捷運黃線進度，文件顯示捷運黃線工程已開工進行中，符合部分落實階段。",
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    },
+    {
+      "id": "r20261227-06",
+      "createdAt": "2026-12-27T10:15:28+08:00",
+      "queuedOn": "2026-12-27",
+      "county": "kaohsiung",
+      "city": "高雄市",
+      "mayor": "賴瑞隆",
+      "promiseId": "kh-03",
+      "promiseTitle": "加速捷運黃紅紫線，推進國七、高屏二快並升級小港機場",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PARTIAL_PILOT",
+      "targetStatus": "PLANNING",
+      "reasons": [
+        "capped at one stage (NOT_STARTED -> PLANNING, document suggests PARTIAL_PILOT)",
+        "media report: waits for an official document"
+      ],
+      "item": {
+        "url": "https://news.ltn.com.tw/news/Kaohsiung/paper/1783822",
+        "title": "高雄6大津貼差額補發 每人增2200元",
+        "date": "2026-12-27",
+        "feed": "自由時報地方新聞（媒體線索，須官方證實）",
+        "tier": "B",
+        "fetched_at": "2026-12-27T07:42:18+08:00"
+      },
+      "evidenceDate": "2026-12-27",
+      "preTerm": false,
+      "quote": "賴瑞隆昨天還前往高雄捷運黃線工區視察，這是他上任後首度會勘的重大工程，除慰勞捷運局與施工團隊辛勞，也要求安全優先、與民溝通、如期如質完工。",
+      "summary": "市長賴瑞隆視察高雄捷運黃線工區，要求工程如期如質完工。",
+      "judgeReason": "政見包含加速捷運黃線，文件顯示捷運黃線工程已開工，符合部分落實階段。",
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    },
+    {
+      "id": "r20261227-07",
+      "createdAt": "2026-12-27T10:15:28+08:00",
+      "queuedOn": "2026-12-27",
+      "county": "kaohsiung",
+      "city": "高雄市",
+      "mayor": "賴瑞隆",
+      "promiseId": "kh-05",
+      "promiseTitle": "每年60小時延托券、一學區一公托、0至6歲每月1千元津貼",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PLANNING",
+      "targetStatus": "PLANNING",
+      "reasons": [
+        "media report: waits for an official document"
+      ],
+      "item": {
+        "url": "https://news.ltn.com.tw/news/Kaohsiung/paper/1783822",
+        "title": "高雄6大津貼差額補發 每人增2200元",
+        "date": "2026-12-27",
+        "feed": "自由時報地方新聞（媒體線索，須官方證實）",
+        "tier": "B",
+        "fetched_at": "2026-12-27T07:42:18+08:00"
+      },
+      "evidenceDate": "2026-12-27",
+      "preTerm": false,
+      "quote": "對於年輕世代的照顧，還包括生育津貼從三萬元增加到五萬元，兒童成長津貼每月加碼一千元，延托券每年補助六十小時，孕婦產檢乘車券加碼至五十趟，都將在追加預算的時候一併提出。",
+      "summary": "賴瑞隆表示兒童成長津貼及延托券將於追加預算時一併提出。",
+      "judgeReason": "市府宣布規劃於追加預算中提出兒童成長津貼加碼與延托券補助，屬規劃研議階段。",
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    },
+    {
+      "id": "r20261227-08",
+      "createdAt": "2026-12-27T10:15:28+08:00",
+      "queuedOn": "2026-12-27",
+      "county": "kaohsiung",
+      "city": "高雄市",
+      "mayor": "賴瑞隆",
+      "promiseId": "kh-06",
+      "promiseTitle": "敬老卡每年1萬5千點並擴大用途",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PLANNING",
+      "targetStatus": "PLANNING",
+      "reasons": [
+        "media report: waits for an official document"
+      ],
+      "item": {
+        "url": "https://news.ltn.com.tw/news/Kaohsiung/paper/1783822",
+        "title": "高雄6大津貼差額補發 每人增2200元",
+        "date": "2026-12-27",
+        "feed": "自由時報地方新聞（媒體線索，須官方證實）",
+        "tier": "B",
+        "fetched_at": "2026-12-27T07:42:18+08:00"
+      },
+      "evidenceDate": "2026-12-27",
+      "preTerm": false,
+      "quote": "符合對象約十萬人、每人增加約二千二百元津貼，敬老卡改名「至尊卡」，且提高到一萬五千點；對年輕世代照顧方面，生育、兒童成長津貼及延托券等，都將在追加預算提出，希望能在明年二、三月審查通過。",
+      "summary": "賴瑞隆宣布敬老卡提高到一萬五千點，預計於追加預算提出。",
+      "judgeReason": "市府規劃將敬老卡提高至一萬五千點並於追加預算提出，屬規劃研議階段。",
+      "models": [
+        "gemini-3.6-flash"
+      ]
+    }
+  ],
   "rejected": [
     {
       "id": "r20261225-01",
