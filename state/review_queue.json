@@ -270,6 +270,22 @@
   ],
   "decisions": [
     {
+      "date": "2026-12-28",
+      "id": null,
+      "county": "keelung",
+      "city": "基隆市",
+      "mayor": "謝國樑",
+      "promiseId": "kl-05",
+      "promiseTitle": "全面汰換老舊公車為電動公車",
+      "from": "NOT_STARTED",
+      "to": "PARTIAL_PILOT",
+      "result": "dropped",
+      "reason": "跳級（最多只升一級）；第二個 AI 模型不同意",
+      "url": "https://www.klcg.gov.tw/tw/klcg1/3168-326049.html",
+      "source": "基隆市政府市政新聞",
+      "title": "感恩市民託付、凝聚共識向前行 謝國樑就職宣示四大施政藍圖 為城市未來廿年奠基"
+    },
+    {
       "date": "2026-12-26",
       "id": "r20261226-03",
       "county": "chiayi_county",
