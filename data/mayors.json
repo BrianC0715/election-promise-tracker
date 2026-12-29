@@ -4,38 +4,37 @@
     "termStart": "2026-12-25",
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
-    "lastUpdated": "2026-12-26T13:03:50+08:00",
-    "lastRun": "2026-12-28T10:48:12+08:00",
+    "lastUpdated": "2026-12-29T12:45:57+08:00",
+    "lastRun": "2026-12-29T12:45:57+08:00",
     "lastRunSummary": {
-      "date": "2026-12-28",
-      "finishedAt": "2026-12-28T10:48:12+08:00",
+      "date": "2026-12-29",
+      "finishedAt": "2026-12-29T12:45:57+08:00",
       "sourcesChecked": 67,
       "sourceErrors": 5,
-      "itemsRead": 68,
-      "candidates": 5,
-      "statusChanges": 0,
+      "itemsRead": 111,
+      "candidates": 9,
+      "statusChanges": 1,
       "timelineEntries": 0,
-      "awaitingOfficial": 0,
+      "awaitingOfficial": 1,
       "officialConfirmed": 0,
       "notConfirmedDropped": 0,
       "rejected": 1,
       "pendingForRetry": 0,
       "llm": {
-        "calls": 15,
+        "calls": 20,
         "searchCalls": 0,
         "perModel": {
-          "gemini-3.8-flash": 6,
-          "gemini-3.6-flash": 6,
-          "gemini-3.5-flash-lite": 2,
-          "gemini-3.1-flash-lite": 1
+          "gemini-3.8-flash": 12,
+          "gemini-3.6-flash": 7,
+          "gemini-3.5-flash-lite": 1
         },
         "exhausted": {},
-        "lastOkModel": "gemini-3.5-flash-lite"
+        "lastOkModel": "gemini-3.6-flash"
       },
       "llmEnabled": true,
       "llmHealth": {
         "ok": true,
-        "model": "gemini-3.5-flash-lite",
+        "model": "gemini-3.6-flash",
         "exhaustedModels": []
       },
       "preTerm": false,
@@ -49,7 +48,7 @@
     },
     "resultsNote": "當選人名單以中選會公告為準",
     "methodologyNote": "政見摘自中選會選舉公報；進度只採計新任期政府官方文件，每筆附原文與連結。",
-    "awaitingOfficial": 8
+    "awaitingOfficial": 9
   },
   "mayors": [
     {
@@ -884,10 +883,28 @@
             ]
           ],
           "trackability": "medium",
-          "status": "NOT_STARTED",
-          "progress": 0,
-          "lastChanged": null,
-          "evidence": []
+          "status": "PLANNING",
+          "progress": 25,
+          "lastChanged": "2026-12-29",
+          "evidence": [
+            {
+              "date": "2026-12-28",
+              "source": "臺南市政府市府新聞",
+              "title": "走訪安南、七股關心養殖漁民 陳亭妃：強化災損通報及應變機制",
+              "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8853767",
+              "quote": "農業局表示，市府日前已發布防寒訊息，提醒農漁畜業者做好準備，並與各區公所建立即時通報機制。同時已完成與各區公所及農業部漁業署的作業對接，備妥災損查報表件及相關流程，一旦發生寒害，將立即啟動查報、勘查及彙報作業。",
+              "summary": "臺南市政府已與各區公所及漁業署完成災損通報作業對接並備妥相關流程。",
+              "tier": "A",
+              "statusEffect": "PLANNING",
+              "preTerm": false,
+              "retrievedAt": "2026-12-29T12:31:27+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.6-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            }
+          ]
         },
         {
           "id": "tn-04",

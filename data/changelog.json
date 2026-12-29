@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-29",
+    "time": "2026-12-29T12:40:00+08:00",
+    "county": "tainan",
+    "city": "臺南市",
+    "mayor": "陳亭妃",
+    "promiseId": "tn-03",
+    "promiseTitle": "加強農漁業資訊平台、強化災損通報SOP、連結冷鏈與加工",
+    "type": "status",
+    "from": "NOT_STARTED",
+    "to": "PLANNING",
+    "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8853767",
+    "source": "臺南市政府市府新聞",
+    "summary": "臺南市政府已與各區公所及漁業署完成災損通報作業對接並備妥相關流程。"
+  },
+  {
     "date": "2026-12-26",
     "time": "2026-12-26T13:03:50+08:00",
     "county": "chiayi_county",

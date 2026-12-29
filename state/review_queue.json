@@ -257,6 +257,38 @@
       "models": [
         "gemini-3.6-flash"
       ]
+    },
+    {
+      "id": "r20261229-01",
+      "createdAt": "2026-12-29T12:40:40+08:00",
+      "queuedOn": "2026-12-29",
+      "county": "kaohsiung",
+      "city": "高雄市",
+      "mayor": "賴瑞隆",
+      "promiseId": "kh-01",
+      "promiseTitle": "與民間成立產業升級基金，協助中小微企業升級",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PLANNING",
+      "targetStatus": "PLANNING",
+      "reasons": [
+        "media report: waits for an official document"
+      ],
+      "item": {
+        "url": "https://www.cna.com.tw/news/aloc/202612290054.aspx",
+        "title": "賴瑞隆訪扣件業 推產業六支箭助傳產AI轉型",
+        "date": "2026-12-29",
+        "feed": "中央社地方新聞（媒體線索，須官方證實）",
+        "tier": "B",
+        "fetched_at": "2026-12-29T12:31:25+08:00"
+      },
+      "evidenceDate": "2026-12-29",
+      "preTerm": false,
+      "quote": "高雄市長賴瑞隆昨天率副市長羅達生等人，拜會台灣螺絲工業同業公會及業界代表，提出「產業六支箭」，將整合中央8年新台幣1000億元中小微企業資源，並成立產業升級基金。",
+      "summary": "市長賴瑞隆率隊拜會扣件業者提出產業六支箭，宣示將成立產業升級基金。",
+      "judgeReason": "市府團隊正式提出產業六支箭計畫草案，規劃整合中央資源並成立產業升級基金。",
+      "models": [
+        "gemini-3.6-flash"
+      ]
     }
   ],
   "rejected": [
