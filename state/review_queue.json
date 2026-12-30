@@ -129,72 +129,6 @@
       ]
     },
     {
-      "id": "r20261227-05",
-      "createdAt": "2026-12-27T10:15:28+08:00",
-      "queuedOn": "2026-12-27",
-      "county": "kaohsiung",
-      "city": "高雄市",
-      "mayor": "賴瑞隆",
-      "promiseId": "kh-03",
-      "promiseTitle": "加速捷運黃紅紫線，推進國七、高屏二快並升級小港機場",
-      "currentStatus": "NOT_STARTED",
-      "proposedStatus": "PARTIAL_PILOT",
-      "targetStatus": "PLANNING",
-      "reasons": [
-        "capped at one stage (NOT_STARTED -> PLANNING, document suggests PARTIAL_PILOT)",
-        "media report: waits for an official document"
-      ],
-      "item": {
-        "url": "https://www.cna.com.tw/news/aloc/202612260150.aspx",
-        "title": "賴瑞隆視察捷運黃線Y8站 要求兼顧工安與公共安全",
-        "date": "2026-12-26",
-        "feed": "中央社地方新聞（媒體線索，須官方證實）",
-        "tier": "B",
-        "fetched_at": "2026-12-26T21:13:28+08:00"
-      },
-      "evidenceDate": "2026-12-26",
-      "preTerm": false,
-      "quote": "高雄市長賴瑞隆今天視察捷運黃線Y8站工程，他表示，工安首要原則，不僅要確保施工人員安全，也要維護周邊居民及公共安全，嚴防施工意外。",
-      "summary": "市長賴瑞隆視察捷運黃線Y8站工程，要求維護施工與公共安全。",
-      "judgeReason": "政見包含加速捷運黃線進度，文件顯示捷運黃線工程已開工進行中，符合部分落實階段。",
-      "models": [
-        "gemini-3.6-flash"
-      ]
-    },
-    {
-      "id": "r20261227-06",
-      "createdAt": "2026-12-27T10:15:28+08:00",
-      "queuedOn": "2026-12-27",
-      "county": "kaohsiung",
-      "city": "高雄市",
-      "mayor": "賴瑞隆",
-      "promiseId": "kh-03",
-      "promiseTitle": "加速捷運黃紅紫線，推進國七、高屏二快並升級小港機場",
-      "currentStatus": "NOT_STARTED",
-      "proposedStatus": "PARTIAL_PILOT",
-      "targetStatus": "PLANNING",
-      "reasons": [
-        "capped at one stage (NOT_STARTED -> PLANNING, document suggests PARTIAL_PILOT)",
-        "media report: waits for an official document"
-      ],
-      "item": {
-        "url": "https://news.ltn.com.tw/news/Kaohsiung/paper/1783822",
-        "title": "高雄6大津貼差額補發 每人增2200元",
-        "date": "2026-12-27",
-        "feed": "自由時報地方新聞（媒體線索，須官方證實）",
-        "tier": "B",
-        "fetched_at": "2026-12-27T07:42:18+08:00"
-      },
-      "evidenceDate": "2026-12-27",
-      "preTerm": false,
-      "quote": "賴瑞隆昨天還前往高雄捷運黃線工區視察，這是他上任後首度會勘的重大工程，除慰勞捷運局與施工團隊辛勞，也要求安全優先、與民溝通、如期如質完工。",
-      "summary": "市長賴瑞隆視察高雄捷運黃線工區，要求工程如期如質完工。",
-      "judgeReason": "政見包含加速捷運黃線，文件顯示捷運黃線工程已開工，符合部分落實階段。",
-      "models": [
-        "gemini-3.6-flash"
-      ]
-    },
-    {
       "id": "r20261227-07",
       "createdAt": "2026-12-27T10:15:28+08:00",
       "queuedOn": "2026-12-27",
@@ -298,9 +232,55 @@
       "promiseId": "ty-03",
       "by": "BrianC0715",
       "at": "2026-12-25T12:41:12+08:00"
+    },
+    {
+      "id": "r20261227-05",
+      "url": "https://www.cna.com.tw/news/aloc/202612260150.aspx",
+      "promiseId": "kh-03",
+      "by": "BrianC0715",
+      "at": "2026-12-31T01:49:41+08:00"
+    },
+    {
+      "id": "r20261227-06",
+      "url": "https://news.ltn.com.tw/news/Kaohsiung/paper/1783822",
+      "promiseId": "kh-03",
+      "by": "BrianC0715",
+      "at": "2026-12-31T01:49:41+08:00"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-31",
+      "id": "r20261227-06",
+      "county": "kaohsiung",
+      "city": "高雄市",
+      "mayor": "賴瑞隆",
+      "promiseId": "kh-03",
+      "promiseTitle": "加速捷運黃紅紫線，推進國七、高屏二快並升級小港機場",
+      "from": "NOT_STARTED",
+      "to": "PARTIAL_PILOT",
+      "result": "dropped",
+      "reason": "AI 查證後不採用",
+      "url": "https://news.ltn.com.tw/news/Kaohsiung/paper/1783822",
+      "source": "自由時報地方新聞",
+      "title": "高雄6大津貼差額補發 每人增2200元"
+    },
+    {
+      "date": "2026-12-31",
+      "id": "r20261227-05",
+      "county": "kaohsiung",
+      "city": "高雄市",
+      "mayor": "賴瑞隆",
+      "promiseId": "kh-03",
+      "promiseTitle": "加速捷運黃紅紫線，推進國七、高屏二快並升級小港機場",
+      "from": "NOT_STARTED",
+      "to": "PARTIAL_PILOT",
+      "result": "dropped",
+      "reason": "AI 查證後不採用",
+      "url": "https://www.cna.com.tw/news/aloc/202612260150.aspx",
+      "source": "中央社地方新聞",
+      "title": "賴瑞隆視察捷運黃線Y8站 要求兼顧工安與公共安全"
+    },
     {
       "date": "2026-12-28",
       "id": null,
