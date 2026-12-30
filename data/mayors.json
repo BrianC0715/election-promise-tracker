@@ -4,28 +4,28 @@
     "termStart": "2026-12-25",
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
-    "lastUpdated": "2026-12-29T12:45:57+08:00",
-    "lastRun": "2026-12-29T12:45:57+08:00",
+    "lastUpdated": "2026-12-30T11:27:32+08:00",
+    "lastRun": "2026-12-30T11:27:32+08:00",
     "lastRunSummary": {
-      "date": "2026-12-29",
-      "finishedAt": "2026-12-29T12:45:57+08:00",
+      "date": "2026-12-30",
+      "finishedAt": "2026-12-30T11:27:32+08:00",
       "sourcesChecked": 67,
       "sourceErrors": 5,
-      "itemsRead": 111,
-      "candidates": 9,
+      "itemsRead": 104,
+      "candidates": 6,
       "statusChanges": 1,
       "timelineEntries": 0,
-      "awaitingOfficial": 1,
+      "awaitingOfficial": 0,
       "officialConfirmed": 0,
       "notConfirmedDropped": 0,
-      "rejected": 1,
+      "rejected": 0,
       "pendingForRetry": 0,
       "llm": {
-        "calls": 20,
+        "calls": 12,
         "searchCalls": 0,
         "perModel": {
-          "gemini-3.8-flash": 12,
-          "gemini-3.6-flash": 7,
+          "gemini-3.8-flash": 7,
+          "gemini-3.6-flash": 4,
           "gemini-3.5-flash-lite": 1
         },
         "exhausted": {},
@@ -696,10 +696,28 @@
             ]
           ],
           "trackability": "high",
-          "status": "NOT_STARTED",
-          "progress": 0,
-          "lastChanged": null,
-          "evidence": []
+          "status": "PLANNING",
+          "progress": 25,
+          "lastChanged": "2026-12-30",
+          "evidence": [
+            {
+              "date": "2026-12-29",
+              "source": "臺中市政府市政新聞",
+              "title": "市政加速推動！ 何市長首場市政會議 宣示加速落實政見、將前進各區傾聽民意",
+              "url": "https://www.taichung.gov.tw/3439519/post",
+              "quote": "此外，何市長也在會中針對四項重點裁示：敬老愛心卡升級，優先推動計程車單趟扣抵上限與點數不歸零；盤點青年業務，啟動籌設青年局；督導加速捷運各路線進度；責成跨年應變小組落實交通疏運、人潮管制與維安救護，讓市民平安迎新年。",
+              "summary": "何欣純市長於市政會議裁示盤點青年業務，並啟動籌設青年局。",
+              "tier": "A",
+              "statusEffect": "PLANNING",
+              "preTerm": false,
+              "retrievedAt": "2026-12-30T11:10:59+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.6-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            }
+          ]
         },
         {
           "id": "tc-04",
