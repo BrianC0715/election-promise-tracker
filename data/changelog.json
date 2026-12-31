@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-31",
+    "time": "2026-12-31T11:28:05+08:00",
+    "county": "tainan",
+    "city": "臺南市",
+    "mayor": "陳亭妃",
+    "promiseId": "tn-04",
+    "promiseTitle": "全面盤點六都社福標準，不及其他五都者逐年補足",
+    "type": "status",
+    "from": "NOT_STARTED",
+    "to": "PLANNING",
+    "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8854314",
+    "source": "臺南市政府市府新聞",
+    "summary": "市府宣布自116年起調高鄰長工作慰勞金及里長服務費，落實福利六都齊政策。"
+  },
+  {
+    "date": "2026-12-31",
+    "time": "2026-12-31T11:24:59+08:00",
+    "county": "taichung",
+    "city": "臺中市",
+    "mayor": "何欣純",
+    "promiseId": "tc-04",
+    "promiseTitle": "捷運藍線力拼完工、綠線延伸大坑4年內動工、橘線力拼動工",
+    "type": "status",
+    "from": "NOT_STARTED",
+    "to": "PLANNING",
+    "url": "https://www.taichung.gov.tw/3440957/post",
+    "source": "臺中市政府市政新聞",
+    "summary": "捷運綠線延伸大坑彰化環評說明書獲環境部專案小組初審建議通過。"
+  },
+  {
     "date": "2026-12-30",
     "time": "2026-12-30T11:16:54+08:00",
     "county": "taichung",

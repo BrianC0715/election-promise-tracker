@@ -4,16 +4,16 @@
     "termStart": "2026-12-25",
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
-    "lastUpdated": "2026-12-30T11:27:32+08:00",
-    "lastRun": "2026-12-30T11:27:32+08:00",
+    "lastUpdated": "2026-12-31T11:30:32+08:00",
+    "lastRun": "2026-12-31T11:30:32+08:00",
     "lastRunSummary": {
-      "date": "2026-12-30",
-      "finishedAt": "2026-12-30T11:27:32+08:00",
+      "date": "2026-12-31",
+      "finishedAt": "2026-12-31T11:30:32+08:00",
       "sourcesChecked": 67,
       "sourceErrors": 5,
-      "itemsRead": 104,
-      "candidates": 6,
-      "statusChanges": 1,
+      "itemsRead": 139,
+      "candidates": 5,
+      "statusChanges": 2,
       "timelineEntries": 0,
       "awaitingOfficial": 0,
       "officialConfirmed": 0,
@@ -21,20 +21,20 @@
       "rejected": 0,
       "pendingForRetry": 0,
       "llm": {
-        "calls": 12,
+        "calls": 16,
         "searchCalls": 0,
         "perModel": {
-          "gemini-3.8-flash": 7,
-          "gemini-3.6-flash": 4,
-          "gemini-3.5-flash-lite": 1
+          "gemini-3.8-flash": 8,
+          "gemini-3.6-flash": 5,
+          "gemini-3.5-flash-lite": 3
         },
         "exhausted": {},
-        "lastOkModel": "gemini-3.6-flash"
+        "lastOkModel": "gemini-3.8-flash"
       },
       "llmEnabled": true,
       "llmHealth": {
         "ok": true,
-        "model": "gemini-3.6-flash",
+        "model": "gemini-3.8-flash",
         "exhaustedModels": []
       },
       "preTerm": false,
@@ -742,10 +742,28 @@
             ]
           ],
           "trackability": "high",
-          "status": "NOT_STARTED",
-          "progress": 0,
-          "lastChanged": null,
-          "evidence": []
+          "status": "PLANNING",
+          "progress": 25,
+          "lastChanged": "2026-12-31",
+          "evidence": [
+            {
+              "date": "2026-12-30",
+              "source": "臺中市政府市政新聞",
+              "title": "中捷綠線延伸環評初審通過 續提環評大會審議",
+              "url": "https://www.taichung.gov.tw/3440957/post",
+              "quote": "環境部今(30)日召開「捷運綠線延伸大坑彰化環境影響說明書」第2次專案小組初審會議，經審查後獲專案小組建議通過，並將續提環評大會審議，為中台灣軌道建設推進再跨出重要一步。",
+              "summary": "捷運綠線延伸大坑彰化環評說明書獲環境部專案小組初審建議通過。",
+              "tier": "A",
+              "statusEffect": "PLANNING",
+              "preTerm": false,
+              "retrievedAt": "2026-12-31T11:17:44+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.6-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            }
+          ]
         },
         {
           "id": "tc-05",
@@ -943,10 +961,28 @@
             ]
           ],
           "trackability": "medium",
-          "status": "NOT_STARTED",
-          "progress": 0,
-          "lastChanged": null,
-          "evidence": []
+          "status": "PLANNING",
+          "progress": 25,
+          "lastChanged": "2026-12-31",
+          "evidence": [
+            {
+              "date": "2026-12-30",
+              "source": "臺南市政府市府新聞",
+              "title": "陳亭妃「與鄰長有約」善化場 提升里鄰長福利、攜手推動地方建設",
+              "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8854314",
+              "quote": "為肯定基層付出，市府自明（116）年起，將鄰長工作慰勞金由每年9,000元提高至每月2,000元，並直接匯入鄰長帳戶；里長服務費也將由每年13萬元調高至15萬元，透過福利調整，落實「福利六都齊」政策。",
+              "summary": "市府宣布自116年起調高鄰長工作慰勞金及里長服務費，落實福利六都齊政策。",
+              "tier": "A",
+              "statusEffect": "PLANNING",
+              "preTerm": false,
+              "retrievedAt": "2026-12-31T11:17:36+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.6-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            }
+          ]
         }
       ],
       "coverage": {
