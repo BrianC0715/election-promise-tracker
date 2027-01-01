@@ -223,6 +223,39 @@
       "models": [
         "gemini-3.6-flash"
       ]
+    },
+    {
+      "id": "r20270101-01",
+      "createdAt": "2027-01-01T11:40:36+08:00",
+      "queuedOn": "2027-01-01",
+      "county": "pingtung",
+      "city": "屏東縣",
+      "mayor": "周春米",
+      "promiseId": "pt-03",
+      "promiseTitle": "全面改善校園老舊廁所、操場，推動數位與雙語教學升級",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "PARTIAL_PILOT",
+      "targetStatus": "PLANNING",
+      "reasons": [
+        "capped at one stage (NOT_STARTED -> PLANNING, document suggests PARTIAL_PILOT)",
+        "media report: waits for an official document"
+      ],
+      "item": {
+        "url": "https://news.ltn.com.tw/news/Pingtung/breakingnews/5689118",
+        "title": "明正、公正國中新跑道啟用 屏縣力拚2029年前完成209校改善",
+        "date": "2026-12-31",
+        "feed": "自由時報地方新聞（媒體線索，須官方證實）",
+        "tier": "B",
+        "fetched_at": "2026-12-31T17:30:20+08:00"
+      },
+      "evidenceDate": "2026-12-31",
+      "preTerm": false,
+      "quote": "至今年底完成112所學校操場整建，其中有25所學校未獲教育部核定補助，由縣府自籌經費辦理，另有21所學校已於今年9月至12月陸續獲中央補助。",
+      "summary": "明正與公正國中全新操場跑道啟用，屏東縣累計已完成112所學校操場整建。",
+      "judgeReason": "文件指出縣府持續推動學校跑道改善計畫，截至年底已完成112所學校操場整建，符合部分落實之定義。",
+      "models": [
+        "gemini-3.6-flash"
+      ]
     }
   ],
   "rejected": [

@@ -1,5 +1,35 @@
 [
   {
+    "date": "2027-01-01",
+    "time": "2027-01-01T11:37:11+08:00",
+    "county": "chiayi_city",
+    "city": "嘉義市",
+    "mayor": "王美惠",
+    "promiseId": "cyc-05",
+    "promiseTitle": "加強高鐵站直達市區便利性，擴大公車及公共自行車路網",
+    "type": "status",
+    "from": "NOT_STARTED",
+    "to": "PLANNING",
+    "url": "https://www.chiayi.gov.tw/News_Content.aspx?n=455&s=964123",
+    "source": "嘉義市政府 新聞總覽",
+    "summary": "嘉義市政府持續增加公共自行車站點與車輛，總站數已達236站。"
+  },
+  {
+    "date": "2027-01-01",
+    "time": "2027-01-01T11:35:55+08:00",
+    "county": "changhua",
+    "city": "彰化縣",
+    "mayor": "陳素月",
+    "promiseId": "ch-02",
+    "promiseTitle": "65歲以上長者健保全額補助、長青卡擴大折抵",
+    "type": "status",
+    "from": "NOT_STARTED",
+    "to": "PLANNING",
+    "url": "https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=444011&utm_source=website&utm_medium=list&utm_campaign=news01",
+    "source": "彰化縣政府 重點要聞（縣府新聞稿）",
+    "summary": "縣府已盤點長者健保補助財政，規劃於5月定期會提追加預算。"
+  },
+  {
     "date": "2026-12-31",
     "time": "2026-12-31T11:28:05+08:00",
     "county": "tainan",

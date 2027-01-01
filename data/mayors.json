@@ -4,18 +4,18 @@
     "termStart": "2026-12-25",
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
-    "lastUpdated": "2026-12-31T11:30:32+08:00",
-    "lastRun": "2026-12-31T11:30:32+08:00",
+    "lastUpdated": "2027-01-01T11:41:14+08:00",
+    "lastRun": "2027-01-01T11:41:14+08:00",
     "lastRunSummary": {
-      "date": "2026-12-31",
-      "finishedAt": "2026-12-31T11:30:32+08:00",
+      "date": "2027-01-01",
+      "finishedAt": "2027-01-01T11:41:14+08:00",
       "sourcesChecked": 67,
-      "sourceErrors": 5,
-      "itemsRead": 139,
-      "candidates": 5,
+      "sourceErrors": 6,
+      "itemsRead": 129,
+      "candidates": 12,
       "statusChanges": 2,
       "timelineEntries": 0,
-      "awaitingOfficial": 0,
+      "awaitingOfficial": 1,
       "officialConfirmed": 0,
       "notConfirmedDropped": 0,
       "rejected": 0,
@@ -24,9 +24,9 @@
         "calls": 16,
         "searchCalls": 0,
         "perModel": {
-          "gemini-3.8-flash": 8,
-          "gemini-3.6-flash": 5,
-          "gemini-3.5-flash-lite": 3
+          "gemini-3.8-flash": 11,
+          "gemini-3.5-flash-lite": 2,
+          "gemini-3.6-flash": 3
         },
         "exhausted": {},
         "lastOkModel": "gemini-3.8-flash"
@@ -41,14 +41,13 @@
       "feedsDown": [
         "hsinchu_county:新竹縣政府衛生局最新消息",
         "miaoli:苗栗縣政府 縣府新聞",
-        "nantou:南投縣政府 縣政新聞",
         "penghu:澎湖縣政府機關消息(RSS)",
         "penghu:澎湖縣政府縣政焦點"
       ]
     },
     "resultsNote": "當選人名單以中選會公告為準",
     "methodologyNote": "政見摘自中選會選舉公報；進度只採計新任期政府官方文件，每筆附原文與連結。",
-    "awaitingOfficial": 7
+    "awaitingOfficial": 8
   },
   "mayors": [
     {
@@ -2019,10 +2018,28 @@
             ]
           ],
           "trackability": "high",
-          "status": "NOT_STARTED",
-          "progress": 0,
-          "lastChanged": null,
-          "evidence": []
+          "status": "PLANNING",
+          "progress": 25,
+          "lastChanged": "2027-01-01",
+          "evidence": [
+            {
+              "date": "2027-01-01",
+              "source": "彰化縣政府 重點要聞（縣府新聞稿）",
+              "title": "「彰化加速．幸福領航」 元旦升旗迎曙光 千人健行幸福啟航！",
+              "url": "https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=444011&utm_source=website&utm_medium=list&utm_campaign=news01",
+              "quote": "很多鄉親關心的65歲以上長輩免健保費政策，向鄉親們說明，經盤點縣府財政後，期望於今年縣議會5月定期會提出追加預算，如果獲得預算的支持最快下半年實施，且目前經盤點後無需舉債",
+              "summary": "縣府已盤點長者健保補助財政，規劃於5月定期會提追加預算。",
+              "tier": "A",
+              "statusEffect": "PLANNING",
+              "preTerm": false,
+              "retrievedAt": "2027-01-01T11:26:55+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.8-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03",
@@ -2291,8 +2308,8 @@
         }
       ],
       "coverage": {
-        "level": "leads",
-        "note": "縣市政府網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只能以媒體報導為線索，且媒體報導須有政府官方文件證實才會更新；顯示「尚未啟動」不代表沒有進度。"
+        "level": "full",
+        "note": "每日讀取縣市政府新聞稿。"
       }
     },
     {
@@ -2687,10 +2704,28 @@
             ]
           ],
           "trackability": "medium",
-          "status": "NOT_STARTED",
-          "progress": 0,
-          "lastChanged": null,
-          "evidence": []
+          "status": "PLANNING",
+          "progress": 25,
+          "lastChanged": "2027-01-01",
+          "evidence": [
+            {
+              "date": "2026-12-31",
+              "source": "嘉義市政府 新聞總覽",
+              "title": "免費公共運輸再延長 低碳暢遊嘉義市",
+              "url": "https://www.chiayi.gov.tw/News_Content.aspx?n=455&s=964123",
+              "quote": "市府也持續增加站點及投入車輛，目前總站數已達236站、2,236輛車。嘉義市是個小的剛剛好城市，搭配層級式運輸系統，達到綿密成網之公共運輸服務。",
+              "summary": "嘉義市政府持續增加公共自行車站點與車輛，總站數已達236站。",
+              "tier": "A",
+              "statusEffect": "PLANNING",
+              "preTerm": false,
+              "retrievedAt": "2027-01-01T11:27:19+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.6-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            }
+          ]
         },
         {
           "id": "cyc-06",
