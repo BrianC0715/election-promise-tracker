@@ -4,29 +4,29 @@
     "termStart": "2026-12-25",
     "termEnd": "2030-12-24",
     "dataVersion": "v4.0-cec-bulletin",
-    "lastUpdated": "2027-01-01T11:41:14+08:00",
-    "lastRun": "2027-01-01T11:41:14+08:00",
+    "lastUpdated": "2027-01-02T11:14:09+08:00",
+    "lastRun": "2027-01-02T11:14:09+08:00",
     "lastRunSummary": {
-      "date": "2027-01-01",
-      "finishedAt": "2027-01-01T11:41:14+08:00",
+      "date": "2027-01-02",
+      "finishedAt": "2027-01-02T11:14:09+08:00",
       "sourcesChecked": 67,
       "sourceErrors": 6,
-      "itemsRead": 129,
+      "itemsRead": 71,
       "candidates": 12,
-      "statusChanges": 2,
-      "timelineEntries": 0,
+      "statusChanges": 1,
+      "timelineEntries": 2,
       "awaitingOfficial": 1,
       "officialConfirmed": 0,
       "notConfirmedDropped": 0,
       "rejected": 0,
       "pendingForRetry": 0,
       "llm": {
-        "calls": 16,
+        "calls": 13,
         "searchCalls": 0,
         "perModel": {
-          "gemini-3.8-flash": 11,
-          "gemini-3.5-flash-lite": 2,
-          "gemini-3.6-flash": 3
+          "gemini-3.8-flash": 9,
+          "gemini-3.6-flash": 1,
+          "gemini-3.5-flash-lite": 3
         },
         "exhausted": {},
         "lastOkModel": "gemini-3.8-flash"
@@ -40,6 +40,8 @@
       "preTerm": false,
       "feedsDown": [
         "hsinchu_county:新竹縣政府衛生局最新消息",
+        "kaohsiung:高雄市政府交通局最新消息",
+        "kaohsiung:高雄市政府經濟發展局新聞稿",
         "miaoli:苗栗縣政府 縣府新聞",
         "penghu:澎湖縣政府機關消息(RSS)",
         "penghu:澎湖縣政府縣政焦點"
@@ -47,7 +49,7 @@
     },
     "resultsNote": "當選人名單以中選會公告為準",
     "methodologyNote": "政見摘自中選會選舉公報；進度只採計新任期政府官方文件，每筆附原文與連結。",
-    "awaitingOfficial": 8
+    "awaitingOfficial": 9
   },
   "mayors": [
     {
@@ -700,6 +702,23 @@
           "lastChanged": "2026-12-30",
           "evidence": [
             {
+              "date": "2027-01-01",
+              "source": "臺中市政府市政新聞",
+              "title": "台中元旦升旗湧3萬人！何市長以城市治理CEO自許：讓市民看見行動力",
+              "url": "https://www.taichung.gov.tw/3441924/post",
+              "quote": "何市長指出，她在首次市政會議上已請團隊優先推動敬老愛心卡升級，規劃計程車單趟抵扣上限提高至200點，並研議每月點數不歸零。同時，也要求團隊盤點青年業務，儘速籌設青年局",
+              "summary": "市長在首次市政會議要求團隊盤點青年業務並儘速籌設青年局。",
+              "tier": "A",
+              "statusEffect": null,
+              "preTerm": false,
+              "retrievedAt": "2027-01-02T11:00:51+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.8-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            },
+            {
               "date": "2026-12-29",
               "source": "臺中市政府市政新聞",
               "title": "市政加速推動！ 何市長首場市政會議 宣示加速落實政見、將前進各區傾聽民意",
@@ -745,6 +764,23 @@
           "progress": 25,
           "lastChanged": "2026-12-31",
           "evidence": [
+            {
+              "date": "2026-12-31",
+              "source": "臺中市政府市政新聞",
+              "title": "何市長首赴行政院會提「建設清單」 爭取中捷路網核定、台中大機場計畫等多項建設",
+              "url": "https://www.taichung.gov.tw/3441689/post",
+              "quote": "在重大交通建設方面，何市長呼籲中央全力支持台中捷運系統預算，台南、高雄及台中都有相同訴求。目前中捷藍線修正計畫、綠線延伸大坑彰化及藍線延伸太平、紫線及紅線仍在交通部審查中，盼中央支持。",
+              "summary": "市長親赴行政院會爭取中央支持中捷藍線與綠線延伸等建設審查及預算。",
+              "tier": "A",
+              "statusEffect": null,
+              "preTerm": false,
+              "retrievedAt": "2027-01-02T11:00:58+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.8-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            },
             {
               "date": "2026-12-30",
               "source": "臺中市政府市政新聞",
@@ -1165,8 +1201,8 @@
         }
       ],
       "coverage": {
-        "level": "partial",
-        "note": "縣市政府主網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只讀得到部分局處網站（高雄市政府交通局最新消息、高雄市政府經濟發展局新聞稿）與媒體線索，其他局處的施政可能漏記。"
+        "level": "leads",
+        "note": "縣市政府網站無法自動讀取（封鎖境外連線或設有機器人驗證，本站不會繞過），目前只能以媒體報導為線索，且媒體報導須有政府官方文件證實才會更新；顯示「尚未啟動」不代表沒有進度。"
       }
     },
     {
@@ -2746,10 +2782,28 @@
             ]
           ],
           "trackability": "high",
-          "status": "NOT_STARTED",
-          "progress": 0,
-          "lastChanged": null,
-          "evidence": []
+          "status": "PLANNING",
+          "progress": 25,
+          "lastChanged": "2027-01-02",
+          "evidence": [
+            {
+              "date": "2027-01-01",
+              "source": "嘉義市政府 新聞總覽",
+              "title": "嘉義市元旦升旗迎新年！王美惠市長連跑3場典禮 宣示推動婚育宅、擴大市民福利",
+              "url": "https://www.chiayi.gov.tw/News_Content.aspx?n=455&s=964254",
+              "quote": "在城市建設方面，市府已著手盤點可利用土地，規劃由市府主導興建「婚育宅」，打造友善婚育環境，並持續完善婚育及照顧政策，讓年輕世代安心成家、孩子快樂成長，讓幸福成為嘉義市的城市標誌。",
+              "summary": "市府宣布已著手盤點土地，規劃由市府主導興建婚育宅。",
+              "tier": "A",
+              "statusEffect": "PLANNING",
+              "preTerm": false,
+              "retrievedAt": "2027-01-02T11:01:01+08:00",
+              "verifiedBy": [
+                "rule-checks",
+                "gemini-3.8-flash",
+                "gemini-3.5-flash-lite"
+              ]
+            }
+          ]
         }
       ],
       "coverage": {

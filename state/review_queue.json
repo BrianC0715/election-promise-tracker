@@ -256,6 +256,39 @@
       "models": [
         "gemini-3.6-flash"
       ]
+    },
+    {
+      "id": "r20270102-01",
+      "createdAt": "2027-01-02T11:06:26+08:00",
+      "queuedOn": "2027-01-02",
+      "county": "taoyuan",
+      "city": "桃園市",
+      "mayor": "張善政",
+      "promiseId": "ty-02",
+      "promiseTitle": "推動可負擔住宅，2030年社宅完工萬戶",
+      "currentStatus": "NOT_STARTED",
+      "proposedStatus": "LEGISLATION_PROCUREMENT",
+      "targetStatus": "PLANNING",
+      "reasons": [
+        "capped at one stage (NOT_STARTED -> PLANNING, document suggests LEGISLATION_PROCUREMENT)",
+        "media report: waits for an official document"
+      ],
+      "item": {
+        "url": "https://news.ltn.com.tw/news/Taoyuan/paper/1784582",
+        "title": "桃市建案退縮8公尺 須種雙排樹",
+        "date": "2027-01-02",
+        "feed": "自由時報地方新聞（媒體線索，須官方證實）",
+        "tier": "B",
+        "fetched_at": "2027-01-02T07:44:09+08:00"
+      },
+      "evidenceDate": "2027-01-02",
+      "preTerm": false,
+      "quote": "江南志說，配合市府推動捐建可負擔住宅政策，未來建商捐贈的住宅及車位，不能集中在特定棟別或樓層，必須分散配置，住宅外觀及設計也不得有差別待遇，避免入住民眾被貼上標籤。",
+      "summary": "桃市都發局公布都審新制，配合捐建可負擔住宅政策規範建商捐贈住宅須分散配置。",
+      "judgeReason": "都發局公布都市設計審議暨建造執照預審原則，規範建商捐建可負擔住宅要點，屬法規草案預告推進。",
+      "models": [
+        "gemini-3.6-flash"
+      ]
     }
   ],
   "rejected": [
